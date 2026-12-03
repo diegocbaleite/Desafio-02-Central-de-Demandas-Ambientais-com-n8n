@@ -1,0 +1,147 @@
+{
+  "id": "z6xl9sSeH4qkTXLh",
+  "name": "Desafio 02 - 07 Tratamento de falhas",
+  "nodes": [
+    {
+      "id": "6729de96-b146-5dfe-a71b-9c103712654f",
+      "name": "Nota - Falhas",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        -340
+      ],
+      "parameters": {
+        "content": "## 07 · Tratamento de falhas\n**Error Trigger** acionado quando uma execução de **produção** dos workflows 01 a 06 falha (este workflow é o *Error workflow* de todos eles).\n\nRegistra em `falhas`: workflow, nó, mensagem de erro, id e endereço da execução e horário. **Precisa estar publicado**: na 2.42.5, um workflow de erros não publicado não é chamado.",
+        "height": 260,
+        "width": 600,
+        "color": 4
+      }
+    },
+    {
+      "id": "f2a130ce-5a9e-5882-8683-5212dd906d32",
+      "name": "Falha em workflow",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        -240,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "281177a6-f7b5-5c89-a635-237aa4ba22dd",
+      "name": "Descrever falha",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -20,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "caec0c44-644e-51ad-a000-f12d4205ff95",
+              "name": "workflow",
+              "value": "={{ $json.workflow.name }}",
+              "type": "string"
+            },
+            {
+              "id": "a201b5b6-b5bd-551d-8048-c1936194b9d9",
+              "name": "no",
+              "value": "={{ $json.execution?.lastNodeExecuted ?? $json.trigger?.error?.node?.name ?? '(gatilho)' }}",
+              "type": "string"
+            },
+            {
+              "id": "9a6b6216-d821-5bec-a7fd-7585eb804b39",
+              "name": "erro",
+              "value": "={{ $json.execution?.error?.message ?? $json.trigger?.error?.message ?? 'erro sem mensagem' }}",
+              "type": "string"
+            },
+            {
+              "id": "49e6530c-383a-5ac7-8838-888a48b0594f",
+              "name": "execucao",
+              "value": "={{ String($json.execution?.id ?? '') }}",
+              "type": "string"
+            },
+            {
+              "id": "47b49648-1f6b-5a0d-9b6a-2aa9b1d5187e",
+              "name": "url_execucao",
+              "value": "={{ $json.execution?.url ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "a9fa6edc-ad87-5155-aa7e-918fc1de6ba4",
+              "name": "ocorrido_em",
+              "value": "={{ $now.setZone('America/Cuiaba').toISO() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      }
+    },
+    {
+      "id": "15abbba8-1daf-5d47-a6c1-75c57e88723f",
+      "name": "Registrar falha",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        200,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "falhas"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Falha em workflow": {
+      "main": [
+        [
+          {
+            "node": "Descrever falha",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Descrever falha": {
+      "main": [
+        [
+          {
+            "node": "Registrar falha",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "saveManualExecutions": true,
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "timezone": "America/Cuiaba",
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner"
+  }
+}

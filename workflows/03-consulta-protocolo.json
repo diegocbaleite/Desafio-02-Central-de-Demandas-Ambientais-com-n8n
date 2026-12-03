@@ -1,0 +1,195 @@
+{
+  "id": "MZQxkqNyWwDQfgSX",
+  "name": "Desafio 02 - 03 Consulta de protocolo",
+  "nodes": [
+    {
+      "id": "4f4660ae-3402-58ab-b02f-074d231ea9d5",
+      "name": "Nota - Consulta",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        -340
+      ],
+      "parameters": {
+        "content": "## 03 · Consulta de protocolo\nSub-workflow usado como **ferramenta do assistente**. Procura o protocolo em `demandas` e `escalonamentos` e devolve **apenas situação, setor e datas**.\n\nO nó Code usa uma *lista branca* de campos: nome, contato, texto e resumo nunca saem daqui. Protocolos inexistentes ou mal formatados recebem `encontrado: false`.",
+        "height": 260,
+        "width": 620,
+        "color": 4
+      }
+    },
+    {
+      "id": "c9d2041e-a97c-5c51-b582-d9075bee94ab",
+      "name": "Quando chamado por outro workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -240,
+        0
+      ],
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "protocolo",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "26d2769a-0c43-5120-acd6-84a2ddd8cd44",
+      "name": "Normalizar protocolo",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -20,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a5e82830-dae5-5e29-96c0-030244114117",
+              "name": "protocolo",
+              "value": "={{ (String($json.protocolo ?? '').toUpperCase().replace(/\\s+/g, '').match(/SEMA-\\d{8}-\\d{5,}/) || [''])[0] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      }
+    },
+    {
+      "id": "540b1b8b-d881-5d2c-bea5-0581b2c00b90",
+      "name": "Buscar em demandas",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "alwaysOutputData": true,
+      "position": [
+        200,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "demandas"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "protocolo",
+              "condition": "eq",
+              "keyValue": "={{ $json.protocolo || '---' }}"
+            }
+          ]
+        },
+        "limit": 1
+      }
+    },
+    {
+      "id": "1c34b003-af55-5c4a-a999-b8ba267d148a",
+      "name": "Buscar em escalonamentos",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "position": [
+        420,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "escalonamentos"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "protocolo",
+              "condition": "eq",
+              "keyValue": "={{ $('Normalizar protocolo').first().json.protocolo || '---' }}"
+            }
+          ]
+        },
+        "returnAll": true
+      }
+    },
+    {
+      "id": "eec7b32f-df61-50e9-a8d4-8a26f8667e46",
+      "name": "Montar resposta sem dados pessoais",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        640,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// =====================================================================\n// Montar resposta sem dados pessoais\n// Lista BRANCA de campos: só situação, setor e datas saem deste workflow.\n// Nome, contato, texto, resumo e motivo NUNCA são devolvidos.\n// =====================================================================\nconst protocolo = $('Normalizar protocolo').first().json.protocolo;\nif (!protocolo) {\n  return [{ json: { encontrado: false,\n    mensagem: 'Número de protocolo em formato inválido. O formato esperado é SEMA-AAAAMMDD-NNNNN.' } }];\n}\n\nconst demanda = $('Buscar em demandas').all().map((i) => i.json).find((r) => r.protocolo === protocolo);\nconst escalonamentos = $('Buscar em escalonamentos').all().map((i) => i.json).filter((r) => r.protocolo === protocolo);\n\nif (!demanda && escalonamentos.length === 0) {\n  return [{ json: { encontrado: false, protocolo,\n    mensagem: 'Protocolo não encontrado na Central de Atendimento. Confira o número informado.' } }];\n}\n\n// Datas sempre no fuso de Cuiabá, em formato brasileiro\nconst data = (v) => (v ? DateTime.fromJSDate(new Date(v)).setZone('America/Cuiaba').toFormat('dd/LL/yyyy HH:mm') : null);\n\nconst resultado = { encontrado: true, protocolo };\nif (demanda) {\n  resultado.situacao = demanda.situacao;\n  resultado.setor = demanda.setor;\n  resultado.registrado_em = data(demanda.registrado_em || demanda.createdAt);\n  resultado.atualizado_em = data(demanda.updatedAt);\n} else {\n  resultado.situacao = escalonamentos[0].situacao;\n  resultado.setor = 'Equipe de atendimento humano da Central';\n  resultado.registrado_em = data(escalonamentos[0].registrado_em || escalonamentos[0].createdAt);\n}\nif (escalonamentos.length) {\n  const e = escalonamentos[escalonamentos.length - 1];\n  resultado.atendimento_humano = {\n    situacao: e.situacao,\n    prazo: e.prazo,\n    prazo_limite: data(e.prazo_limite),\n  };\n}\nreturn [{ json: resultado }];\n"
+      }
+    }
+  ],
+  "connections": {
+    "Quando chamado por outro workflow": {
+      "main": [
+        [
+          {
+            "node": "Normalizar protocolo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalizar protocolo": {
+      "main": [
+        [
+          {
+            "node": "Buscar em demandas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar em demandas": {
+      "main": [
+        [
+          {
+            "node": "Buscar em escalonamentos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar em escalonamentos": {
+      "main": [
+        [
+          {
+            "node": "Montar resposta sem dados pessoais",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "saveManualExecutions": true,
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "timezone": "America/Cuiaba",
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "z6xl9sSeH4qkTXLh"
+  }
+}
