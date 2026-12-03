@@ -1,0 +1,128 @@
+{
+  "coletado_em": "2026-12-03T00:22:17.440Z",
+  "ambiente": "http://127.0.0.1:5680",
+  "n8n": "2.42.5",
+  "natureza": "Execuções reais no servidor isolado; simulações declaradas por cenário",
+  "status": "PASSOU",
+  "checks": [
+    {
+      "verificacao": "Uma resposta 201 e uma 200, com mesmo protocolo",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Uma demanda e um escalonamento",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Somente uma execução chamou os três nós de IA",
+      "status": "PASSOU"
+    }
+  ],
+  "requisicoes_simultaneas": 2,
+  "concorrencia_producao": 1,
+  "respostas": [
+    {
+      "http": 201,
+      "segundos": 4.69,
+      "corpo": {
+        "protocolo": "SEMA-20261202-00131",
+        "situacao": "ENCAMINHADA À EQUIPE HUMANA",
+        "resposta": "Prezado(a) Cidadão Fictício da Auditoria,\n\nEm caso de incêndio ainda em andamento, ligue imediatamente para o Corpo de Bombeiros pelo número 193, caso ainda não tenha ligado. Sua demanda foi registrada sob o protocolo SEMA-20261202-00131 e encaminhada à Coordenadoria de Fiscalização (equipe de plantão), com contato da equipe de plantão em até 2 horas.\n\nA demanda também foi encaminhada à equipe de atendimento humano da Central.\n\nEsta é uma mensagem automática, redigida com apoio de inteligência artificial. O andamento pode ser consultado pelo número de protocolo no assistente da Central.  \nCentral de Atendimento da SEMA-MT",
+        "categoria": "DENUNCIA",
+        "prioridade": "URGENTE",
+        "escalonado": true
+      }
+    },
+    {
+      "http": 200,
+      "segundos": 4.79,
+      "corpo": {
+        "protocolo": "SEMA-20261202-00131",
+        "situacao": "DUPLICADA",
+        "resposta": "Esta demanda já havia sido registrada sob o protocolo SEMA-20261202-00131. Nenhuma nova demanda foi criada. Atendimento humano confirmado na fila da equipe.",
+        "categoria": "DENUNCIA",
+        "prioridade": "URGENTE",
+        "escalonado": true
+      }
+    }
+  ],
+  "demanda": [
+    {
+      "assunto": "Incêndio em andamento",
+      "canal": "portal",
+      "categoria": "DENUNCIA",
+      "confianca": 0.99,
+      "contato": "auditoria@example.com",
+      "escalonado": true,
+      "execucao": "131",
+      "id_externo": "AUDITORIA-CONCORRENCIA-1796257332208",
+      "motivo_escalonamento": "Regra fixa: demanda URGENTE (dano em andamento ou risco imediato)",
+      "municipio": "Chapada dos Guimarães",
+      "nome": "Cidadão Fictício da Auditoria",
+      "numero_processo": "",
+      "prazo": "contato da equipe de plantão em até 2 horas",
+      "prioridade": "URGENTE",
+      "problemas_revisao": "",
+      "protocolo": "SEMA-20261202-00131",
+      "recebido_em": "2026-12-03T00:22:12.208Z",
+      "registrado_em": "2026-12-03T00:22:14.369Z",
+      "resposta": "Prezado(a) Cidadão Fictício da Auditoria,\n\nEm caso de incêndio ainda em andamento, ligue imediatamente para o Corpo de Bombeiros pelo número 193, caso ainda não tenha ligado. Sua demanda foi registrada sob o protocolo SEMA-20261202-00131 e encaminhada à Coordenadoria de Fiscalização (equipe de plantão), com contato da equipe de plantão em até 2 horas.\n\nA demanda também foi encaminhada à equipe de atendimento humano da Central.\n\nEsta é uma mensagem automática, redigida com apoio de inteligência artificial. O andamento pode ser consultado pelo número de protocolo no assistente da Central.  \nCentral de Atendimento da SEMA-MT",
+      "resposta_retida": "",
+      "resultado_revisao": "APROVADA",
+      "resumo": "Incêndio em andamento próximo a casas e à mata ciliar, com fumaça se aproximando das moradias.",
+      "setor": "Coordenadoria de Fiscalização (equipe de plantão)",
+      "situacao": "ENCAMINHADA À EQUIPE HUMANA",
+      "suspeita_injecao": false,
+      "texto": "Há um incêndio acontecendo agora em Chapada dos Guimarães, perto de casas e da mata ciliar. A fumaça está se aproximando das moradias.",
+      "tokens_entrada": 2630,
+      "tokens_saida": 330,
+      "tokens_total": 2960,
+      "id": 13,
+      "createdAt": "2026-12-03T00:22:16.715Z",
+      "updatedAt": "2026-12-03T00:22:17.006Z"
+    }
+  ],
+  "escalonamentos": [
+    {
+      "contato": "auditoria@example.com",
+      "motivo": "Regra fixa: demanda URGENTE (dano em andamento ou risco imediato)",
+      "origem": "RECEPCAO",
+      "prazo": "contato da equipe de plantão em até 2 horas",
+      "prazo_limite": "2026-12-03T02:22:16.762Z",
+      "prioridade": "URGENTE",
+      "protocolo": "SEMA-20261202-00131",
+      "registrado_em": "2026-12-03T00:22:16.762Z",
+      "resumo": "Incêndio em andamento próximo a casas e à mata ciliar, com fumaça se aproximando das moradias.",
+      "sessao": "portal:AUDITORIA-CONCORRENCIA-1796257332208",
+      "situacao": "AGUARDANDO ATENDIMENTO",
+      "id": 3,
+      "createdAt": "2026-12-03T00:22:16.800Z",
+      "updatedAt": "2026-12-03T00:22:16.800Z"
+    }
+  ],
+  "execucoes": [
+    {
+      "id": "132",
+      "nos_ia": [],
+      "tokens": {
+        "entrada": 0,
+        "saida": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "131",
+      "nos_ia": [
+        "Classificar demanda",
+        "Redigir resposta",
+        "Revisar resposta"
+      ],
+      "tokens": {
+        "entrada": 2630,
+        "saida": 330,
+        "total": 2960
+      }
+    }
+  ],
+  "limites": "Válido para entradas públicas de uma instância em modo regular com limite 1. Chamadas manuais, internas, sub-workflows paralelos, múltiplas instâncias e ausência dessa configuração não têm garantia de exclusão por chave."
+}

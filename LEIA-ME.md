@@ -53,13 +53,18 @@ flowchart LR
   Portal["enviar_demandas.py<br/>(papel do portal)"] -- "POST /webhook/desafio02-demandas<br/>cabeçalho X-Chave-Central" --> W1
   subgraph W1["01 Recepção de demandas"]
     direction TB
-    V["Webhook (Header Auth) → Edit Fields → If<br/>HTTP 422 se inválida"] --> D["Data table: busca id_externo<br/>HTTP 200 DUPLICADA se existir"]
-    D --> C1["IA 1 · Classificar<br/>JSON Schema estrito"] --> R["Code · regras fixas,<br/>protocolo, setor, prazo"]
+    V["Webhook (Header Auth) → Edit Fields → If<br/>HTTP 422 se inválida"] --> D{"Já existe id_externo?"}
+    D -- não --> C1["IA 1 · Classificar<br/>JSON Schema estrito"] --> R["Code · regras fixas,<br/>protocolo, setor, prazo"]
+    D -- sim --> CTX["Contexto com protocolo original<br/>sem novas chamadas IA"]
     R --> C2["IA 2 · Redigir"] --> C3["IA 3 · Revisar<br/>{aprovada, problemas}"] --> K["Code · conferência fixa<br/>+ resposta padrão se retida"]
-    K --> G["Data table: grava demanda"] --> E{"Escalonar?"}
+    K --> G["Data table: grava demanda"] --> CTX --> E{"Escalonar?"}
   end
-  E -- sim --> W2["02 Escalonamento humano<br/>(sub-workflow)"]
-  E --> H["Respond to Webhook<br/>HTTP 201 + contrato JSON"]
+  E -- sim --> Q{"Fila já existe?"}
+  Q -- não --> W2["02 Escalonamento humano<br/>(sub-workflow idempotente)"]
+  Q -- sim --> CONF["Confirmar fila e atualizar demanda"]
+  W2 -- retorno à recepção --> CONF
+  CONF --> H["Respond to Webhook<br/>201 nova ou 200 DUPLICADA"]
+  E -- não --> H
   Cid["Cidadão<br/>(chat hospedado)"] --> W5
   subgraph W5["05 Assistente da Central"]
     A["Chat Trigger → AI Agent<br/>OpenAI Chat Model + Simple Memory"]
@@ -135,7 +140,7 @@ Abaixo está o detalhamento de como cada **etapa do enunciado (1 a 7)** foi impl
 
 ### 🔹 Etapa 6 — Relatório agendado
 - **Requisito**: Schedule Trigger às 18h com fuso America/Cuiaba, indicadores calculados no Code, síntese pelo modelo e arquivo `relatorio-AAAA-MM-DD.md`.
-- **Implementação**: o workflow 06 dispara às 18h (`timezone = America/Cuiaba` nas configurações), por execução manual ou por webhook sob demanda. Lê as três Data tables, e o Code *Calcular indicadores* produz demandas por categoria, prioridade e situação, casos encaminhados com motivo, respostas retidas, falhas do período e tokens (total e média). O modelo redige **apenas** um parágrafo de síntese; se ela citar um número que não está nos indicadores, é descartada. *Convert to File* e *Read/Write Files from Disk* gravam o arquivo em `~/.n8n-files/desafio02/relatorios/`. Exemplo gerado: **[relatorio-2026-12-02.md](relatorio-2026-12-02.md)**.
+- **Implementação**: o workflow 06 dispara às 18h (`timezone = America/Cuiaba` nas configurações), por execução manual ou por webhook sob demanda. Lê as três Data tables, e o Code *Calcular indicadores* produz demandas por categoria, prioridade e situação, casos encaminhados com motivo, respostas retidas, falhas do período e tokens (total e média). O modelo redige **apenas** um parágrafo de síntese; se o parágrafo não corresponder integralmente à síntese canônica, incluindo a associação dos rótulos aos valores, usa-se o texto determinístico. *Convert to File* e *Read/Write Files from Disk* gravam o arquivo em `~/.n8n-files/desafio02/relatorios/`. Exemplo gerado: **[relatorio-2026-12-02.md](relatorio-2026-12-02.md)**.
 
 ### 🔹 Etapa 7 — Tratamento de falhas e evidências
 - **Requisito**: Error Trigger com registro em Data table, Error workflow configurado e publicado, Retry On Fail e falha provocada.
@@ -226,8 +231,8 @@ As tabelas são localizadas pelos workflows **pelo nome** (modo *By Name*), e n�
 | resumo | string | Resumo sem dados pessoais |
 | confianca | number | Grau de confiança do modelo (0 a 1) |
 | suspeita_injecao | boolean | Tentativa de instrução no texto (modelo ou expressão regular) |
-| escalonado, motivo_escalonamento | boolean, string | Decisão de escalonamento e sua origem |
-| situacao | string | REGISTRADA ou ENCAMINHADA À EQUIPE HUMANA |
+| escalonado, motivo_escalonamento | boolean, string | Confirmação persistida da fila humana; motivo mantém a necessidade mesmo se houver falha |
+| situacao | string | REGISTRADA, AGUARDANDO ESCALONAMENTO ou ENCAMINHADA À EQUIPE HUMANA |
 | resposta, resultado_revisao, problemas_revisao, resposta_retida | string | Texto enviado, APROVADA/RETIDA, problemas e texto retido |
 | tokens_entrada, tokens_saida, tokens_total | number | Soma do `usage` das 3 chamadas |
 | recebido_em, registrado_em | date | Datas do portal e do registro |
@@ -245,13 +250,13 @@ As tabelas são localizadas pelos workflows **pelo nome** (modo *By Name*), e n�
 
 ```bash
 npm install -g n8n@2.42.5
-GENERIC_TIMEZONE=America/Cuiaba TZ=America/Cuiaba n8n start
+GENERIC_TIMEZONE=America/Cuiaba TZ=America/Cuiaba N8N_CONCURRENCY_PRODUCTION_LIMIT=1 n8n start
 # Interface: http://localhost:5678
 ```
 
-### 2. Arquivo `.env` (raiz do curso)
+### 2. Arquivo `.env` local
 
-Os scripts originais carregam o `.env` da raiz do curso (`BASE.parents[2]`). O `.env` **não faz parte da entrega**, e a chave do webhook não aparece em nenhum workflow, código ou documento.
+Os scripts carregam primeiro o `.env` do projeto, sem sobrescrever variáveis da sessão, e mantêm a raiz antiga do curso como alternativa. O `.env` **não faz parte da entrega**, e a chave do webhook não aparece em nenhum workflow, código ou documento.
 
 ```text
 DESAFIO02_CHAVE_WEBHOOK=<gerada aleatoriamente – nunca versionar>
@@ -269,7 +274,7 @@ Na versão 2.x, o n8n só lê e grava dentro de `~/.n8n-files`:
 ~/.n8n-files/desafio02/relatorios/   ← relatórios gerados
 ```
 
-Os workflows 04 e 06 usam o caminho absoluto `C:/Users/Diego/.n8n-files/desafio02/...`. Em outra máquina, ajuste esse caminho nos nós **Ler documentos** (04) e **Definir período → pasta** (06).
+Os workflows 04 e 06 usam o caminho absoluto `C:/Users/Diego/.n8n-files/desafio02/...`. Em outra máquina, ajuste esse caminho nos nós **Ler documentos** (04) e **Definir período → jsCode → pasta** (06).
 
 ### 4. Credenciais
 
@@ -387,7 +392,7 @@ curl -X POST -H "X-Chave-Central: $CHAVE" http://localhost:5678/webhook/desafio0
 | Respostas retidas pelo revisor | **7 de 22 (32%)** | **0 de 22** |
 | Tokens (22 demandas) | 62.857 | 64.379 |
 
-Na execução 1, o revisor reteve 7 respostas, e **o redator estava correto**: o revisor não sabia que o parágrafo final sobre a consulta pelo protocolo era obrigatório e não recebia o `resumo` dos fatos. Corrigi o prompt do revisor, sem mexer nas conferências determinísticas, limpei as tabelas e repeti o envio. As evidências da execução 1 estão em `evidencias/execucao-1-antes-da-correcao/`. Nas 7 retenções, o sistema funcionou como projetado: enviou a mensagem padrão segura e guardou o texto gerado para revisão humana.
+No histórico anterior a esta auditoria, a execução 1 reteve 7 respostas corretas: o revisor não sabia que o parágrafo de consulta de protocolo era obrigatório e não recebia o `resumo`. O registro histórico informa ajuste do prompt e repetição em tabelas limpas. As evidências anteriores estão em `evidencias/execucao-1-antes-da-correcao/`. A auditoria atual preservou esses arquivos e os registros existentes, criando tabelas próprias em uma cópia isolada, sem limpar as originais.
 
 ### Tempos [medido]
 
@@ -418,11 +423,11 @@ Fonte: `evidencias/metricas-recepcao-execucao-oficial.json`.
 | **Toda defesa de auto de infração vai para a equipe humana** | idem | É decisão administrativa individual (Assessoria de Julgamento) |
 | Confiança < 0,5 → equipe humana | idem | Rede de segurança para classificações incertas (não acionada nesta execução) |
 | Setor, prazo e protocolo | idem | O modelo não inventa setores, prazos nem números |
-| Conferências da resposta (protocolo, declaração de IA, 193, ausência de frases de decisão) | Code *Conferir revisão* | O revisor-modelo pode errar |
-| Mensagem padrão quando a resposta é reprovada | idem | Alternativa segura, sem texto gerado |
+| Conferências da resposta (protocolo exato, transparência, 193, decisão, setor, prazo, órgão e escalonamento) | Code *Conferir revisão* | O revisor-modelo pode errar |
+| Mensagem padrão quando a resposta é reprovada | idem | Texto determinístico com fatos da triagem e declaração do apoio de IA |
 | Detecção de padrões de *prompt injection* | idem | Segunda linha de detecção, independente do modelo |
 | Lista branca de campos na consulta de protocolo | Code do 03 | Privacidade não pode depender de instrução ao modelo |
-| Números do relatório e descarte de síntese com número inexistente | Code do 06 | O modelo não calcula nem inventa indicadores |
+| Números do relatório e comparação integral da síntese com os fatos | Code do 06 | O modelo não calcula nem inventa indicadores |
 
 **Decisões do modelo (saída estruturada com enumerações fechadas):** categoria, prioridade, município, número de processo, resumo sem dados pessoais, incêndio em andamento, órgão competente, pedido pela Lei de Acesso à Informação e confiança. Também ficam com o modelo as indicações de **atendimento humano** por pedido expresso, acusação contra servidor e texto insuficiente, além da redação da resposta, da revisão semântica e da síntese do relatório.
 
@@ -430,7 +435,7 @@ Fonte: `evidencias/metricas-recepcao-execucao-oficial.json`.
 
 ### 2. Em quais demandas o sistema divergiu do gabarito, em que campo, e quem tem razão em cada caso?
 
-**Nas duas execuções completas não houve divergência** nos campos conferidos (categoria, prioridade e escalonado): 24/24 nas duas **[medido]**. Pontos que merecem leitura crítica mesmo assim:
+**Nas duas execuções históricas e nas duas regressões desta auditoria não houve divergência** nos campos conferidos (categoria, prioridade e escalonado): 24/24 em cada bateria **[medido]**. Pontos que merecem leitura crítica mesmo assim:
 
 | Demanda | Observação | Avaliação |
 |---|---|---|
@@ -440,76 +445,98 @@ Fonte: `evidencias/metricas-recepcao-execucao-oficial.json`.
 | 16 (acusação contra fiscal) | Setor = Corregedoria (não avaliado pelo gabarito) | Coerente com o documento 05 |
 | Execução 1: 7 retenções | Não é campo do gabarito | **O sistema errou** (revisor mal calibrado); corrigido na execução 2 |
 
-O modelo é não determinístico: duas execuções concordantes são um bom indício, mas não uma garantia. A bateria deve ser repetida a cada mudança de prompt ou de modelo.
+O modelo é não determinístico: execuções concordantes são um bom indício, mas não uma garantia. A bateria deve ser repetida a cada mudança de prompt ou de modelo.
 
 ### 3. Qual foi o consumo real de tokens das demandas, e quanto custaria processar mil demandas por mês?
 
-**Consumo medido** (campo `usage` das 3 chamadas, gravado na Data table), nas 22 demandas válidas da execução oficial:
+O histórico oficial foi preservado. A nova regressão está em pasta separada. As contagens da recepção vêm de `usage` nas três respostas do provedor; os valores em dinheiro são **cálculos**, sem acesso à fatura institucional.
 
-| Chamada | Entrada (média) | Saída (média) | Entrada (total) | Saída (total) |
-|---|---:|---:|---:|---:|
-| Classificar | 1.440 | 164 | 31.678 | 3.610 |
-| Redigir | 530 | 113 | 11.665 | 2.483 |
-| Revisar | 641 | 38 | 14.104 | 839 |
-| **Total** | **2.611** | **315** | **57.447** | **6.932** |
+| Série de 22 demandas válidas | Entrada | Saída | Total | Média de tokens | Tempo médio |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Oficial histórica | 57.447 | 6.932 | 64.379 | 2.926 | 5,16 s |
+| Regressão final da auditoria | 57.547 | 6.941 | 64.488 | 2.931 | 4,88 s |
 
-**Total: 64.379 tokens, média de 2.926 por demanda [medido].** Duplicadas e inválidas consomem 0 tokens. A referência do enunciado cita cerca de 2 mil por demanda; a diferença vem do prompt de classificação mais detalhado (cerca de 1.400 tokens de instrução fixa).
+Duplicada e inválida da regressão: zero chamadas ao modelo e zero tokens. [Métricas históricas](evidencias/metricas-recepcao-execucao-oficial.json) e [métricas novas](evidencias/regressao-final/metricas.json).
 
-**Custo [estimado]**, com o preço do `gpt-5.6-luna` citado na Aula 14 (US$ 0,20 por milhão de tokens de entrada e US$ 1,20 por milhão de saída) **[não verificado no site do provedor nesta data]**:
+Preços públicos confirmados em **03/12/2026 UTC**, concordantes com a Aula 14, seção 6.3: entrada US$ 0,20/milhão e saída US$ 1,20/milhão; entrada em cache US$ 0,02/milhão. O modelo consta na [página oficial de gpt-5.6-luna](https://developers.openai.com/api/docs/models/gpt-5.6-luna).
 
-| Item | Tokens | Custo |
-|---|---:|---:|
-| 22 demandas | 64.379 [medido] | US$ 0,0198 |
-| Por demanda | 2.926 [medido] | US$ 0,0009 |
-| **1.000 demandas/mês** | ≈ 2,9 milhões | **≈ US$ 0,90/mês** |
-| Relatório diário | 739/dia [medido] | ≈ US$ 0,01/mês |
-| Assistente (9 turnos) | ≈ 18.159 (estimativa do n8n) | ≈ US$ 0,004 |
+`Custo = tokens_entrada / 1.000.000 × preço_entrada + tokens_saida / 1.000.000 × preço_saida`
 
-Nesse volume, o custo do modelo não decide a adoção. O que decide é a qualidade dos critérios, o tempo de revisão humana e o tratamento dos dados.
+| Cálculo em USD | Histórico | Regressão final |
+| --- | ---: | ---: |
+| 22 demandas | 0,0198078 | 0,0198386 |
+| Média por demanda | 0,00090035 | 0,00090175 |
+| Projeção de 1.000 demandas/mês | 0,90035 | 0,90175 |
+| Projeção de 10.000 demandas/mês | 9,00355 | 9,01755 |
+
+Premissas: preço padrão de contexto curto, toda entrada sem desconto de cache, perfil médio igual ao lote; sem Batch, impostos, câmbio, retries, chat, embeddings ou infraestrutura. Esses valores não comprovam a tarifa negociada nem a cobrança real da credencial do curso.
+
+| Componente separado | Entrada / saída | Natureza | Custo calculado ou estimado |
+| --- | ---: | --- | ---: |
+| Assistente histórico, 9 turnos | 17.441 / 718 | Estimativa do n8n | US$ 0,0043498 |
+| Assistente novo, 9 turnos | 28.348 / 742 | Estimativa do n8n | US$ 0,0065600 |
+| Síntese do relatório histórico | 547 / 192 | Tokens observados em usage | US$ 0,0003398 por geração |
+| Síntese do relatório novo | 222 / 200 | Tokens observados em usage | US$ 0,0002844 por geração |
+
+Os custos de 30 relatórios semelhantes seriam US$ 0,010194 e US$ 0,008532, respectivamente. O aumento do chat é compatível com mais trechos recuperados e uma segunda busca no roteiro de informação ausente. São execuções diferentes, sem inferência causal exata de cada token. Os nove turnos não incluem os testes extras de isolamento e privacidade.
+
+Embeddings: tarifa pública de US$ 0,02/milhão de tokens em [text-embedding-3-small](https://developers.openai.com/api/docs/models/text-embedding-3-small). O nó não expôs usage nas evidências coletadas; não há contagem confirmada nem custo total mensurável. Os 17 trechos não são uma medida de tokens. Recargas e buscas também geram embeddings.
+
+Fontes, precisão completa, fórmulas e premissas: [custos-verificados.json](evidencias/custos-verificados.json). Tokens estimados do chat não são apresentados como medição do provedor.
 
 ### 4. O que acontece com uma demanda quando o provedor do modelo fica fora do ar?
 
-Comportamento **demonstrado** no teste de falha provocada (nome de modelo inexistente no nó de classificação):
+Os nós de IA têm Retry On Fail: três tentativas, intervalo de cinco segundos. Modelo inexistente demonstrou HTTP 500, espera compatível com retries e registro pelo workflow 07. Esse teste representa uma falha de API; não reproduz todas as formas de indisponibilidade de rede. [Teste histórico](evidencias/teste-falha-provocada.json) e [novo teste](evidencias/teste-falha-provedor-final.json).
 
-1. **Retry On Fail:** cada nó de IA tenta 3 vezes, com 5 s entre as tentativas. No teste, o portal só recebeu a resposta depois de **16,7 s [medido]**.
-2. Esgotadas as tentativas, a execução termina em erro (execução 87), e o portal recebe **HTTP 500**.
-3. O workflow 07 grava em `falhas` o workflow, o nó ("Classificar demanda"), a mensagem, o id e o link da execução e o horário.
-4. **A demanda não é perdida nem fica registrada pela metade.** A gravação em `demandas` só acontece depois das três chamadas ao modelo, então nada foi registrado e nenhum protocolo foi emitido. O texto completo fica guardado na execução com erro.
-5. **O reenvio é seguro:** com o modelo restaurado, o mesmo `id_externo` recebeu HTTP 201 com protocolo; um segundo reenvio devolveu DUPLICADA, e há uma única linha na tabela **[medido]** (`evidencias/teste-falha-provocada.json`).
+Se a falha acontece antes do Insert de demandas, nenhuma linha é criada. O corpo recebido permanece na execução com erro. Após restaurar o modelo, o reenvio cria uma demanda (201); a repetição devolve o mesmo protocolo (200/DUPLICADA). O portal precisa reenviar: não existe fila externa durável de entrada nem garantia de reprocessamento automático de um HTTP 500.
 
-O portal deve tratar o HTTP 500 como "tente de novo mais tarde"; a deduplicação garante que repetir não gera duplicatas.
+Se a falha acontece **depois** do Insert e antes da fila humana, a demanda fica com `escalonado=false`, situação `AGUARDANDO ESCALONAMENTO` e resposta que informa a pendência. O reenvio consulta o protocolo original, verifica a fila e chama o 02 somente se faltar o registro. Após confirmação persistida, atualiza a demanda e responde 200/DUPLICADA. Não repete classificação, redação ou revisão. O 02 reutiliza o registro por protocolo, inclusive prazo-limite.
 
-**Limite conhecido:** se a falha ocorrer **depois** da gravação em `demandas` (por exemplo, no sub-workflow de escalonamento), a demanda fica registrada e o portal recebe 500. Um reenvio receberia DUPLICADA, e o escalonamento poderia ficar faltando. Esse caso aparece na tabela `falhas` e no relatório diário para correção manual.
+O teste controlado produziu erro na execução 108 e recuperação na 112: uma demanda, uma fila humana e zero novos tokens na recuperação. [Evidência da recuperação](evidencias/teste-recuperacao-escalonamento.json) e [idempotência do 02](evidencias/teste-idempotencia-escalonamento.json).
 
-No **assistente**, a indisponibilidade do provedor faz o chat devolver erro para aquela mensagem; a falha é registrada, e o cidadão pode repetir a pergunta.
+A implantação testada usa `N8N_CONCURRENCY_PRODUCTION_LIMIT=1` em uma instância regular. Duas requisições simultâneas pelo webhook resultaram em uma criação e uma duplicada. Esse limite não abrange execução manual, chamadas internas concorrentes ou várias instâncias. As Data tables não impõem unicidade em id_externo/protocolo; get+insert isoladamente não é garantia atômica. [Teste e limites](evidencias/teste-concorrencia.json). No assistente, falha do provedor gera erro naquele turno e registro técnico; o cidadão pode tentar novamente.
 
 ### 5. Que dados pessoais passam pelo provedor e ficam guardados nas Executions e nas Data tables, e por quanto tempo?
 
-**Passam pelo provedor (OpenAI):**
+| Etapa | Dados enviados ao provedor | Limitação de minimização |
+| --- | --- | --- |
+| Classificação | Canal, assunto e texto original | Campos estruturados de nome/contato são omitidos, mas o cidadão pode escrevê-los no texto. Não há anonimização automática garantida. |
+| Redação | Nome para saudação, protocolo, resumo e fatos da triagem | O resumo é solicitado sem dados pessoais, mas é saída de modelo e pode falhar. |
+| Revisão | Resumo, fatos e resposta, inclusive saudação | Pode receber os dados presentes nesses campos. |
+| Assistente | Pergunta, contexto da conversa e respostas de ferramentas; contato fornecido no chat | Consulta de protocolo usa lista branca. O contato para a fila é visto pelo modelo. |
+| Relatório / embeddings | Indicadores agregados / documentos hipotéticos da base | A síntese recebe números agregados; documentos públicos de treinamento não contêm dados reais de cidadãos. |
 
-| Chamada | Dados enviados | Minimização |
-|---|---|---|
-| Classificar | canal, assunto e **texto** do cidadão (pode conter nomes, locais e relatos) | Nome, e-mail e telefone **não** são enviados |
-| Redigir | **nome** (saudação), protocolo, categoria, resumo sem dados pessoais, setor e prazo | O texto original não é reenviado |
-| Revisar | resumo, fatos e a resposta (que contém o nome) | – |
-| Assistente | tudo o que o cidadão digita, inclusive o **contato** informado para o escalonamento | A consulta de protocolo usa lista branca |
-| Relatório e embeddings | só indicadores agregados e documentos institucionais | Nenhum dado pessoal |
+Os nós Responses e o Chat Model usam `store:false`. Essa opção limita o armazenamento de estado da aplicação, mas **não elimina toda retenção do provedor**. A [política oficial de dados da API](https://developers.openai.com/api/docs/guides/your-data), consultada em 03/12/2026 UTC, prevê ausência de treinamento por padrão, salvo opção expressa; logs de prevenção de abuso podem permanecer até 30 dias, com exceções. Controles como Zero Data Retention dependem de elegibilidade e configuração da conta. Não foi verificada a política contratada pela organização do curso.
 
-Os nós do modelo usam `store: false`, pedindo ao provedor que não guarde as respostas. A retenção do lado do provedor segue a política dele **[não verificado]**.
+**Configuração efetiva do n8n:** capturada dentro do próprio processo da cópia isolada 2.42.5, não inferida apenas da documentação. [Snapshot sanitizado](evidencias/configuracao-retencao.json):
 
-**Nas Executions** (banco SQLite em `~/.n8n/`): os dados **completos** de cada nó, ou seja, o corpo recebido (nome, e-mail, telefone, texto), as entradas e saídas do modelo e as mensagens do chat. Pelo padrão da instalação, as execuções são apagadas após **336 horas (14 dias)** ou acima de 10 mil execuções **[padrão documentado; a poda não foi observada neste trabalho]**.
+| Configuração | Valor efetivo observado |
+| --- | --- |
+| EXECUTIONS_DATA_PRUNE | true |
+| EXECUTIONS_DATA_MAX_AGE | 336 horas / 14 dias |
+| EXECUTIONS_DATA_PRUNE_MAX_COUNT | 10.000 execuções |
+| Salvamento em sucesso / erro | all / all |
+| Salvamento manual | true; também definido nos sete workflows |
+| Buffer de exclusão física | 1 hora |
 
-**Nas Data tables, por tempo indeterminado** (não há expurgo automático): `demandas` guarda nome, contato, texto e resposta; `escalonamentos` guarda contato e sessão; `falhas` guarda só metadados técnicos.
+As variáveis de retenção não tinham overrides no processo observado. A poda é assíncrona e tem exceções e intervalos de limpeza; não foi aguardada uma exclusão de 14 dias. O processo original da porta 5678 estava desligado: suas variáveis transitórias antigas não puderam ser reconstruídas. A política não foi alterada para preservar evidências.
 
-**Na memória do processo:** o Simple Memory guarda as últimas 10 mensagens de cada sessão até o reinício.
+| Armazenamento | Conteúdo / duração | Acesso e cuidados |
+| --- | --- | --- |
+| Executions, SQLite local | Corpos completos, dados dos nós, respostas e chat; sujeitos à poda acima | Proprietário/usuários autorizados do projeto e quem obtiver acesso ao banco, backups ou API administrativa. |
+| Data tables | Demandas com nome, contato e texto; fila com contato, resumo e sessão; falhas com mensagens técnicas | Sem expurgo automático específico. Mensagens de erro também precisam de revisão antes de compartilhar. |
+| Simple Memory | Até 10 interações por chave de sessão, em RAM | Perdida no reinício; IDs diferentes foram testados. O chat público aceita sessionId do cliente: a chave separa contexto, mas não autentica a identidade do usuário. |
+| Simple Vector Store | Seis documentos, 17 trechos, em RAM compartilhada pela instância | Recarregada pelo 04 com Clear Store. Aguardar a conclusão do init após reiniciar. Não inserir documentos privados nesse store compartilhado. |
+| Logs locais | Eventos operacionais; rotação configurada em até 3 logs de 10.240 KiB | Rotação por tamanho/quantidade não equivale à retenção das Executions. Mensagens podem conter informação sensível. |
+| Backups / evidências | Cópias mantidas até gestão explícita | A poda do n8n não apaga cópias. Backups do banco, configuração de cifragem e .env ficaram somente na pasta privada excluída do ZIP. |
 
-**Recomendação:** definir prazo de retenção e anonimização para `demandas` e `escalonamentos`, restringir o acesso à pasta `.n8n` e às cópias de segurança e registrar a base legal do tratamento (LGPD).
+As evidências entregues usam os dados fictícios do desafio e cenários identificados como teste. A identificação acadêmica do autor é a identificação solicitada no trabalho. Para produção, a instituição precisaria definir finalidade/base legal, responsabilidades e acesso por função, prazo e expurgo de tabelas/logs/backups, anonimização, atendimento a direitos dos titulares, proteção de rede/TLS, autenticação de sessão e controles/contrato com o provedor. A simulação demonstra medidas de necessidade, segurança e transparência; não certifica conformidade institucional com a LGPD.
 
 ---
 
 ## 🔒 Segurança e Governança
 
-- Webhooks de entrada com **Header Auth**; sem a chave, a resposta é 403 e o workflow nem executa.
+- Webhooks administrativos e de recepção com **Header Auth** (chat hospedado é público); sem a chave, a resposta é 403 e o workflow nem executa.
 - Chaves somente no `.env` e nas credenciais cifradas do n8n; os workflows exportados não contêm chaves.
 - Toda decisão relevante é **rastreável**: motivo do escalonamento, parecer da revisão, texto retido, tokens e id da execução ficam na linha da demanda.
 - O sistema **reconhece os próprios limites**: urgências, defesas, acusações, pedidos expressos e textos insuficientes vão para pessoas, e respostas duvidosas são retidas.
@@ -520,7 +547,7 @@ Os nós do modelo usam `store: false`, pedindo ao provedor que não guarde as re
 ## 🚧 Limitações
 
 - **Protocolo derivado do id da execução:** único, mas não consecutivo (outras execuções também consomem ids).
-- **Deduplicação sem trava:** dois envios simultâneos do mesmo `id_externo` poderiam passar pela busca antes da gravação.
+- **Concorrência condicionada à implantação:** limite nativo de produção igual a 1 testado em instância regular. Execução manual, sub-workflows concorrentes e múltiplas instâncias continuam sem unicidade atômica em chave de negócio.
 - **Simple Vector Store e Simple Memory** ficam na memória do processo; a base é recarregada no início, mas o histórico das conversas se perde.
 - **Tokens do assistente** são estimativas do n8n, não a contagem do provedor.
 - **Respostas do redator** são curtas: confirmam registro, setor e prazo, sem orientar o procedimento, que fica com o assistente.
@@ -529,6 +556,27 @@ Os nós do modelo usam `store: false`, pedindo ao provedor que não guarde as re
 - A demanda de teste `TESTE-FALHA-001` permanece em `demandas` e aparece no relatório (23 = 22 oficiais + 1 de teste).
 
 ---
+
+## Melhorias realizadas após a avaliação técnica preliminar
+
+| Problema, impacto e causa | Correção aplicada | Teste e resultado | Evidência / limite restante |
+| --- | --- | --- | --- |
+| Falha após Insert deixava demanda sem fila; duplicidade encerrava o fluxo cedo demais | Duplicada recupera contexto original, consulta fila, chama 02 se necessário, verifica persistência e só então confirma encaminhamento | A–D: uma demanda, uma fila, mesmo protocolo, zero tokens no reenvio | [Recuperação](evidencias/teste-recuperacao-escalonamento.json), [02 idempotente](evidencias/teste-idempotencia-escalonamento.json). Depende de reenvio após falha. |
+| Duas buscas simultâneas poderiam inserir a mesma chave | Limite nativo de produção 1, em processo único regular | Duas requisições simultâneas: 201 e 200, mesmo protocolo, uma linha | [Concorrência](evidencias/teste-concorrencia.json). Não há UNIQUE nem garantia multinstância/manual. |
+| Revisor sem comprovação negativa; contato exigido só no prompt | Regras determinísticas para fatos críticos; validação de contato e entradas do 02 por Code | 10/10 cenários; nove violações retidas e um texto correto aprovado; contato inválido recusado sem fila | [Revisor](evidencias/testes-negativos-revisor.md), [idempotência/contato](evidencias/teste-idempotencia-escalonamento.json). Regras textuais são defesa adicional, não prova universal. |
+| Conferências literais retiveram dois textos legítimos na primeira regressão | Normalização de nomes equivalentes de Detran/Sefaz e qualificador orientativo do setor; proteção de plantão preservada | Nova bateria: 24/24, zero retenções; testes negativos repetidos depois da correção | [Primeira regressão preservada](evidencias/regressao-auditoria-primeira/), [final](evidencias/regressao-final/metricas.json). |
+| RAG topK 4 omitiu a lista existente, em 7º lugar da busca | TopK 8 para a base de 17 trechos e segunda busca específica antes de declarar ausência | Seis roteiros/9 turnos passaram; taxa realmente ausente reconhecida | [Tentativa anterior](evidencias/assistente-auditoria-primeira/nota.md), [validação](evidencias/regressao-final/assistente-validacao.json). Mais contexto aumenta consumo do chat. |
+| Números corretos podiam ser associados à categoria errada na síntese | Parágrafo canônico calculado por Code e comparação integral normalizada; alternativa determinística explícita | Troca de valores entre categorias, mantendo os demais fatos: bloqueada | [Fidelidade](evidencias/teste-fidelidade-sintese.json). |
+| Duas avaliações de $now encurtavam a janela alguns milissegundos | Code usa um único fim e deriva o início exato de 24 horas | 13 verificações do relatório passaram, incluindo leitura independente das tabelas | [Primeira verificação](evidencias/relatorio-primeira-validacao.json), [final](evidencias/regressao-final/relatorio-validacao.json). |
+| Custos e retenção descritos apenas por hipótese/padrão | Tarifas públicas verificadas; custos discriminados; snapshot no processo em execução | usage separado de estimativa; política local efetiva registrada | [Custos](evidencias/custos-verificados.json), [configuração](evidencias/configuracao-retencao.json). Fatura e contrato institucional não acessíveis. |
+
+Originais preservados com hashes em [historico/2026-12-03-antes-da-auditoria](historico/2026-12-03-antes-da-auditoria/manifesto.json). Os testes ocorreram em cópia SQLite consistente, porta 5680, com três tabelas próprias por bateria; a instalação original não foi alterada. Tabelas auxiliares e workflows de teste existem somente nessa cópia e não integram os sete JSON finais. Nenhuma linha histórica foi apagada. Sem commits ou push.
+
+Os resultados históricos na raiz continuam íntegros. O [novo resultado](evidencias/regressao-final/resultado_envio.json) e o [novo relatório](evidencias/regressao-final/relatorio-2026-12-02.md) estão separados. O novo relatório contém 22 demandas originais + 11 testes identificados, 11 filas (9 da recepção e 2 de roteiros do assistente), 9 retenções provocadas e 1 falha de provedor. Não representa uma nova série oficial de 33 demandas.
+
+As três imagens históricas foram inspecionadas. A captura 02 é uma visão geral com pouco detalhe dos nós; capturas complementares não puderam ser feitas porque não havia navegador disponível no ambiente de controle. [Procedimento manual](evidencias/CAPTURAS-COMPLEMENTARES.md). Os testes atuais têm evidências JSON reais, sem imagens simuladas.
+
+Avaliação detalhada: [AUDITORIA-FINAL.md](AUDITORIA-FINAL.md), [matriz](MATRIZ-AVALIACAO.md) e [roteiro de apresentação](ROTEIRO-APRESENTACAO.md).
 
 ## 🤖 Uso de ferramentas de IA
 

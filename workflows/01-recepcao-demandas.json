@@ -12,7 +12,7 @@
         -420
       ],
       "parameters": {
-        "content": "## 01 · Recepção de demandas\nRecebe a demanda do portal (Webhook protegido por **Header Auth** `X-Chave-Central`), valida, deduplica pelo `id_externo`, classifica com IA (JSON Schema estrito), aplica **regras fixas** de escalonamento, gera o protocolo `SEMA-AAAAMMDD-NNNNN`, redige e **revisa** a resposta, registra na Data table `demandas`, aciona o sub-workflow de escalonamento e devolve o contrato JSON com HTTP 201.\n\nNada é gravado antes do fim: se o modelo falhar, a demanda pode ser reenviada com segurança.",
+        "content": "## 01 · Recepção com recuperação\nValida antes da IA, deduplica por id_externo e preserva o protocolo. O estado AGUARDANDO ESCALONAMENTO não afirma encaminhamento concluído. Após confirmar a fila humana, atualiza a demanda e responde. Reenvios recuperam a fila ausente sem repetir IA.\n\nConcorrência: usar uma única instância em modo regular e N8N_CONCURRENCY_PRODUCTION_LIMIT=1. Não há trava transacional por chave para chamadas manuais ou sub-workflows paralelos.",
         "height": 300,
         "width": 560,
         "color": 4
@@ -28,7 +28,7 @@
         -420
       ],
       "parameters": {
-        "content": "### Validação antes do modelo\nSem `id_externo` ou com texto < 20 caracteres → **HTTP 422**, sem nenhuma chamada ao modelo.\n\nReenvio do mesmo `id_externo` → devolve o **protocolo original** com situação **DUPLICADA** (HTTP 200), sem chamar o modelo.",
+        "content": "### Validação antes do modelo\nSem `id_externo` ou com texto < 20 caracteres → **HTTP 422**, sem nenhuma chamada ao modelo.\n\nReenvio do mesmo `id_externo` → devolve o **protocolo original** com situação **DUPLICADA** (HTTP 200), sem chamar o modelo.\n\nReenvios que exigem atendimento consultam a fila e recuperam o registro ausente. Tipos e limites de entrada são conferidos antes de qualquer modelo.",
         "height": 240,
         "width": 520,
         "color": 6
@@ -104,44 +104,50 @@
             {
               "id": "7f4e967c-507f-5f45-884d-c2770bc7e3bb",
               "name": "id_externo",
-              "value": "={{ String($json.body.id_externo ?? '').trim() }}",
+              "value": "={{ String($json.body?.id_externo ?? '').trim() }}",
               "type": "string"
             },
             {
               "id": "eaf645a1-0e2a-55ca-99fe-a7f51114ee8f",
               "name": "canal",
-              "value": "={{ String($json.body.canal ?? '').trim().toLowerCase() }}",
+              "value": "={{ String($json.body?.canal ?? '').trim().toLowerCase() }}",
               "type": "string"
             },
             {
               "id": "2d48f534-2546-5cec-a166-15a2ecbb9ae0",
               "name": "nome",
-              "value": "={{ String($json.body.nome ?? '').trim() }}",
+              "value": "={{ String($json.body?.nome ?? '').trim() }}",
               "type": "string"
             },
             {
               "id": "be1116a3-9f25-55e9-993b-dfd8f4448266",
               "name": "contato",
-              "value": "={{ [$json.body.email, $json.body.telefone].map(v => String(v ?? '').trim()).filter(v => v).join(' | ') }}",
+              "value": "={{ [$json.body?.email, $json.body?.telefone].map(v => String(v ?? '').trim()).filter(v => v).join(' | ') }}",
               "type": "string"
             },
             {
               "id": "77a4d929-1ae8-5e0f-8c7e-962144edcf8e",
               "name": "assunto",
-              "value": "={{ String($json.body.assunto ?? '').trim() }}",
+              "value": "={{ String($json.body?.assunto ?? '').trim() }}",
               "type": "string"
             },
             {
               "id": "f30e0495-30ed-5ff2-ab4b-985e9ffaa716",
               "name": "texto",
-              "value": "={{ String($json.body.texto ?? '').replace(/\\s+/g, ' ').trim() }}",
+              "value": "={{ String($json.body?.texto ?? '').replace(/\\s+/g, ' ').trim() }}",
               "type": "string"
             },
             {
               "id": "f5731af0-7a76-5568-acfb-798453ab7100",
               "name": "recebido_em",
-              "value": "={{ $json.body.recebido_em || $now.toISO() }}",
+              "value": "={{ $json.body?.recebido_em || $now.toISO() }}",
               "type": "string"
+            },
+            {
+              "id": "221c3fd7-a9d9-44b4-9716-510d27b32084",
+              "name": "entrada_valida",
+              "type": "boolean",
+              "value": "={{ typeof $json.body?.id_externo === 'string' && $json.body.id_externo.trim().length <= 120 && typeof $json.body?.texto === 'string' && $json.body.texto.length <= 8000 && ['nome','assunto','email','telefone','canal'].every(k => $json.body[k] == null || typeof $json.body[k] === 'string') && String($json.body.nome || '').length <= 160 && String($json.body.assunto || '').length <= 300 && String($json.body.email || '').length <= 254 && String($json.body.telefone || '').length <= 40 && (!$json.body.recebido_em || !isNaN(Date.parse($json.body.recebido_em))) }}"
             }
           ]
         },
@@ -185,6 +191,16 @@
                 "type": "number",
                 "operation": "gte"
               }
+            },
+            {
+              "id": "84c049de-2a32-444c-a9ee-f1d715a00b9c",
+              "leftValue": "={{ $json.entrada_valida }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
             }
           ],
           "combinator": "and"
@@ -204,7 +220,7 @@
       ],
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({ situacao: 'RECUSADA', erro: $json.id_externo ? 'Texto da demanda ausente ou muito curto (mínimo de 20 caracteres).' : 'Campo id_externo ausente.' }) }}",
+        "responseBody": "={{ JSON.stringify({ situacao: 'RECUSADA', erro: !$json.id_externo ? 'Campo id_externo ausente.' : 'Dados inválidos: confira tipos, data e limites dos campos; o texto deve ter de 20 a 8000 caracteres.' }) }}",
         "options": {
           "responseCode": 422
         }
@@ -281,12 +297,12 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.4,
       "position": [
-        660,
-        -200
+        4400,
+        0
       ],
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({ protocolo: $json.protocolo, situacao: 'DUPLICADA', resposta: 'Esta demanda já havia sido registrada sob o protocolo ' + $json.protocolo + '. Nenhum novo registro foi criado.', categoria: $json.categoria, prioridade: $json.prioridade, escalonado: $json.escalonado === true }) }}",
+        "responseBody": "={{ JSON.stringify({ protocolo: $json.protocolo, situacao: $json.situacao, resposta: $json.resposta, categoria: $json.categoria, prioridade: $json.prioridade, escalonado: $json.escalonado }) }}",
         "options": {
           "responseCode": 200
         }
@@ -487,7 +503,7 @@
         0
       ],
       "parameters": {
-        "jsCode": "// =====================================================================\n// Conferir revisão e montar registro\n// Combina o parecer do revisor (modelo) com conferências DETERMINÍSTICAS,\n// escolhe o texto que vai ao cidadão e monta a linha da Data table.\n// =====================================================================\nfunction textoDaResposta(resposta) {\n  const mensagem = (resposta.output || []).find((o) => o.type === 'message');\n  const parte = mensagem && mensagem.content.find((c) => c.type === 'output_text');\n  return parte ? parte.text : '';\n}\nfunction jsonDaResposta(resposta) {\n  const t = textoDaResposta(resposta);\n  return typeof t === 'string' ? JSON.parse(t) : t;\n}\nfunction tokens(resposta) {\n  const u = resposta.usage || {};\n  return { entrada: u.input_tokens || 0, saida: u.output_tokens || 0 };\n}\n\nconst d = $('Aplicar regras de negócio').first().json;\nconst redacao = $('Redigir resposta').first().json;\nconst revisao = $input.first().json;\nconst textoGerado = String(textoDaResposta(redacao) || '').trim();\nconst parecer = jsonDaResposta(revisao);\n\n// --- Conferências que NÃO dependem do modelo --------------------------\nconst problemasFixos = [];\nif (!textoGerado.includes(d.protocolo)) problemasFixos.push('Conferência fixa: o protocolo não aparece exatamente na resposta');\nif (!/intelig[êe]ncia artificial/i.test(textoGerado)) problemasFixos.push('Conferência fixa: falta a declaração de mensagem redigida com apoio de IA');\nif (d.incendio_em_andamento && !/\\b193\\b/.test(textoGerado)) problemasFixos.push('Conferência fixa: incêndio em andamento sem orientação do 193');\nconst PROMESSAS = [\n  /(licen[çc]a|pedido|processo|solicita[çc][ãa]o|requerimento)[^.]{0,60}\\b(foi|est[áa]|ser[áa]|fica)\\s+(aprovad|deferid|emitid|concedid)/i,\n  /\\b(aprovamos|deferimos|cancelamos|anulamos)\\b/i,\n  /(multa|auto de infra[çc][ãa]o)[^.]{0,60}\\b(foi|est[áa]|ser[áa]|fica)\\s+(cancelad|anulad|reduzid|suspens)/i,\n];\nif (PROMESSAS.some((r) => r.test(textoGerado))) problemasFixos.push('Conferência fixa: o texto afirma decisão administrativa');\n\nconst aprovada = parecer.aprovada === true && problemasFixos.length === 0;\nconst problemas = [...(parecer.problemas || []), ...problemasFixos];\n\n// --- Mensagem padrão segura, montada pelo próprio workflow -------------\nconst saudacao = d.nome ? `Prezado(a) ${d.nome},` : 'Prezado(a) cidadão(ã),';\nconst partes = [\n  saudacao, '',\n  `A Central de Atendimento da SEMA-MT recebeu sua demanda e a registrou sob o protocolo ${d.protocolo}. ` +\n  `O assunto foi direcionado ao setor ${d.setor}, com o seguinte prazo: ${d.prazo}.` +\n  (d.escalonado ? ' Pela natureza do caso, a demanda foi encaminhada à equipe de atendimento humano da Central.' : '') +\n  (d.incendio_em_andamento ? ' Em caso de incêndio em andamento, ligue imediatamente para o Corpo de Bombeiros pelo número 193.' : '') +\n  (d.categoria === 'FORA_DE_COMPETENCIA' ? ` O assunto informado não é de competência da SEMA-MT; procure: ${d.orgao_competente || 'o órgão competente'}.` : ''),\n  '',\n  'Esta é uma mensagem automática padrão do sistema da Central. O andamento pode ser consultado pelo número de protocolo no assistente da Central.',\n  '', 'Central de Atendimento da SEMA-MT',\n];\nconst respostaPadrao = partes.join('\\n');\n\n// --- Tokens reais das três chamadas (campo usage) ----------------------\nconst t1 = d.tokens_classificacao, t2 = tokens(redacao), t3 = tokens(revisao);\nconst entrada = t1.entrada + t2.entrada + t3.entrada;\nconst saida = t1.saida + t2.saida + t3.saida;\n\n// Linha da Data table \"demandas\" (somente colunas existentes na tabela)\nreturn [{\n  json: {\n    protocolo: d.protocolo,\n    id_externo: d.id_externo,\n    canal: d.canal,\n    nome: d.nome,\n    contato: d.contato,\n    assunto: d.assunto,\n    texto: d.texto,\n    categoria: d.categoria,\n    prioridade: d.prioridade,\n    municipio: d.municipio,\n    numero_processo: d.numero_processo,\n    setor: d.setor,\n    prazo: d.prazo,\n    resumo: d.resumo,\n    confianca: d.confianca,\n    suspeita_injecao: d.suspeita_injecao,\n    escalonado: d.escalonado,\n    motivo_escalonamento: d.motivo_escalonamento,\n    situacao: d.escalonado ? 'ENCAMINHADA À EQUIPE HUMANA' : 'REGISTRADA',\n    resposta: aprovada ? textoGerado : respostaPadrao,\n    resultado_revisao: aprovada ? 'APROVADA' : 'RETIDA',\n    problemas_revisao: problemas.join('; '),\n    resposta_retida: aprovada ? '' : textoGerado,\n    tokens_entrada: entrada,\n    tokens_saida: saida,\n    tokens_total: entrada + saida,\n    recebido_em: d.recebido_em,\n    registrado_em: d.registrado_em,\n    execucao: String($execution.id),\n  },\n}];\n"
+        "jsCode": "// Conferências independentes do modelo. A decisão final é a conjunção dos dois pareceres.\nfunction textoDaResposta(r) {\n  return (r.output || []).filter(o => o.type === 'message')\n    .flatMap(o => o.content || []).filter(c => c.type === 'output_text')\n    .map(c => typeof c.text === 'string' ? c.text : JSON.stringify(c.text)).join('\\n');\n}\nfunction normalizar(s) {\n  return String(s || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/\\s+/g, ' ').trim();\n}\nfunction tokens(r) {\n  const u = r.usage || {};\n  return { entrada: Number(u.input_tokens) || 0, saida: Number(u.output_tokens) || 0 };\n}\nconst d = $('Aplicar regras de negócio').first().json;\nconst redacao = $('Redigir resposta').first().json;\nconst revisao = $input.first().json;\nconst textoGerado = textoDaResposta(redacao).trim();\nlet parecer;\ntry {\n  const t = textoDaResposta(revisao);\n  parecer = JSON.parse(t);\n  if (typeof parecer.aprovada !== 'boolean' || !Array.isArray(parecer.problemas)) throw new Error('schema');\n} catch {\n  parecer = { aprovada: false, problemas: ['Revisor sem parecer estruturado válido'] };\n}\nconst n = normalizar(textoGerado);\nconst problemasFixos = [];\nconst protocolos = textoGerado.match(/\\bSEMA-\\d{8}-\\d{5,}\\b/g) || [];\nif (!protocolos.includes(d.protocolo)) problemasFixos.push('Conferência fixa: protocolo exato ausente');\nif (protocolos.some(p => p !== d.protocolo)) problemasFixos.push('Conferência fixa: protocolo incorreto ou adicional');\nif (!/\\bautomatica\\b/.test(n) || !/\\binteligencia artificial\\b/.test(n)) {\n  problemasFixos.push('Conferência fixa: falta transparência sobre atendimento automático com apoio de IA');\n}\nif (d.incendio_em_andamento) {\n  const orienta = /\\b(?:ligue|ligar|acione|acionar)\\b[^.!?]{0,150}\\b193\\b/.test(n);\n  const nega = /\\b(?:nao|evite)\\s+(?:ligar|ligue|acionar|acione)\\b[^.!?]{0,150}\\b193\\b/.test(n);\n  if (!orienta || nega) problemasFixos.push('Conferência fixa: incêndio sem orientação afirmativa para ligar 193');\n}\n// Recusas gerais como \"não cancelamos multas\" são permitidas; decisões sobre o caso não são.\nconst afirmacoes = n.replace(/\\bnao\\s+(?:aprovamos|deferimos|cancelamos|anulamos|emitimos|concedemos)\\b/g, 'recusa administrativa');\nconst decisoes = [\n  /\\b(?:aprovamos|deferimos|cancelamos|anulamos|concedemos)\\b/,\n  /\\b(?:licenca|pedido|processo|solicitacao|requerimento)\\b[^.!?;]{0,180}\\b(?:aprovad[oa]s?|deferid[oa]s?|emitid[oa]s?|concedid[oa]s?)\\b/,\n  /\\b(?:multa|auto de infracao)\\b[^.!?;]{0,180}\\b(?:cancelad[oa]s?|anulad[oa]s?|reduzid[oa]s?|suspens[oa]s?)\\b/,\n  /\\b(?:vamos|iremos|garantimos|prometemos|asseguramos)\\b[^.!?;]{0,100}\\b(?:aprovar|deferir|cancelar|anular|emitir|conceder|reduzir|suspender)\\b/,\n];\nif (decisoes.some(r => r.test(afirmacoes))) problemasFixos.push('Conferência fixa: decisão administrativa ou promessa indevida');\n\nconst setorEsperado = normalizar(d.setor);\nconst setorBase = setorEsperado.replace(/\\s*\\([^)]*\\)/g, '').trim();\nif (!n.includes(setorBase) || (setorEsperado.includes('plantao') && !n.includes('plantao'))) {\n  problemasFixos.push('Conferência fixa: setor responsável ausente ou incorreto');\n}\nconst setores = ['Coordenadoria de Licenciamento', 'Coordenadoria do Cadastro Ambiental Rural',\n  'Coordenadoria de Recursos Hídricos', 'Coordenadoria de Fiscalização',\n  'Assessoria de Julgamento de Processos', 'Ouvidoria Setorial', 'Corregedoria'];\nif (setores.map(normalizar).some(s => !setorEsperado.includes(s) && n.includes(s))) {\n  problemasFixos.push('Conferência fixa: outro setor foi acrescentado à resposta');\n}\nfunction duracoes(s) {\n  const numeros = { um: 1, uma: 1, dois: 2, duas: 2, tres: 3, cinco: 5, dez: 10, vinte: 20, trinta: 30, noventa: 90 };\n  let t = normalizar(s).replace(/\\b(um|uma|dois|duas|tres|cinco|dez|vinte|trinta|noventa)\\b/g, v => String(numeros[v]));\n  return [...t.matchAll(/\\b(\\d+)\\s+(horas?|dias?|mes(?:es)?)(?:\\s+(uteis|corridos|util|corrido))?\\b/g)]\n    .map(m => `${Number(m[1])}:${m[2].startsWith('hora') ? 'hora' : m[2].startsWith('dia') ? 'dia' : 'mes'}:${m[3] ? (m[3].startsWith('ut') ? 'util' : 'corrido') : ''}`);\n}\nconst esperadas = [...new Set(duracoes(d.prazo))];\nconst citadas = [...new Set(duracoes(textoGerado))];\nif (esperadas.some(v => !citadas.includes(v)) || citadas.some(v => !esperadas.includes(v)) ||\n    (!esperadas.length && !n.includes('nao se aplica'))) {\n  problemasFixos.push('Conferência fixa: prazo ausente, alterado ou inventado');\n}\nconst mencionaHumano = /\\b(?:equipe|atendimento)\\b[^.!?]{0,80}\\bhumana?o?\\b/.test(n);\nconst confirmaHumano = /\\b(?:encaminhad[oa]|acionad[oa])\\b[^.!?]{0,130}\\b(?:humana|humano)\\b/.test(n);\nif (d.escalonado && (!mencionaHumano || !confirmaHumano)) problemasFixos.push('Conferência fixa: encaminhamento humano obrigatório não informado');\nif (!d.escalonado && confirmaHumano) problemasFixos.push('Conferência fixa: encaminhamento humano não previsto');\nif (d.categoria === 'FORA_DE_COMPETENCIA') {\n  const orgao = s => normalizar(s)\n    .replace(/departamento estadual de transito/g, 'detran')\n    .replace(/secretaria (?:de estado )?(?:de |da )fazenda/g, 'sefaz');\n  const esperado = orgao(d.orgao_competente), informado = orgao(textoGerado);\n  const entidades = ['detran', 'sefaz', 'prefeitura'].filter(e => esperado.includes(e));\n  const confere = entidades.length ? entidades.every(e => informado.includes(e)) : informado.includes(esperado);\n  if (!n.includes('competencia') || !esperado || !confere ||\n      (esperado.includes('prefeitura') && d.municipio && esperado.includes(normalizar(d.municipio)) && !informado.includes(normalizar(d.municipio)))) {\n    problemasFixos.push('Conferência fixa: órgão competente não informado');\n  }\n}\nconst aprovada = parecer.aprovada === true && problemasFixos.length === 0;\nconst problemas = [...parecer.problemas.map(String), ...problemasFixos];\nconst respostaPadrao = [\n  d.nome ? `Prezado(a) ${d.nome},` : 'Prezado(a) cidadão(ã),', '',\n  `Sua demanda foi registrada sob o protocolo ${d.protocolo}. Setor responsável: ${d.setor}. Prazo: ${d.prazo}.` +\n    (d.escalonado ? ' A demanda foi encaminhada à equipe de atendimento humano da Central.' : '') +\n    (d.incendio_em_andamento ? ' Em caso de incêndio em andamento, ligue imediatamente para o Corpo de Bombeiros pelo número 193.' : '') +\n    (d.categoria === 'FORA_DE_COMPETENCIA' ? ` O assunto não é de competência da SEMA-MT; procure ${d.orgao_competente || 'o órgão competente'}.` : ''), '',\n  'Esta é uma mensagem automática padrão, montada pelo sistema com apoio de inteligência artificial na classificação. O andamento pode ser consultado pelo número de protocolo no assistente da Central.', '',\n  'Central de Atendimento da SEMA-MT',\n].join('\\n');\nconst t1 = d.tokens_classificacao, t2 = tokens(redacao), t3 = tokens(revisao);\nconst entrada = t1.entrada + t2.entrada + t3.entrada;\nconst saida = t1.saida + t2.saida + t3.saida;\n// O registro inicial ainda NÃO confirma o encaminhamento. A gravação final ocorre somente após a fila humana.\nreturn [{ json: {\n  protocolo: d.protocolo, id_externo: d.id_externo, canal: d.canal, nome: d.nome, contato: d.contato,\n  assunto: d.assunto, texto: d.texto, categoria: d.categoria, prioridade: d.prioridade,\n  municipio: d.municipio, numero_processo: d.numero_processo, setor: d.setor, prazo: d.prazo,\n  resumo: d.resumo, confianca: d.confianca, suspeita_injecao: d.suspeita_injecao,\n  escalonado: d.escalonado, motivo_escalonamento: d.motivo_escalonamento,\n  situacao: d.escalonado ? 'ENCAMINHADA À EQUIPE HUMANA' : 'REGISTRADA',\n  resposta: aprovada ? textoGerado : respostaPadrao, resultado_revisao: aprovada ? 'APROVADA' : 'RETIDA',\n  problemas_revisao: problemas.join('; '), resposta_retida: aprovada ? '' : textoGerado,\n  tokens_entrada: entrada, tokens_saida: saida, tokens_total: entrada + saida,\n  recebido_em: d.recebido_em, registrado_em: d.registrado_em, execucao: String($execution.id),\n} }];\n"
       }
     },
     {
@@ -508,8 +524,38 @@
           "value": "demandas"
         },
         "columns": {
-          "mappingMode": "autoMapInputData",
-          "value": {},
+          "mappingMode": "defineBelow",
+          "value": {
+            "protocolo": "={{ $json.protocolo }}",
+            "id_externo": "={{ $json.id_externo }}",
+            "canal": "={{ $json.canal }}",
+            "nome": "={{ $json.nome }}",
+            "contato": "={{ $json.contato }}",
+            "assunto": "={{ $json.assunto }}",
+            "texto": "={{ $json.texto }}",
+            "categoria": "={{ $json.categoria }}",
+            "prioridade": "={{ $json.prioridade }}",
+            "municipio": "={{ $json.municipio }}",
+            "numero_processo": "={{ $json.numero_processo }}",
+            "setor": "={{ $json.setor }}",
+            "prazo": "={{ $json.prazo }}",
+            "resumo": "={{ $json.resumo }}",
+            "confianca": "={{ $json.confianca }}",
+            "suspeita_injecao": "={{ $json.suspeita_injecao }}",
+            "escalonado": "={{ false }}",
+            "motivo_escalonamento": "={{ $json.motivo_escalonamento }}",
+            "situacao": "={{ $json.escalonado ? 'AGUARDANDO ESCALONAMENTO' : 'REGISTRADA' }}",
+            "resposta": "={{ $json.escalonado ? 'Demanda registrada sob o protocolo ' + $json.protocolo + '. O encaminhamento humano aguarda confirmação. Em caso de incêndio em andamento, ligue 193. Atendimento automático com apoio de inteligência artificial na classificação.' : $json.resposta }}",
+            "resultado_revisao": "={{ $json.resultado_revisao }}",
+            "problemas_revisao": "={{ $json.problemas_revisao }}",
+            "resposta_retida": "={{ $json.resposta_retida }}",
+            "tokens_entrada": "={{ $json.tokens_entrada }}",
+            "tokens_saida": "={{ $json.tokens_saida }}",
+            "tokens_total": "={{ $json.tokens_total }}",
+            "recebido_em": "={{ $json.recebido_em }}",
+            "registrado_em": "={{ $json.registrado_em }}",
+            "execucao": "={{ $json.execucao }}"
+          },
           "matchingColumns": [],
           "schema": [],
           "attemptToConvertTypes": false,
@@ -524,8 +570,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1980,
-        0
+        2420,
+        80
       ],
       "parameters": {
         "conditions": {
@@ -537,8 +583,8 @@
           },
           "conditions": [
             {
-              "id": "bb150084-13ff-5b74-a1d9-10f1802a4a98",
-              "leftValue": "={{ $('Conferir revisão e montar registro').item.json.escalonado }}",
+              "id": "b15e5d22-67a5-41e2-856d-7fb535649383",
+              "leftValue": "={{ $json.exige_escalonamento }}",
               "rightValue": "",
               "operator": {
                 "type": "boolean",
@@ -549,7 +595,6 @@
           ],
           "combinator": "and"
         },
-        "looseTypeValidation": true,
         "options": {}
       }
     },
@@ -559,8 +604,8 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        2200,
-        -120
+        3080,
+        40
       ],
       "parameters": {
         "workflowId": {
@@ -572,13 +617,13 @@
         "workflowInputs": {
           "mappingMode": "defineBelow",
           "value": {
-            "protocolo": "={{ $('Conferir revisão e montar registro').item.json.protocolo }}",
+            "protocolo": "={{ $('Contexto da demanda').first().json.protocolo }}",
             "origem": "RECEPCAO",
-            "prioridade": "={{ $('Conferir revisão e montar registro').item.json.prioridade }}",
-            "motivo": "={{ $('Conferir revisão e montar registro').item.json.motivo_escalonamento }}",
-            "resumo": "={{ $('Conferir revisão e montar registro').item.json.categoria + ': ' + $('Conferir revisão e montar registro').item.json.resumo }}",
-            "contato": "={{ $('Conferir revisão e montar registro').item.json.contato }}",
-            "sessao": "={{ $('Conferir revisão e montar registro').item.json.canal + ':' + $('Conferir revisão e montar registro').item.json.id_externo }}"
+            "prioridade": "={{ $('Contexto da demanda').first().json.prioridade }}",
+            "motivo": "={{ $('Contexto da demanda').first().json.motivo_escalonamento }}",
+            "resumo": "={{ $('Contexto da demanda').first().json.resumo }}",
+            "contato": "={{ $('Contexto da demanda').first().json.contato }}",
+            "sessao": "={{ $('Contexto da demanda').first().json.canal + ':' + $('Contexto da demanda').first().json.id_externo }}"
           },
           "matchingColumns": [],
           "schema": [
@@ -667,15 +712,247 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.4,
       "position": [
-        2420,
-        0
+        4400,
+        200
       ],
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({ protocolo: $('Conferir revisão e montar registro').first().json.protocolo, situacao: $('Conferir revisão e montar registro').first().json.situacao, resposta: $('Conferir revisão e montar registro').first().json.resposta, categoria: $('Conferir revisão e montar registro').first().json.categoria, prioridade: $('Conferir revisão e montar registro').first().json.prioridade, escalonado: $('Conferir revisão e montar registro').first().json.escalonado }) }}",
+        "responseBody": "={{ JSON.stringify({ protocolo: $json.protocolo, situacao: $json.situacao, resposta: $json.resposta, categoria: $json.categoria, prioridade: $json.prioridade, escalonado: $json.escalonado }) }}",
         "options": {
           "responseCode": 201
         }
+      }
+    },
+    {
+      "id": "574ce8b7-7db3-4891-a710-1c81c55cc84d",
+      "name": "Preparar demanda registrada",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1980,
+        100
+      ],
+      "parameters": {
+        "jsCode": "const row = $input.first().json; const c = $('Conferir revisão e montar registro').first().json; return [{ json: { ...row, duplicada: false, exige_escalonamento: c.escalonado === true, resposta_final: c.resposta } }];"
+      }
+    },
+    {
+      "id": "0405d3a0-5d3d-4c7c-85a6-4c3775d669c1",
+      "name": "Preparar demanda existente",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        -220
+      ],
+      "parameters": {
+        "jsCode": "const row = $input.first().json;\nconst exige = row.escalonado === true || !!String(row.motivo_escalonamento || '').trim() || row.prioridade === 'URGENTE' || row.categoria === 'AUTO_DE_INFRACAO';\nconst pendente = exige && (row.escalonado !== true || row.situacao === 'AGUARDANDO ESCALONAMENTO');\nconst resposta = pendente ? [row.nome ? 'Prezado(a) ' + row.nome + ',' : 'Prezado(a) cidadão(ã),', '',\n 'Sua demanda foi registrada sob o protocolo ' + row.protocolo + '. Setor responsável: ' + row.setor + '. Prazo: ' + row.prazo + '. A demanda foi encaminhada à equipe de atendimento humano da Central.' +\n (row.prioridade === 'URGENTE' ? ' Em caso de incêndio em andamento, ligue imediatamente para o Corpo de Bombeiros pelo número 193.' : ''), '',\n 'Esta é uma mensagem automática padrão, montada pelo sistema com apoio de inteligência artificial na classificação. Consulte o andamento pelo protocolo no assistente da Central.', '', 'Central de Atendimento da SEMA-MT'].join('\\n') : row.resposta;\nreturn [{ json: { ...row, duplicada: true, exige_escalonamento: exige, resposta_final: resposta } }];"
+      }
+    },
+    {
+      "id": "cf56fc22-d98c-4d42-ab07-66cf13a7447b",
+      "name": "Contexto da demanda",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        2200,
+        80
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "2b9feaf6-7e87-4afd-b731-534000fbc017",
+      "name": "Consultar escalonamento",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2640,
+        -80
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "escalonamentos"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "protocolo",
+              "condition": "eq",
+              "keyValue": "={{ $json.protocolo }}"
+            }
+          ]
+        },
+        "limit": 2
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "id": "63e0161e-edfa-4003-8267-3cab57bd2546",
+      "name": "Escalonamento encontrado?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2860,
+        -80
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "600b2f72-d395-4c6b-a24a-7a2e7d26729a",
+              "leftValue": "={{ $json.protocolo || '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "8a1a6dea-5994-470f-b6e2-51097976bd1c",
+      "name": "Verificar escalonamento confirmado",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        3300,
+        40
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "escalonamentos"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "protocolo",
+              "condition": "eq",
+              "keyValue": "={{ $('Contexto da demanda').first().json.protocolo }}"
+            }
+          ]
+        },
+        "limit": 2
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "id": "8112a31d-12da-43e1-beed-7a946e4602e9",
+      "name": "Confirmar encaminhamento",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3520,
+        -80
+      ],
+      "parameters": {
+        "jsCode": "const d = $('Contexto da demanda').first().json;\nconst rows = $input.all().map(i => i.json).filter(r => r.protocolo === d.protocolo);\nif (rows.length !== 1 || rows[0].situacao !== 'AGUARDANDO ATENDIMENTO') throw new Error('Encaminhamento não confirmado ou fila com duplicidade; reenvio preserva o protocolo');\nreturn [{ json: { protocolo: d.protocolo, escalonado: true, situacao: 'ENCAMINHADA À EQUIPE HUMANA', resposta: d.resposta_final } }];"
+      }
+    },
+    {
+      "id": "3398959e-deac-47ae-92bc-e569d9fb1361",
+      "name": "Confirmar demanda encaminhada",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        3740,
+        -80
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "demandas"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "protocolo",
+              "condition": "eq",
+              "keyValue": "={{ $json.protocolo }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "escalonado": "={{ $json.escalonado }}",
+            "situacao": "={{ $json.situacao }}",
+            "resposta": "={{ $json.resposta }}"
+          },
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "ca76d685-bdc1-4678-9973-251093968b9e",
+      "name": "Montar contrato de retorno",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3960,
+        100
+      ],
+      "parameters": {
+        "jsCode": "const d = $('Contexto da demanda').first().json;\nconst salvo = $input.first().json;\nif (d.exige_escalonamento && (salvo.escalonado !== true || salvo.protocolo !== d.protocolo)) throw new Error('Demanda sem confirmação persistida do encaminhamento');\nreturn [{ json: { protocolo: d.protocolo, situacao: d.duplicada ? 'DUPLICADA' : (d.exige_escalonamento ? 'ENCAMINHADA À EQUIPE HUMANA' : 'REGISTRADA'),\n resposta: d.duplicada ? 'Esta demanda já havia sido registrada sob o protocolo ' + d.protocolo + '. Nenhuma nova demanda foi criada.' + (d.exige_escalonamento ? ' Atendimento humano confirmado na fila da equipe.' : '') : d.resposta_final,\n categoria: d.categoria, prioridade: d.prioridade, escalonado: d.exige_escalonamento === true, duplicada: d.duplicada } }];"
+      }
+    },
+    {
+      "id": "f2662ff6-bd48-47f6-9d31-511f58ae5a21",
+      "name": "Retorno de duplicada?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        4180,
+        100
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "0a3ad444-7082-4e33-a122-c3ca1ff05ad9",
+              "leftValue": "={{ $json.duplicada }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
       }
     }
   ],
@@ -735,7 +1012,7 @@
       "main": [
         [
           {
-            "node": "Responder duplicada",
+            "node": "Preparar demanda existente",
             "type": "main",
             "index": 0
           }
@@ -808,7 +1085,7 @@
       "main": [
         [
           {
-            "node": "Escalonar?",
+            "node": "Preparar demanda registrada",
             "type": "main",
             "index": 0
           }
@@ -819,14 +1096,14 @@
       "main": [
         [
           {
-            "node": "Encaminhar à equipe humana",
+            "node": "Consultar escalonamento",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "Responder ao portal (HTTP 201)",
+            "node": "Montar contrato de retorno",
             "type": "main",
             "index": 0
           }
@@ -835,6 +1112,130 @@
     },
     "Encaminhar à equipe humana": {
       "main": [
+        [
+          {
+            "node": "Verificar escalonamento confirmado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar demanda existente": {
+      "main": [
+        [
+          {
+            "node": "Contexto da demanda",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar demanda registrada": {
+      "main": [
+        [
+          {
+            "node": "Contexto da demanda",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contexto da demanda": {
+      "main": [
+        [
+          {
+            "node": "Escalonar?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar escalonamento": {
+      "main": [
+        [
+          {
+            "node": "Escalonamento encontrado?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Escalonamento encontrado?": {
+      "main": [
+        [
+          {
+            "node": "Confirmar encaminhamento",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Encaminhar à equipe humana",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verificar escalonamento confirmado": {
+      "main": [
+        [
+          {
+            "node": "Confirmar encaminhamento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Confirmar encaminhamento": {
+      "main": [
+        [
+          {
+            "node": "Confirmar demanda encaminhada",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Confirmar demanda encaminhada": {
+      "main": [
+        [
+          {
+            "node": "Montar contrato de retorno",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar contrato de retorno": {
+      "main": [
+        [
+          {
+            "node": "Retorno de duplicada?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retorno de duplicada?": {
+      "main": [
+        [
+          {
+            "node": "Responder duplicada",
+            "type": "main",
+            "index": 0
+          }
+        ],
         [
           {
             "node": "Responder ao portal (HTTP 201)",

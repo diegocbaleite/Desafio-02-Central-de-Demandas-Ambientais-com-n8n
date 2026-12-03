@@ -1,0 +1,53 @@
+{
+ "envio_com_falha": {
+  "http": 500,
+  "segundos": 16.7,
+  "corpo": "{\"message\":\"Error in workflow\"}"
+ },
+ "execucao": {
+  "id": "87",
+  "mode": "webhook",
+  "status": "error",
+  "startedAt": "2026-12-02T22:09:10.692Z",
+  "stoppedAt": "2026-12-02T22:09:27.304Z"
+ },
+ "falhas": [
+  {
+   "workflow": "Desafio 02 - 01 Recepção de demandas",
+   "no": "Classificar demanda",
+   "erro": "The resource you are requesting could not be found",
+   "execucao": "87",
+   "url_execucao": "http://localhost:5678/workflow/XJqrriGbAy2HyV46/executions/87",
+   "ocorrido_em": "2026-12-02T22:09:27.404Z",
+   "id": 1,
+   "createdAt": "2026-12-02T22:09:27.420Z",
+   "updatedAt": "2026-12-02T22:09:27.420Z"
+  }
+ ],
+ "demanda_gravada": [],
+ "reenvio_apos_restaurar": {
+  "http": 201,
+  "segundos": 5.0,
+  "corpo": {
+   "protocolo": "SEMA-20261202-00089",
+   "situacao": "REGISTRADA",
+   "resposta": "Prezado(a) Teste de Falha,\n\nSua solicitação de orientação sobre como inscrever um sítio no Cadastro Ambiental Rural foi registrada sob o protocolo SEMA-20261202-00089 e encaminhada à Coordenadoria do Cadastro Ambiental Rural. O prazo para a primeira resposta do setor é de até 5 dias úteis.\n\nEsta é uma mensagem automática, redigida com apoio de inteligência artificial. O andamento pode ser consultado pelo número de protocolo no assistente da Central.\n\nCentral de Atendimento da SEMA-MT",
+   "categoria": "CAR",
+   "prioridade": "BAIXA",
+   "escalonado": false
+  }
+ },
+ "segundo_reenvio": {
+  "http": 200,
+  "segundos": 0.3,
+  "corpo": {
+   "protocolo": "SEMA-20261202-00089",
+   "situacao": "DUPLICADA",
+   "resposta": "Esta demanda já havia sido registrada sob o protocolo SEMA-20261202-00089. Nenhum novo registro foi criado.",
+   "categoria": "CAR",
+   "prioridade": "BAIXA",
+   "escalonado": false
+  }
+ },
+ "linhas_TESTE_FALHA": 1
+}

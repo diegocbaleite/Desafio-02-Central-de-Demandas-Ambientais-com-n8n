@@ -12,7 +12,7 @@
         -360
       ],
       "parameters": {
-        "content": "## 02 · Escalonamento humano\nSub-workflow chamado pela **recepção** (Execute Sub-workflow) e pelo **assistente** (Call n8n Workflow Tool). Um único ponto de registro garante uma única fila humana.\n\nRegistra em `escalonamentos` com situação **AGUARDANDO ATENDIMENTO** e prazo pela prioridade (URGENTE: 2 h; demais: 5 dias úteis). Sem protocolo, gera um protocolo de atendimento. Devolve protocolo e prazo.\n\nSem Gmail (extensão opcional não implementada).",
+        "content": "## 02 · Fila humana idempotente\nValida origem, prioridade, protocolo, resumo e motivo. Para ASSISTENTE, contato válido e sessão são obrigatórios por código. Consulta pelo protocolo antes de inserir e reutiliza o atendimento existente, preservando prazo e situação. Sem protocolo, gera o identificador de atendimento.\n\nIdempotência sequencial; a proteção de concorrência das entradas públicas requer N8N_CONCURRENCY_PRODUCTION_LIMIT=1. Não existe restrição UNIQUE de protocolo na Data table.",
         "height": 300,
         "width": 640,
         "color": 4
@@ -72,7 +72,7 @@
         0
       ],
       "parameters": {
-        "jsCode": "// =====================================================================\n// Preparar registro de escalonamento\n// Ponto ÚNICO de entrada da fila humana: chamado pela recepção (com\n// protocolo) e pelo assistente (normalmente sem protocolo).\n// =====================================================================\nconst e = $input.first().json;\nconst agora = DateTime.now().setZone('America/Cuiaba');\n\n// Prioridade aceita somente os três valores do desafio; o resto vira NORMAL\nconst p = String(e.prioridade || '').trim().toUpperCase();\nconst prioridade = ['URGENTE', 'NORMAL', 'BAIXA'].includes(p) ? p : 'NORMAL';\n\n// Sem protocolo válido (caso do assistente): gera um protocolo de atendimento\n// no mesmo formato, a partir do id desta execução (único na instalação).\nlet protocolo = String(e.protocolo || '').trim().toUpperCase();\nconst gerado = !/^SEMA-\\d{8}-\\d{5,}$/.test(protocolo);\nif (gerado) protocolo = `SEMA-${agora.toFormat('yyyyLLdd')}-${String($execution.id).padStart(5, '0')}`;\n\n// Soma dias úteis (segunda a sexta), sem considerar feriados\nfunction somarDiasUteis(data, dias) {\n  let d = data;\n  while (dias > 0) {\n    d = d.plus({ days: 1 });\n    if (d.weekday <= 5) dias--;\n  }\n  return d;\n}\n\n// Prazo conforme a prioridade (documento da Central de Atendimento)\nconst urgente = prioridade === 'URGENTE';\nconst prazo = urgente ? 'contato da equipe de plantão em até 2 horas'\n                      : 'contato da equipe de atendimento em até 5 dias úteis';\nconst limite = urgente ? agora.plus({ hours: 2 }) : somarDiasUteis(agora, 5);\n\nreturn [{\n  json: {\n    protocolo,\n    origem: String(e.origem || 'ASSISTENTE').toUpperCase(),\n    prioridade,\n    motivo: String(e.motivo || '').trim(),\n    resumo: String(e.resumo || '').trim(),\n    contato: String(e.contato || '').trim(),\n    sessao: String(e.sessao || '').trim(),\n    situacao: 'AGUARDANDO ATENDIMENTO',\n    prazo,\n    prazo_limite: limite.toISO(),\n    registrado_em: agora.toISO(),\n  },\n}];\n"
+        "jsCode": "// Validação obrigatória no código, independentemente do prompt do agente.\nconst e = $input.first().json;\nconst origem = String(e.origem || 'ASSISTENTE').trim().toUpperCase();\nif (!['ASSISTENTE', 'RECEPCAO'].includes(origem)) throw new Error('Origem de atendimento inválida');\nconst prioridade = String(e.prioridade || 'NORMAL').trim().toUpperCase();\nif (!['URGENTE', 'NORMAL', 'BAIXA'].includes(prioridade)) throw new Error('Prioridade inválida');\nconst contato = String(e.contato || '').trim();\nconst sessao = String(e.sessao || '').trim();\nconst resumo = String(e.resumo || '').trim();\nconst motivo = String(e.motivo || '').trim();\nconst emailValido = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(contato) && contato.length <= 254;\nconst digitos = contato.replace(/\\D/g, '');\nconst telefoneValido = /^[+()\\d\\s.-]+$/.test(contato) && (/^\\d{10,11}$/.test(digitos) || /^55\\d{10,11}$/.test(digitos));\nif (origem === 'ASSISTENTE' && (!emailValido && !telefoneValido)) throw new Error('Informe um telefone ou e-mail válido antes de registrar o atendimento');\nif (origem === 'ASSISTENTE' && (!sessao || sessao.length > 200)) throw new Error('Sessão de atendimento ausente ou inválida');\nif (resumo.length < 10 || resumo.length > 1500 || motivo.length < 3 || motivo.length > 600 || contato.length > 400) throw new Error('Resumo, motivo ou contato fora dos limites permitidos');\nconst agora = DateTime.now().setZone('America/Cuiaba');\nlet protocolo = String(e.protocolo || '').trim().toUpperCase();\nif (protocolo && !/^SEMA-\\d{8}-\\d{5,}$/.test(protocolo)) throw new Error('Protocolo informado em formato inválido');\nif (!protocolo && origem === 'RECEPCAO') throw new Error('Recepção deve preservar o protocolo da demanda');\nif (!protocolo) protocolo = 'SEMA-' + agora.toFormat('yyyyLLdd') + '-' + String($execution.id).padStart(5, '0');\nfunction somarDiasUteis(data, dias) { let d = data; while (dias > 0) { d = d.plus({ days: 1 }); if (d.weekday <= 5) dias--; } return d; }\nconst urgente = prioridade === 'URGENTE';\nreturn [{ json: { protocolo, origem, prioridade, motivo, resumo, contato, sessao, situacao: 'AGUARDANDO ATENDIMENTO',\n prazo: urgente ? 'contato da equipe de plantão em até 2 horas' : 'contato da equipe de atendimento em até 5 dias úteis',\n prazo_limite: (urgente ? agora.plus({ hours: 2 }) : somarDiasUteis(agora, 5)).toISO(), registrado_em: agora.toISO() } }];"
       }
     },
     {
@@ -81,8 +81,8 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        200,
-        0
+        860,
+        100
       ],
       "parameters": {
         "resource": "row",
@@ -109,7 +109,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        420,
+        1300,
         0
       ],
       "parameters": {
@@ -118,31 +118,146 @@
             {
               "id": "fea11178-58a2-5657-a2bc-14b1e2712c3e",
               "name": "protocolo",
-              "value": "={{ $('Preparar registro').item.json.protocolo }}",
+              "value": "={{ $json.protocolo }}",
               "type": "string"
             },
             {
               "id": "aff49a65-97cb-5042-97af-b9309fe7f2de",
               "name": "situacao",
-              "value": "={{ $('Preparar registro').item.json.situacao }}",
+              "value": "={{ $json.situacao }}",
               "type": "string"
             },
             {
               "id": "faa31ff5-458a-5dd9-afc8-d8e405d0f7d3",
               "name": "prazo",
-              "value": "={{ $('Preparar registro').item.json.prazo }}",
+              "value": "={{ $json.prazo }}",
               "type": "string"
             },
             {
               "id": "0f395f18-2d7d-56a6-ad3c-aa9215e26ca2",
               "name": "prazo_limite",
-              "value": "={{ DateTime.fromISO($('Preparar registro').item.json.prazo_limite).toFormat('dd/LL/yyyy HH:mm') }}",
+              "value": "={{ DateTime.fromJSDate(new Date($json.prazo_limite)).setZone('America/Cuiaba').toFormat('dd/LL/yyyy HH:mm') }}",
               "type": "string"
+            },
+            {
+              "id": "78dfbcfa-d46f-4c06-bb23-2c527d4cfcd4",
+              "name": "confirmado",
+              "type": "boolean",
+              "value": "={{ true }}"
+            },
+            {
+              "id": "1f3cca7b-84a3-4e98-88db-26186cceb683",
+              "name": "reutilizado",
+              "type": "boolean",
+              "value": "={{ $json.reutilizado === true }}"
             }
           ]
         },
         "includeOtherFields": false,
         "options": {}
+      }
+    },
+    {
+      "id": "ccf6d168-bbaf-47ea-838b-40caced4c198",
+      "name": "Buscar escalonamento pelo protocolo",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        200,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "escalonamentos"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "protocolo",
+              "condition": "eq",
+              "keyValue": "={{ $json.protocolo }}"
+            }
+          ]
+        },
+        "limit": 2
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "id": "d48d929f-aa7a-4367-9554-6476324a005d",
+      "name": "Atendimento já registrado?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        420,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "d8efe331-9190-4e07-9620-52d176131185",
+              "leftValue": "={{ $json.protocolo || '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7683e020-c113-4858-b7c0-1301115c3423",
+      "name": "Reutilizar atendimento",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        640,
+        -140
+      ],
+      "parameters": {
+        "jsCode": "const rows = $input.all().map(i => i.json); if (rows.length !== 1) throw new Error('Fila com protocolos duplicados: revisão técnica necessária'); return [{ json: { ...rows[0], reutilizado: true } }];"
+      }
+    },
+    {
+      "id": "eda68f55-1f26-49ca-b95d-2cbf85dfa03f",
+      "name": "Preparar novo atendimento",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        640,
+        100
+      ],
+      "parameters": {
+        "jsCode": "return [{ json: $('Preparar registro').first().json }];"
+      }
+    },
+    {
+      "id": "1b895375-b16f-4b30-85a3-73c446baa300",
+      "name": "Confirmar novo atendimento",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1080,
+        100
+      ],
+      "parameters": {
+        "jsCode": "const r = $input.first().json; if (!r.id || !r.protocolo) throw new Error('Registro do atendimento não confirmado'); return [{ json: { ...r, reutilizado: false } }];"
       }
     }
   ],
@@ -162,7 +277,7 @@
       "main": [
         [
           {
-            "node": "Registrar escalonamento",
+            "node": "Buscar escalonamento pelo protocolo",
             "type": "main",
             "index": 0
           }
@@ -170,6 +285,68 @@
       ]
     },
     "Registrar escalonamento": {
+      "main": [
+        [
+          {
+            "node": "Confirmar novo atendimento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar escalonamento pelo protocolo": {
+      "main": [
+        [
+          {
+            "node": "Atendimento já registrado?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Atendimento já registrado?": {
+      "main": [
+        [
+          {
+            "node": "Reutilizar atendimento",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Preparar novo atendimento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reutilizar atendimento": {
+      "main": [
+        [
+          {
+            "node": "Devolver protocolo e prazo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar novo atendimento": {
+      "main": [
+        [
+          {
+            "node": "Registrar escalonamento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Confirmar novo atendimento": {
       "main": [
         [
           {

@@ -1,0 +1,473 @@
+{
+ "n": 22,
+ "duracao_media_s": 5.16,
+ "duracao_min": 4.27,
+ "duracao_max": 8.33,
+ "por_no": {
+  "Classificar demanda": {
+   "tempo_medio_s": 2.07,
+   "in_medio": 1440,
+   "out_medio": 164,
+   "in_total": 31678,
+   "out_total": 3610
+  },
+  "Redigir resposta": {
+   "tempo_medio_s": 1.61,
+   "in_medio": 530,
+   "out_medio": 113,
+   "in_total": 11665,
+   "out_total": 2483
+  },
+  "Revisar resposta": {
+   "tempo_medio_s": 1.14,
+   "in_medio": 641,
+   "out_medio": 38,
+   "in_total": 14104,
+   "out_total": 839
+  }
+ },
+ "execucoes": [
+  {
+   "execucao": "68",
+   "id_externo": "PORTAL-2026-1010",
+   "duracao_s": 4.71,
+   "Classificar demanda": {
+    "ms": 1780,
+    "in": 1428,
+    "out": 151
+   },
+   "Redigir resposta": {
+    "ms": 1553,
+    "in": 517,
+    "out": 95
+   },
+   "Revisar resposta": {
+    "ms": 911,
+    "in": 609,
+    "out": 22
+   }
+  },
+  {
+   "execucao": "66",
+   "id_externo": "EMAIL-2026-0463",
+   "duracao_s": 5.98,
+   "Classificar demanda": {
+    "ms": 1994,
+    "in": 1454,
+    "out": 161
+   },
+   "Redigir resposta": {
+    "ms": 1812,
+    "in": 546,
+    "out": 113
+   },
+   "Revisar resposta": {
+    "ms": 1840,
+    "in": 656,
+    "out": 122
+   }
+  },
+  {
+   "execucao": "64",
+   "id_externo": "WHATS-2026-0214",
+   "duracao_s": 8.33,
+   "Classificar demanda": {
+    "ms": 5531,
+    "in": 1394,
+    "out": 192
+   },
+   "Redigir resposta": {
+    "ms": 1504,
+    "in": 511,
+    "out": 98
+   },
+   "Revisar resposta": {
+    "ms": 998,
+    "in": 610,
+    "out": 22
+   }
+  },
+  {
+   "execucao": "62",
+   "id_externo": "PORTAL-2026-1009",
+   "duracao_s": 5.14,
+   "Classificar demanda": {
+    "ms": 1733,
+    "in": 1441,
+    "out": 150
+   },
+   "Redigir resposta": {
+    "ms": 1362,
+    "in": 532,
+    "out": 111
+   },
+   "Revisar resposta": {
+    "ms": 1644,
+    "in": 642,
+    "out": 22
+   }
+  },
+  {
+   "execucao": "61",
+   "id_externo": "WHATS-2026-0213",
+   "duracao_s": 4.51,
+   "Classificar demanda": {
+    "ms": 2030,
+    "in": 1433,
+    "out": 161
+   },
+   "Redigir resposta": {
+    "ms": 1327,
+    "in": 528,
+    "out": 95
+   },
+   "Revisar resposta": {
+    "ms": 920,
+    "in": 624,
+    "out": 22
+   }
+  },
+  {
+   "execucao": "59",
+   "id_externo": "EMAIL-2026-0462",
+   "duracao_s": 5.11,
+   "Classificar demanda": {
+    "ms": 1809,
+    "in": 1447,
+    "out": 168
+   },
+   "Redigir resposta": {
+    "ms": 1937,
+    "in": 521,
+    "out": 104
+   },
+   "Revisar resposta": {
+    "ms": 1106,
+    "in": 621,
+    "out": 22
+   }
+  },
+  {
+   "execucao": "57",
+   "id_externo": "PORTAL-2026-1008",
+   "duracao_s": 4.51,
+   "Classificar demanda": {
+    "ms": 1819,
+    "in": 1434,
+    "out": 164
+   },
+   "Redigir resposta": {
+    "ms": 1487,
+    "in": 533,
+    "out": 104
+   },
+   "Revisar resposta": {
+    "ms": 847,
+    "in": 638,
+    "out": 22
+   }
+  },
+  {
+   "execucao": "56",
+   "id_externo": "WHATS-2026-0212",
+   "duracao_s": 5.64,
+   "Classificar demanda": {
+    "ms": 1983,
+    "in": 1428,
+    "out": 171
+   },
+   "Redigir resposta": {
+    "ms": 1783,
+    "in": 547,
+    "out": 133
+   },
+   "Revisar resposta": {
+    "ms": 1615,
+    "in": 678,
+    "out": 63
+   }
+  },
+  {
+   "execucao": "55",
+   "id_externo": "PORTAL-2026-1007",
+   "duracao_s": 5.08,
+   "Classificar demanda": {
+    "ms": 2332,
+    "in": 1453,
+    "out": 211
+   },
+   "Redigir resposta": {
+    "ms": 1580,
+    "in": 526,
+    "out": 118
+   },
+   "Revisar resposta": {
+    "ms": 854,
+    "in": 644,
+    "out": 22
+   }
+  },
+  {
+   "execucao": "54",
+   "id_externo": "EMAIL-2026-0461",
+   "duracao_s": 4.8,
+   "Classificar demanda": {
+    "ms": 1858,
+    "in": 1422,
+    "out": 166
+   },
+   "Redigir resposta": {
+    "ms": 1763,
+    "in": 541,
+    "out": 149
+   },
+   "Revisar resposta": {
+    "ms": 919,
+    "in": 687,
+    "out": 22
+   }
+  },
+  {
+   "execucao": "53",
+   "id_externo": "PORTAL-2026-1006",
+   "duracao_s": 5.74,
+   "Classificar demanda": {
+    "ms": 2077,
+    "in": 1444,
+    "out": 179
+   },
+   "Redigir resposta": {
+    "ms": 1683,
+    "in": 560,
+    "out": 112
+   },
+   "Revisar resposta": {
+    "ms": 1707,
+    "in": 669,
+    "out": 73
+   }
+  },
+  {
+   "execucao": "52",
+   "id_externo": "WHATS-2026-0211",
+   "duracao_s": 5.64,
+   "Classificar demanda": {
+    "ms": 2382,
+    "in": 1428,
+    "out": 164
+   },
+   "Redigir resposta": {
+    "ms": 1626,
+    "in": 533,
+    "out": 122
+   },
+   "Revisar resposta": {
+    "ms": 1387,
+    "in": 652,
+    "out": 70
+   }
+  },
+  {
+   "execucao": "51",
+   "id_externo": "EMAIL-2026-0460",
+   "duracao_s": 5.53,
+   "Classificar demanda": {
+    "ms": 1840,
+    "in": 1444,
+    "out": 174
+   },
+   "Redigir resposta": {
+    "ms": 1778,
+    "in": 534,
+    "out": 129
+   },
+   "Revisar resposta": {
+    "ms": 1498,
+    "in": 658,
+    "out": 86
+   }
+  },
+  {
+   "execucao": "50",
+   "id_externo": "PORTAL-2026-1005",
+   "duracao_s": 4.44,
+   "Classificar demanda": {
+    "ms": 1713,
+    "in": 1449,
+    "out": 151
+   },
+   "Redigir resposta": {
+    "ms": 1504,
+    "in": 526,
+    "out": 93
+   },
+   "Revisar resposta": {
+    "ms": 853,
+    "in": 617,
+    "out": 22
+   }
+  },
+  {
+   "execucao": "49",
+   "id_externo": "WHATS-2026-0210",
+   "duracao_s": 4.64,
+   "Classificar demanda": {
+    "ms": 1725,
+    "in": 1427,
+    "out": 148
+   },
+   "Redigir resposta": {
+    "ms": 1348,
+    "in": 521,
+    "out": 96
+   },
+   "Revisar resposta": {
+    "ms": 988,
+    "in": 614,
+    "out": 22
+   }
+  },
+  {
+   "execucao": "48",
+   "id_externo": "PORTAL-2026-1004",
+   "duracao_s": 4.6,
+   "Classificar demanda": {
+    "ms": 1895,
+    "in": 1444,
+    "out": 145
+   },
+   "Redigir resposta": {
+    "ms": 1602,
+    "in": 518,
+    "out": 112
+   },
+   "Revisar resposta": {
+    "ms": 852,
+    "in": 628,
+    "out": 22
+   }
+  },
+  {
+   "execucao": "46",
+   "id_externo": "EMAIL-2026-0459",
+   "duracao_s": 5.4,
+   "Classificar demanda": {
+    "ms": 1893,
+    "in": 1451,
+    "out": 175
+   },
+   "Redigir resposta": {
+    "ms": 1559,
+    "in": 533,
+    "out": 106
+   },
+   "Revisar resposta": {
+    "ms": 1586,
+    "in": 636,
+    "out": 73
+   }
+  },
+  {
+   "execucao": "44",
+   "id_externo": "PORTAL-2026-1003",
+   "duracao_s": 4.5,
+   "Classificar demanda": {
+    "ms": 1810,
+    "in": 1454,
+    "out": 163
+   },
+   "Redigir resposta": {
+    "ms": 1357,
+    "in": 534,
+    "out": 113
+   },
+   "Revisar resposta": {
+    "ms": 886,
+    "in": 645,
+    "out": 22
+   }
+  },
+  {
+   "execucao": "43",
+   "id_externo": "EMAIL-2026-0458",
+   "duracao_s": 4.37,
+   "Classificar demanda": {
+    "ms": 1706,
+    "in": 1449,
+    "out": 158
+   },
+   "Redigir resposta": {
+    "ms": 1475,
+    "in": 523,
+    "out": 113
+   },
+   "Revisar resposta": {
+    "ms": 914,
+    "in": 634,
+    "out": 22
+   }
+  },
+  {
+   "execucao": "42",
+   "id_externo": "PORTAL-2026-1002",
+   "duracao_s": 4.87,
+   "Classificar demanda": {
+    "ms": 1695,
+    "in": 1432,
+    "out": 161
+   },
+   "Redigir resposta": {
+    "ms": 2009,
+    "in": 531,
+    "out": 122
+   },
+   "Revisar resposta": {
+    "ms": 889,
+    "in": 651,
+    "out": 22
+   }
+  },
+  {
+   "execucao": "41",
+   "id_externo": "EMAIL-2026-0457",
+   "duracao_s": 4.27,
+   "Classificar demanda": {
+    "ms": 1691,
+    "in": 1453,
+    "out": 145
+   },
+   "Redigir resposta": {
+    "ms": 1387,
+    "in": 519,
+    "out": 111
+   },
+   "Revisar resposta": {
+    "ms": 840,
+    "in": 628,
+    "out": 22
+   }
+  },
+  {
+   "execucao": "39",
+   "id_externo": "PORTAL-2026-1001",
+   "duracao_s": 5.69,
+   "Classificar demanda": {
+    "ms": 2195,
+    "in": 1469,
+    "out": 152
+   },
+   "Redigir resposta": {
+    "ms": 2034,
+    "in": 531,
+    "out": 134
+   },
+   "Revisar resposta": {
+    "ms": 985,
+    "in": 663,
+    "out": 22
+   }
+  }
+ ],
+ "total_in": 57447,
+ "total_out": 6932
+}

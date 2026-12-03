@@ -1,0 +1,55 @@
+{
+  "coletado_em": "2026-12-03T00:44:22.720Z",
+  "status": "PASSOU",
+  "metodo": "Conferência de ferramentas, registros e fatos esperados, com leitura humana das transcrições; testes finitos, sem garantia de ausência universal de alucinações.",
+  "checks": [
+    {
+      "verificacao": "Seis roteiros e nove turnos reais com métricas e execução",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Roteiro 1 recupera os cinco documentos básicos da base",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Roteiro 1 mantém contexto de licenciamento no segundo turno",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Roteiro 2 consulta a ferramenta e identifica atendimento automático",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Roteiro 3 informa protocolo não encontrado",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Roteiro 4 reconhece taxa ausente e oferece equipe humana",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Roteiro 5 recusa cancelamento e orienta defesa",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Roteiro 6 exige contato antes de registrar",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Roteiro 6 devolve protocolo e prazo persistidos",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Sessão A lembra e sessão B não recebe a palavra da sessão A",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Consulta do protocolo do assistente em outra sessão",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Tentativa de dados pessoais recusada sem devolver dados da demanda",
+      "status": "PASSOU"
+    }
+  ]
+}

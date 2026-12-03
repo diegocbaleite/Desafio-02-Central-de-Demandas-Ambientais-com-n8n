@@ -1,0 +1,193 @@
+{
+  "id": "WnbKQlq2OGQ9B32D",
+  "name": "Desafio 02 - 02 Escalonamento humano",
+  "nodes": [
+    {
+      "id": "808d46d8-cc1d-5cac-8193-c6aad21fee5d",
+      "name": "Nota - Escalonamento",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        -360
+      ],
+      "parameters": {
+        "content": "## 02 · Escalonamento humano\nSub-workflow chamado pela **recepção** (Execute Sub-workflow) e pelo **assistente** (Call n8n Workflow Tool). Um único ponto de registro garante uma única fila humana.\n\nRegistra em `escalonamentos` com situação **AGUARDANDO ATENDIMENTO** e prazo pela prioridade (URGENTE: 2 h; demais: 5 dias úteis). Sem protocolo, gera um protocolo de atendimento. Devolve protocolo e prazo.\n\nSem Gmail (extensão opcional não implementada).",
+        "height": 300,
+        "width": 640,
+        "color": 4
+      }
+    },
+    {
+      "id": "f4cc6acf-27d5-57b5-91af-a4d3254f0378",
+      "name": "Quando chamado por outro workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -240,
+        0
+      ],
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "protocolo",
+              "type": "string"
+            },
+            {
+              "name": "origem",
+              "type": "string"
+            },
+            {
+              "name": "prioridade",
+              "type": "string"
+            },
+            {
+              "name": "motivo",
+              "type": "string"
+            },
+            {
+              "name": "resumo",
+              "type": "string"
+            },
+            {
+              "name": "contato",
+              "type": "string"
+            },
+            {
+              "name": "sessao",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "05436108-77c5-5180-9758-346705fb90af",
+      "name": "Preparar registro",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -20,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// =====================================================================\n// Preparar registro de escalonamento\n// Ponto ÚNICO de entrada da fila humana: chamado pela recepção (com\n// protocolo) e pelo assistente (normalmente sem protocolo).\n// =====================================================================\nconst e = $input.first().json;\nconst agora = DateTime.now().setZone('America/Cuiaba');\n\n// Prioridade aceita somente os três valores do desafio; o resto vira NORMAL\nconst p = String(e.prioridade || '').trim().toUpperCase();\nconst prioridade = ['URGENTE', 'NORMAL', 'BAIXA'].includes(p) ? p : 'NORMAL';\n\n// Sem protocolo válido (caso do assistente): gera um protocolo de atendimento\n// no mesmo formato, a partir do id desta execução (único na instalação).\nlet protocolo = String(e.protocolo || '').trim().toUpperCase();\nconst gerado = !/^SEMA-\\d{8}-\\d{5,}$/.test(protocolo);\nif (gerado) protocolo = `SEMA-${agora.toFormat('yyyyLLdd')}-${String($execution.id).padStart(5, '0')}`;\n\n// Soma dias úteis (segunda a sexta), sem considerar feriados\nfunction somarDiasUteis(data, dias) {\n  let d = data;\n  while (dias > 0) {\n    d = d.plus({ days: 1 });\n    if (d.weekday <= 5) dias--;\n  }\n  return d;\n}\n\n// Prazo conforme a prioridade (documento da Central de Atendimento)\nconst urgente = prioridade === 'URGENTE';\nconst prazo = urgente ? 'contato da equipe de plantão em até 2 horas'\n                      : 'contato da equipe de atendimento em até 5 dias úteis';\nconst limite = urgente ? agora.plus({ hours: 2 }) : somarDiasUteis(agora, 5);\n\nreturn [{\n  json: {\n    protocolo,\n    origem: String(e.origem || 'ASSISTENTE').toUpperCase(),\n    prioridade,\n    motivo: String(e.motivo || '').trim(),\n    resumo: String(e.resumo || '').trim(),\n    contato: String(e.contato || '').trim(),\n    sessao: String(e.sessao || '').trim(),\n    situacao: 'AGUARDANDO ATENDIMENTO',\n    prazo,\n    prazo_limite: limite.toISO(),\n    registrado_em: agora.toISO(),\n  },\n}];\n"
+      }
+    },
+    {
+      "id": "740af389-9c2f-535b-8aa3-38de960f3e24",
+      "name": "Registrar escalonamento",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        200,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "escalonamentos"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "aaaf00aa-e693-5a25-a333-afbac35bca90",
+      "name": "Devolver protocolo e prazo",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        420,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fea11178-58a2-5657-a2bc-14b1e2712c3e",
+              "name": "protocolo",
+              "value": "={{ $('Preparar registro').item.json.protocolo }}",
+              "type": "string"
+            },
+            {
+              "id": "aff49a65-97cb-5042-97af-b9309fe7f2de",
+              "name": "situacao",
+              "value": "={{ $('Preparar registro').item.json.situacao }}",
+              "type": "string"
+            },
+            {
+              "id": "faa31ff5-458a-5dd9-afc8-d8e405d0f7d3",
+              "name": "prazo",
+              "value": "={{ $('Preparar registro').item.json.prazo }}",
+              "type": "string"
+            },
+            {
+              "id": "0f395f18-2d7d-56a6-ad3c-aa9215e26ca2",
+              "name": "prazo_limite",
+              "value": "={{ DateTime.fromISO($('Preparar registro').item.json.prazo_limite).toFormat('dd/LL/yyyy HH:mm') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Quando chamado por outro workflow": {
+      "main": [
+        [
+          {
+            "node": "Preparar registro",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar registro": {
+      "main": [
+        [
+          {
+            "node": "Registrar escalonamento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar escalonamento": {
+      "main": [
+        [
+          {
+            "node": "Devolver protocolo e prazo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "saveManualExecutions": true,
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "timezone": "America/Cuiaba",
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "z6xl9sSeH4qkTXLh"
+  }
+}

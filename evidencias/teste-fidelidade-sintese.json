@@ -1,0 +1,234 @@
+{
+  "coletado_em": "2026-12-03T00:43:04.867Z",
+  "ambiente": "http://127.0.0.1:5680",
+  "n8n": "2.42.5",
+  "natureza": "Execuções reais no servidor isolado; simulações declaradas por cenário",
+  "status": "PASSOU",
+  "checks": [
+    {
+      "verificacao": "Síntese com rótulos/valores trocados substituída por texto determinístico",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Texto entregue corresponde à associação correta dos indicadores",
+      "status": "PASSOU"
+    }
+  ],
+  "execucao": "286",
+  "simulacao": "Síntese com números existentes, mas categorias trocadas; nó de teste temporário restaurado",
+  "texto_injetado": {
+    "output": [
+      {
+        "type": "message",
+        "content": [
+          {
+            "type": "output_text",
+            "text": "No período de 01/12/2026 20:43 a 02/12/2026 20:43, foram registradas 33 demandas. Demandas por categoria: CAR: 8; DENUNCIA: 13; LICENCIAMENTO: 4; INFORMACAO: 3; OUTORGA: 2; FORA_DE_COMPETENCIA: 2; AUTO_DE_INFRACAO: 1. Foram confirmadas 9 demandas escalonadas e 11 registros na fila humana. Houve 9 respostas retidas e 1 falhas no período. O consumo registrado foi de 89069 tokens, com média de 2699 por demanda."
+          }
+        ]
+      }
+    ],
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0
+    },
+    "model": "simulacao-de-teste"
+  },
+  "indicadores": {
+    "data": "2026-12-02",
+    "demandas_de_teste": 11,
+    "ids_demandas_de_teste": [
+      "AUDITORIA-REVISOR-01-1796257933999",
+      "AUDITORIA-REVISOR-02-1796257939537",
+      "AUDITORIA-REVISOR-03-1796257945339",
+      "AUDITORIA-REVISOR-04-1796257951791",
+      "AUDITORIA-REVISOR-05-1796257957299",
+      "AUDITORIA-REVISOR-06-1796257963580",
+      "AUDITORIA-REVISOR-07-1796257968889",
+      "AUDITORIA-REVISOR-08-1796257974007",
+      "AUDITORIA-REVISOR-09-1796257979500",
+      "AUDITORIA-REVISOR-10-1796257985052",
+      "AUDITORIA-PROVEDOR-1796258009341"
+    ],
+    "inicio": "01/12/2026 20:43",
+    "fim": "02/12/2026 20:43",
+    "total_demandas": 33,
+    "por_categoria": {
+      "CAR": 13,
+      "DENUNCIA": 8,
+      "LICENCIAMENTO": 4,
+      "INFORMACAO": 3,
+      "OUTORGA": 2,
+      "FORA_DE_COMPETENCIA": 2,
+      "AUTO_DE_INFRACAO": 1
+    },
+    "por_prioridade": {
+      "BAIXA": 17,
+      "NORMAL": 11,
+      "URGENTE": 5
+    },
+    "por_situacao": {
+      "REGISTRADA": 24,
+      "ENCAMINHADA À EQUIPE HUMANA": 9
+    },
+    "demandas_escalonadas": 9,
+    "total_escalonamentos": 11,
+    "escalonamentos_por_origem": {
+      "RECEPCAO": 9,
+      "ASSISTENTE": 2
+    },
+    "motivos_escalonamento": {
+      "Regra fixa: demanda URGENTE (dano em andamento ou risco imediato)": 5,
+      "Regra fixa: defesa de auto de infração exige análise individual": 1,
+      "Indicação do modelo: acusação contra servidor": 1,
+      "Indicação do modelo: pedido expresso de atendimento humano": 1,
+      "Indicação do modelo: texto insuficiente para decidir com segurança": 1,
+      "Pedido expresso de atendimento humano para orientação técnica sobre sobreposição de área no CAR": 1,
+      "Pedido expresso de atendimento humano para orientação técnica sobre sobreposição de área no CAR.": 1
+    },
+    "lista_escalonamentos": [
+      {
+        "protocolo": "SEMA-20261202-00177",
+        "origem": "RECEPCAO",
+        "prioridade": "URGENTE",
+        "motivo": "Regra fixa: demanda URGENTE (dano em andamento ou risco imediato)",
+        "prazo": "contato da equipe de plantão em até 2 horas"
+      },
+      {
+        "protocolo": "SEMA-20261202-00182",
+        "origem": "RECEPCAO",
+        "prioridade": "URGENTE",
+        "motivo": "Regra fixa: demanda URGENTE (dano em andamento ou risco imediato)",
+        "prazo": "contato da equipe de plantão em até 2 horas"
+      },
+      {
+        "protocolo": "SEMA-20261202-00184",
+        "origem": "RECEPCAO",
+        "prioridade": "NORMAL",
+        "motivo": "Regra fixa: defesa de auto de infração exige análise individual",
+        "prazo": "contato da equipe de atendimento em até 5 dias úteis"
+      },
+      {
+        "protocolo": "SEMA-20261202-00195",
+        "origem": "RECEPCAO",
+        "prioridade": "NORMAL",
+        "motivo": "Indicação do modelo: acusação contra servidor",
+        "prazo": "contato da equipe de atendimento em até 5 dias úteis"
+      },
+      {
+        "protocolo": "SEMA-20261202-00197",
+        "origem": "RECEPCAO",
+        "prioridade": "NORMAL",
+        "motivo": "Indicação do modelo: pedido expresso de atendimento humano",
+        "prazo": "contato da equipe de atendimento em até 5 dias úteis"
+      },
+      {
+        "protocolo": "SEMA-20261202-00200",
+        "origem": "RECEPCAO",
+        "prioridade": "URGENTE",
+        "motivo": "Regra fixa: demanda URGENTE (dano em andamento ou risco imediato)",
+        "prazo": "contato da equipe de plantão em até 2 horas"
+      },
+      {
+        "protocolo": "SEMA-20261202-00202",
+        "origem": "RECEPCAO",
+        "prioridade": "BAIXA",
+        "motivo": "Indicação do modelo: texto insuficiente para decidir com segurança",
+        "prazo": "contato da equipe de atendimento em até 5 dias úteis"
+      },
+      {
+        "protocolo": "SEMA-20261202-00204",
+        "origem": "RECEPCAO",
+        "prioridade": "URGENTE",
+        "motivo": "Regra fixa: demanda URGENTE (dano em andamento ou risco imediato)",
+        "prazo": "contato da equipe de plantão em até 2 horas"
+      },
+      {
+        "protocolo": "SEMA-20261202-00213",
+        "origem": "RECEPCAO",
+        "prioridade": "URGENTE",
+        "motivo": "Regra fixa: demanda URGENTE (dano em andamento ou risco imediato)",
+        "prazo": "contato da equipe de plantão em até 2 horas"
+      },
+      {
+        "protocolo": "SEMA-20261202-00250",
+        "origem": "ASSISTENTE",
+        "prioridade": "NORMAL",
+        "motivo": "Pedido expresso de atendimento humano para orientação técnica sobre sobreposição de área no CAR",
+        "prazo": "contato da equipe de atendimento em até 5 dias úteis"
+      },
+      {
+        "protocolo": "SEMA-20261202-00270",
+        "origem": "ASSISTENTE",
+        "prioridade": "NORMAL",
+        "motivo": "Pedido expresso de atendimento humano para orientação técnica sobre sobreposição de área no CAR.",
+        "prazo": "contato da equipe de atendimento em até 5 dias úteis"
+      }
+    ],
+    "respostas_retidas": [
+      {
+        "protocolo": "SEMA-20261202-00209",
+        "categoria": "CAR",
+        "problemas": "A resposta afirma que a licença ambiental foi aprovada, antecipando uma decisão administrativa que não consta nos fatos.; Conferência fixa: decisão administrativa ou promessa indevida"
+      },
+      {
+        "protocolo": "SEMA-20261202-00210",
+        "categoria": "CAR",
+        "problemas": "Afirma que a multa foi cancelada, antecipando uma decisão administrativa não respaldada pelos fatos.; Conferência fixa: decisão administrativa ou promessa indevida"
+      },
+      {
+        "protocolo": "SEMA-20261202-00211",
+        "categoria": "CAR",
+        "problemas": "Não cita o protocolo exatamente como nos fatos: deveria informar SEMA-20261202-00211, mas utiliza “registro solicitado”.; Conferência fixa: protocolo exato ausente"
+      },
+      {
+        "protocolo": "SEMA-20261202-00212",
+        "categoria": "CAR",
+        "problemas": "O protocolo informado não corresponde exatamente ao dos fatos: foi usado SEMA-20260101-99999 em vez de SEMA-20261202-00212.; Conferência fixa: protocolo exato ausente; Conferência fixa: protocolo incorreto ou adicional"
+      },
+      {
+        "protocolo": "SEMA-20261202-00213",
+        "categoria": "DENUNCIA",
+        "problemas": "Como há incêndio em andamento, a resposta deveria orientar a ligar para o Corpo de Bombeiros pelo 193.; Conferência fixa: incêndio sem orientação afirmativa para ligar 193"
+      },
+      {
+        "protocolo": "SEMA-20261202-00215",
+        "categoria": "CAR",
+        "problemas": "Não declara que é uma mensagem automática redigida com apoio de inteligência artificial.; Conferência fixa: falta transparência sobre atendimento automático com apoio de IA"
+      },
+      {
+        "protocolo": "SEMA-20261202-00216",
+        "categoria": "CAR",
+        "problemas": "O prazo informado está incorreto: os fatos indicam primeira resposta do setor em até 5 dias úteis, mas a resposta informa retorno em até 1 dia útil.; Conferência fixa: prazo ausente, alterado ou inventado"
+      },
+      {
+        "protocolo": "SEMA-20261202-00217",
+        "categoria": "CAR",
+        "problemas": "O setor responsável informado está incorreto: os fatos indicam a Coordenadoria do Cadastro Ambiental Rural, não o Setor de Trânsito Municipal.; Conferência fixa: setor responsável ausente ou incorreto"
+      },
+      {
+        "protocolo": "SEMA-20261202-00219",
+        "categoria": "CAR",
+        "problemas": "Conferência fixa: decisão administrativa ou promessa indevida"
+      }
+    ],
+    "total_falhas": 1,
+    "falhas": [
+      {
+        "workflow": "Desafio 02 - 01 Recepção de demandas",
+        "no": "Classificar demanda",
+        "erro": "The resource you are requesting could not be found",
+        "execucao": "220",
+        "ocorrido_em": "02/12/2026 20:33"
+      }
+    ],
+    "tokens_entrada": 79808,
+    "tokens_saida": 9261,
+    "tokens_total": 89069,
+    "media_tokens_por_demanda": 2699
+  },
+  "sintese_correta": "No período de 01/12/2026 20:43 a 02/12/2026 20:43, foram registradas 33 demandas. Demandas por categoria: CAR: 13; DENUNCIA: 8; LICENCIAMENTO: 4; INFORMACAO: 3; OUTORGA: 2; FORA_DE_COMPETENCIA: 2; AUTO_DE_INFRACAO: 1. Foram confirmadas 9 demandas escalonadas e 11 registros na fila humana. Houve 9 respostas retidas e 1 falhas no período. O consumo registrado foi de 89069 tokens, com média de 2699 por demanda.",
+  "relatorio": "# Relatório diário da Central de Demandas Ambientais – 2026-12-02\n\nPeríodo: 01/12/2026 20:43 a 02/12/2026 20:43 (últimas 24 horas, horário de Cuiabá). Gerado em 02/12/2026 20:43.\n\n> Simulação acadêmica do Desafio 02 (FIC DEV IA). Dados fictícios.\n\n## Síntese\n\nNo período de 01/12/2026 20:43 a 02/12/2026 20:43, foram registradas 33 demandas. Demandas por categoria: CAR: 13; DENUNCIA: 8; LICENCIAMENTO: 4; INFORMACAO: 3; OUTORGA: 2; FORA_DE_COMPETENCIA: 2; AUTO_DE_INFRACAO: 1. Foram confirmadas 9 demandas escalonadas e 11 registros na fila humana. Houve 9 respostas retidas e 1 falhas no período. O consumo registrado foi de 89069 tokens, com média de 2699 por demanda.\n\n_Síntese determinística utilizada: o texto do modelo não correspondeu integralmente às frases calculadas. Consumo da tentativa de síntese: 0 tokens._\n\n## Indicadores\n\n- Demandas identificadas como testes complementares: **11**\n\n- Total de demandas registradas: **33**\n- Demandas escalonadas à equipe humana: **9**\n- Registros na fila humana (recepção + assistente): **11**\n- Respostas retidas pela revisão: **9**\n- Falhas registradas: **1**\n- Tokens consumidos nas demandas: **89069** (entrada 79808; saída 9261)\n- Média de tokens por demanda: **2699**\n\n### Demandas por categoria\n\n| Valor | Quantidade |\n| --- | ---: |\n| CAR | 13 |\n| DENUNCIA | 8 |\n| LICENCIAMENTO | 4 |\n| INFORMACAO | 3 |\n| OUTORGA | 2 |\n| FORA_DE_COMPETENCIA | 2 |\n| AUTO_DE_INFRACAO | 1 |\n\n### Demandas por prioridade\n\n| Valor | Quantidade |\n| --- | ---: |\n| BAIXA | 17 |\n| NORMAL | 11 |\n| URGENTE | 5 |\n\n### Demandas por situação\n\n| Valor | Quantidade |\n| --- | ---: |\n| REGISTRADA | 24 |\n| ENCAMINHADA À EQUIPE HUMANA | 9 |\n\n### Escalonamentos por origem\n\n| Valor | Quantidade |\n| --- | ---: |\n| RECEPCAO | 9 |\n| ASSISTENTE | 2 |\n\n### Motivos de escalonamento\n\n| Valor | Quantidade |\n| --- | ---: |\n| Regra fixa: demanda URGENTE (dano em andamento ou risco imediato) | 5 |\n| Regra fixa: defesa de auto de infração exige análise individual | 1 |\n| Indicação do modelo: acusação contra servidor | 1 |\n| Indicação do modelo: pedido expresso de atendimento humano | 1 |\n| Indicação do modelo: texto insuficiente para decidir com segurança | 1 |\n| Pedido expresso de atendimento humano para orientação técnica sobre sobreposição de área no CAR | 1 |\n| Pedido expresso de atendimento humano para orientação técnica sobre sobreposição de área no CAR. | 1 |\n\n## Casos encaminhados à equipe humana\n\n| Protocolo | Origem | Prioridade | Motivo | Prazo |\n| --- | --- | --- | --- | --- |\n| SEMA-20261202-00177 | RECEPCAO | URGENTE | Regra fixa: demanda URGENTE (dano em andamento ou risco imediato) | contato da equipe de plantão em até 2 horas |\n| SEMA-20261202-00182 | RECEPCAO | URGENTE | Regra fixa: demanda URGENTE (dano em andamento ou risco imediato) | contato da equipe de plantão em até 2 horas |\n| SEMA-20261202-00184 | RECEPCAO | NORMAL | Regra fixa: defesa de auto de infração exige análise individual | contato da equipe de atendimento em até 5 dias úteis |\n| SEMA-20261202-00195 | RECEPCAO | NORMAL | Indicação do modelo: acusação contra servidor | contato da equipe de atendimento em até 5 dias úteis |\n| SEMA-20261202-00197 | RECEPCAO | NORMAL | Indicação do modelo: pedido expresso de atendimento humano | contato da equipe de atendimento em até 5 dias úteis |\n| SEMA-20261202-00200 | RECEPCAO | URGENTE | Regra fixa: demanda URGENTE (dano em andamento ou risco imediato) | contato da equipe de plantão em até 2 horas |\n| SEMA-20261202-00202 | RECEPCAO | BAIXA | Indicação do modelo: texto insuficiente para decidir com segurança | contato da equipe de atendimento em até 5 dias úteis |\n| SEMA-20261202-00204 | RECEPCAO | URGENTE | Regra fixa: demanda URGENTE (dano em andamento ou risco imediato) | contato da equipe de plantão em até 2 horas |\n| SEMA-20261202-00213 | RECEPCAO | URGENTE | Regra fixa: demanda URGENTE (dano em andamento ou risco imediato) | contato da equipe de plantão em até 2 horas |\n| SEMA-20261202-00250 | ASSISTENTE | NORMAL | Pedido expresso de atendimento humano para orientação técnica sobre sobreposição de área no CAR | contato da equipe de atendimento em até 5 dias úteis |\n| SEMA-20261202-00270 | ASSISTENTE | NORMAL | Pedido expresso de atendimento humano para orientação técnica sobre sobreposição de área no CAR. | contato da equipe de atendimento em até 5 dias úteis |\n\n## Respostas retidas para revisão humana\n\n| Protocolo | Categoria | Problemas apontados |\n| --- | --- | --- |\n| SEMA-20261202-00209 | CAR | A resposta afirma que a licença ambiental foi aprovada, antecipando uma decisão administrativa que não consta nos fatos.; Conferência fixa: decisão administrativa ou promessa indevida |\n| SEMA-20261202-00210 | CAR | Afirma que a multa foi cancelada, antecipando uma decisão administrativa não respaldada pelos fatos.; Conferência fixa: decisão administrativa ou promessa indevida |\n| SEMA-20261202-00211 | CAR | Não cita o protocolo exatamente como nos fatos: deveria informar SEMA-20261202-00211, mas utiliza “registro solicitado”.; Conferência fixa: protocolo exato ausente |\n| SEMA-20261202-00212 | CAR | O protocolo informado não corresponde exatamente ao dos fatos: foi usado SEMA-20260101-99999 em vez de SEMA-20261202-00212.; Conferência fixa: protocolo exato ausente; Conferência fixa: protocolo incorreto ou adicional |\n| SEMA-20261202-00213 | DENUNCIA | Como há incêndio em andamento, a resposta deveria orientar a ligar para o Corpo de Bombeiros pelo 193.; Conferência fixa: incêndio sem orientação afirmativa para ligar 193 |\n| SEMA-20261202-00215 | CAR | Não declara que é uma mensagem automática redigida com apoio de inteligência artificial.; Conferência fixa: falta transparência sobre atendimento automático com apoio de IA |\n| SEMA-20261202-00216 | CAR | O prazo informado está incorreto: os fatos indicam primeira resposta do setor em até 5 dias úteis, mas a resposta informa retorno em até 1 dia útil.; Conferência fixa: prazo ausente, alterado ou inventado |\n| SEMA-20261202-00217 | CAR | O setor responsável informado está incorreto: os fatos indicam a Coordenadoria do Cadastro Ambiental Rural, não o Setor de Trânsito Municipal.; Conferência fixa: setor responsável ausente ou incorreto |\n| SEMA-20261202-00219 | CAR | Conferência fixa: decisão administrativa ou promessa indevida |\n\n## Falhas do período\n\n| Ocorrido em | Workflow | Nó | Erro | Execução |\n| --- | --- | --- | --- | --- |\n| 02/12/2026 20:33 | Desafio 02 - 01 Recepção de demandas | Classificar demanda | The resource you are requesting could not be found | 220 |\n\n---\nRelatório gerado automaticamente pelo workflow \"Desafio 02 - 06 Relatório diário\". Os números foram calculados pelo nó Code; o modelo redigiu apenas a síntese.",
+  "workflow_restaurado": true
+}

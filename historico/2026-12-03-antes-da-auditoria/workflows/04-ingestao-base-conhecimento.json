@@ -1,0 +1,279 @@
+{
+  "id": "o3MvY4JWAFvdudqV",
+  "name": "Desafio 02 - 04 Ingestão da base de conhecimento",
+  "nodes": [
+    {
+      "id": "e48b7588-1d69-593f-8b7c-75f3535e0739",
+      "name": "Nota - Ingestão",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -300,
+        -420
+      ],
+      "parameters": {
+        "content": "## 04 · Ingestão da base de conhecimento\nLê os 6 documentos de `~/.n8n-files/desafio02/documentos/`, divide em trechos (Default Data Loader), gera embeddings (`text-embedding-3-small`) e grava na **Simple Vector Store** `desafio02_base_conhecimento`, a MESMA chave usada pelo assistente.\n\nA Simple Vector Store fica na memória do processo e se perde ao reiniciar. Por isso há três gatilhos: **manual**, **ao iniciar o n8n** e **webhook protegido** `POST /webhook/desafio02-recarregar-base` (recarrega sem abrir o editor). `Clear Store` ligado evita trechos duplicados.",
+        "height": 320,
+        "width": 640,
+        "color": 4
+      }
+    },
+    {
+      "id": "a164ea64-aa01-556e-bf75-9a53372f171d",
+      "name": "Execução manual",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -280,
+        -60
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "22a7d07e-1629-5038-ba06-e702116bd184",
+      "name": "Ao iniciar o n8n",
+      "type": "n8n-nodes-base.n8nTrigger",
+      "typeVersion": 1,
+      "position": [
+        -280,
+        100
+      ],
+      "parameters": {
+        "events": [
+          "init"
+        ]
+      }
+    },
+    {
+      "id": "fa6e0855-687d-5183-8c4a-bab148591a93",
+      "name": "Recarregar base (webhook)",
+      "webhookId": "desafio02-recarregar-base",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -280,
+        260
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "desafio02-recarregar-base",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Chave da Central (Desafio 02)"
+        }
+      }
+    },
+    {
+      "id": "39d98146-5f2e-523a-b7a7-1e293e99f21a",
+      "name": "Ler documentos",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        100
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "C:/Users/Diego/.n8n-files/desafio02/documentos/*.md",
+        "options": {}
+      }
+    },
+    {
+      "id": "2301848c-e428-58a3-9d77-3adedc5978f7",
+      "name": "Base da Central (inserir)",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1.3,
+      "position": [
+        260,
+        100
+      ],
+      "parameters": {
+        "mode": "insert",
+        "memoryKey": {
+          "__rl": true,
+          "value": "desafio02_base_conhecimento",
+          "mode": "list",
+          "cachedResultName": "desafio02_base_conhecimento"
+        },
+        "clearStore": true
+      }
+    },
+    {
+      "id": "f60445da-735b-5ad7-a70d-cb9c1a2bb377",
+      "name": "Default Data Loader",
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        340,
+        320
+      ],
+      "parameters": {
+        "dataType": "binary",
+        "binaryMode": "allInputData",
+        "loader": "textLoader",
+        "textSplittingMode": "simple",
+        "options": {
+          "metadata": {
+            "metadataValues": [
+              {
+                "name": "arquivo",
+                "value": "={{ $json.fileName }}"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "1bec55f5-3cf3-5bf9-8b54-4e56b17ffa65",
+      "name": "Embeddings OpenAI",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "position": [
+        180,
+        320
+      ],
+      "parameters": {
+        "model": "text-embedding-3-small",
+        "options": {}
+      },
+      "credentials": {
+        "openAiApi": {
+          "name": "OpenAI (curso)"
+        }
+      }
+    },
+    {
+      "id": "7809dce8-9a9b-57bd-b732-5b49a45d9e18",
+      "name": "Resumo da carga",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "executeOnce": true,
+      "position": [
+        560,
+        100
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "00e84826-f8a7-5f60-acb3-faf7954009eb",
+              "name": "trechos_inseridos",
+              "value": "={{ $input.all().length }}",
+              "type": "number"
+            },
+            {
+              "id": "a93f9ed6-c772-56dc-9b12-a9fdcf41f739",
+              "name": "base",
+              "value": "desafio02_base_conhecimento",
+              "type": "string"
+            },
+            {
+              "id": "6a747e20-396b-5a50-acea-32ecded44f49",
+              "name": "carregada_em",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Execução manual": {
+      "main": [
+        [
+          {
+            "node": "Ler documentos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ao iniciar o n8n": {
+      "main": [
+        [
+          {
+            "node": "Ler documentos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recarregar base (webhook)": {
+      "main": [
+        [
+          {
+            "node": "Ler documentos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler documentos": {
+      "main": [
+        [
+          {
+            "node": "Base da Central (inserir)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Base da Central (inserir)",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Base da Central (inserir)",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Base da Central (inserir)": {
+      "main": [
+        [
+          {
+            "node": "Resumo da carga",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "saveManualExecutions": true,
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "timezone": "America/Cuiaba",
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "z6xl9sSeH4qkTXLh"
+  }
+}

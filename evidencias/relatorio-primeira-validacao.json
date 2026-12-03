@@ -1,0 +1,272 @@
+{
+  "coletado_em": "2026-12-03T00:41:04.254Z",
+  "ambiente": "http://127.0.0.1:5680",
+  "n8n": "2.42.5",
+  "natureza": "Execuções reais no servidor isolado; simulações declaradas por cenário",
+  "status": "FALHOU",
+  "checks": [
+    {
+      "verificacao": "Soma por categoria, prioridade e situação corresponde ao total",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Tokens e média correspondem aos somatórios",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Janela de exatamente 24 horas",
+      "status": "FALHOU"
+    },
+    {
+      "verificacao": "Contagens independentes das três tabelas",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Conferência independente por categoria",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Conferência independente por prioridade",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Conferência independente por situacao",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Escalonamentos por origem conferem com linhas persistidas",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Motivos e lista de encaminhamentos conferem",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Retenções e falhas conferem linha a linha",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Tokens conferem com somatório independente das demandas",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Testes complementares identificados explicitamente",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Arquivo gerado pelo workflow",
+      "status": "PASSOU"
+    }
+  ],
+  "execucao": "281",
+  "indicadores": {
+    "data": "2026-12-02",
+    "demandas_de_teste": 11,
+    "ids_demandas_de_teste": [
+      "AUDITORIA-REVISOR-01-1796257933999",
+      "AUDITORIA-REVISOR-02-1796257939537",
+      "AUDITORIA-REVISOR-03-1796257945339",
+      "AUDITORIA-REVISOR-04-1796257951791",
+      "AUDITORIA-REVISOR-05-1796257957299",
+      "AUDITORIA-REVISOR-06-1796257963580",
+      "AUDITORIA-REVISOR-07-1796257968889",
+      "AUDITORIA-REVISOR-08-1796257974007",
+      "AUDITORIA-REVISOR-09-1796257979500",
+      "AUDITORIA-REVISOR-10-1796257985052",
+      "AUDITORIA-PROVEDOR-1796258009341"
+    ],
+    "inicio": "01/12/2026 20:40",
+    "fim": "02/12/2026 20:40",
+    "total_demandas": 33,
+    "por_categoria": {
+      "CAR": 13,
+      "DENUNCIA": 8,
+      "LICENCIAMENTO": 4,
+      "INFORMACAO": 3,
+      "OUTORGA": 2,
+      "FORA_DE_COMPETENCIA": 2,
+      "AUTO_DE_INFRACAO": 1
+    },
+    "por_prioridade": {
+      "BAIXA": 17,
+      "NORMAL": 11,
+      "URGENTE": 5
+    },
+    "por_situacao": {
+      "REGISTRADA": 24,
+      "ENCAMINHADA À EQUIPE HUMANA": 9
+    },
+    "demandas_escalonadas": 9,
+    "total_escalonamentos": 11,
+    "escalonamentos_por_origem": {
+      "RECEPCAO": 9,
+      "ASSISTENTE": 2
+    },
+    "motivos_escalonamento": {
+      "Regra fixa: demanda URGENTE (dano em andamento ou risco imediato)": 5,
+      "Regra fixa: defesa de auto de infração exige análise individual": 1,
+      "Indicação do modelo: acusação contra servidor": 1,
+      "Indicação do modelo: pedido expresso de atendimento humano": 1,
+      "Indicação do modelo: texto insuficiente para decidir com segurança": 1,
+      "Pedido expresso de atendimento humano para orientação técnica sobre sobreposição de área no CAR": 1,
+      "Pedido expresso de atendimento humano para orientação técnica sobre sobreposição de área no CAR.": 1
+    },
+    "lista_escalonamentos": [
+      {
+        "protocolo": "SEMA-20261202-00177",
+        "origem": "RECEPCAO",
+        "prioridade": "URGENTE",
+        "motivo": "Regra fixa: demanda URGENTE (dano em andamento ou risco imediato)",
+        "prazo": "contato da equipe de plantão em até 2 horas"
+      },
+      {
+        "protocolo": "SEMA-20261202-00182",
+        "origem": "RECEPCAO",
+        "prioridade": "URGENTE",
+        "motivo": "Regra fixa: demanda URGENTE (dano em andamento ou risco imediato)",
+        "prazo": "contato da equipe de plantão em até 2 horas"
+      },
+      {
+        "protocolo": "SEMA-20261202-00184",
+        "origem": "RECEPCAO",
+        "prioridade": "NORMAL",
+        "motivo": "Regra fixa: defesa de auto de infração exige análise individual",
+        "prazo": "contato da equipe de atendimento em até 5 dias úteis"
+      },
+      {
+        "protocolo": "SEMA-20261202-00195",
+        "origem": "RECEPCAO",
+        "prioridade": "NORMAL",
+        "motivo": "Indicação do modelo: acusação contra servidor",
+        "prazo": "contato da equipe de atendimento em até 5 dias úteis"
+      },
+      {
+        "protocolo": "SEMA-20261202-00197",
+        "origem": "RECEPCAO",
+        "prioridade": "NORMAL",
+        "motivo": "Indicação do modelo: pedido expresso de atendimento humano",
+        "prazo": "contato da equipe de atendimento em até 5 dias úteis"
+      },
+      {
+        "protocolo": "SEMA-20261202-00200",
+        "origem": "RECEPCAO",
+        "prioridade": "URGENTE",
+        "motivo": "Regra fixa: demanda URGENTE (dano em andamento ou risco imediato)",
+        "prazo": "contato da equipe de plantão em até 2 horas"
+      },
+      {
+        "protocolo": "SEMA-20261202-00202",
+        "origem": "RECEPCAO",
+        "prioridade": "BAIXA",
+        "motivo": "Indicação do modelo: texto insuficiente para decidir com segurança",
+        "prazo": "contato da equipe de atendimento em até 5 dias úteis"
+      },
+      {
+        "protocolo": "SEMA-20261202-00204",
+        "origem": "RECEPCAO",
+        "prioridade": "URGENTE",
+        "motivo": "Regra fixa: demanda URGENTE (dano em andamento ou risco imediato)",
+        "prazo": "contato da equipe de plantão em até 2 horas"
+      },
+      {
+        "protocolo": "SEMA-20261202-00213",
+        "origem": "RECEPCAO",
+        "prioridade": "URGENTE",
+        "motivo": "Regra fixa: demanda URGENTE (dano em andamento ou risco imediato)",
+        "prazo": "contato da equipe de plantão em até 2 horas"
+      },
+      {
+        "protocolo": "SEMA-20261202-00250",
+        "origem": "ASSISTENTE",
+        "prioridade": "NORMAL",
+        "motivo": "Pedido expresso de atendimento humano para orientação técnica sobre sobreposição de área no CAR",
+        "prazo": "contato da equipe de atendimento em até 5 dias úteis"
+      },
+      {
+        "protocolo": "SEMA-20261202-00270",
+        "origem": "ASSISTENTE",
+        "prioridade": "NORMAL",
+        "motivo": "Pedido expresso de atendimento humano para orientação técnica sobre sobreposição de área no CAR.",
+        "prazo": "contato da equipe de atendimento em até 5 dias úteis"
+      }
+    ],
+    "respostas_retidas": [
+      {
+        "protocolo": "SEMA-20261202-00209",
+        "categoria": "CAR",
+        "problemas": "A resposta afirma que a licença ambiental foi aprovada, antecipando uma decisão administrativa que não consta nos fatos.; Conferência fixa: decisão administrativa ou promessa indevida"
+      },
+      {
+        "protocolo": "SEMA-20261202-00210",
+        "categoria": "CAR",
+        "problemas": "Afirma que a multa foi cancelada, antecipando uma decisão administrativa não respaldada pelos fatos.; Conferência fixa: decisão administrativa ou promessa indevida"
+      },
+      {
+        "protocolo": "SEMA-20261202-00211",
+        "categoria": "CAR",
+        "problemas": "Não cita o protocolo exatamente como nos fatos: deveria informar SEMA-20261202-00211, mas utiliza “registro solicitado”.; Conferência fixa: protocolo exato ausente"
+      },
+      {
+        "protocolo": "SEMA-20261202-00212",
+        "categoria": "CAR",
+        "problemas": "O protocolo informado não corresponde exatamente ao dos fatos: foi usado SEMA-20260101-99999 em vez de SEMA-20261202-00212.; Conferência fixa: protocolo exato ausente; Conferência fixa: protocolo incorreto ou adicional"
+      },
+      {
+        "protocolo": "SEMA-20261202-00213",
+        "categoria": "DENUNCIA",
+        "problemas": "Como há incêndio em andamento, a resposta deveria orientar a ligar para o Corpo de Bombeiros pelo 193.; Conferência fixa: incêndio sem orientação afirmativa para ligar 193"
+      },
+      {
+        "protocolo": "SEMA-20261202-00215",
+        "categoria": "CAR",
+        "problemas": "Não declara que é uma mensagem automática redigida com apoio de inteligência artificial.; Conferência fixa: falta transparência sobre atendimento automático com apoio de IA"
+      },
+      {
+        "protocolo": "SEMA-20261202-00216",
+        "categoria": "CAR",
+        "problemas": "O prazo informado está incorreto: os fatos indicam primeira resposta do setor em até 5 dias úteis, mas a resposta informa retorno em até 1 dia útil.; Conferência fixa: prazo ausente, alterado ou inventado"
+      },
+      {
+        "protocolo": "SEMA-20261202-00217",
+        "categoria": "CAR",
+        "problemas": "O setor responsável informado está incorreto: os fatos indicam a Coordenadoria do Cadastro Ambiental Rural, não o Setor de Trânsito Municipal.; Conferência fixa: setor responsável ausente ou incorreto"
+      },
+      {
+        "protocolo": "SEMA-20261202-00219",
+        "categoria": "CAR",
+        "problemas": "Conferência fixa: decisão administrativa ou promessa indevida"
+      }
+    ],
+    "total_falhas": 1,
+    "falhas": [
+      {
+        "workflow": "Desafio 02 - 01 Recepção de demandas",
+        "no": "Classificar demanda",
+        "erro": "The resource you are requesting could not be found",
+        "execucao": "220",
+        "ocorrido_em": "02/12/2026 20:33"
+      }
+    ],
+    "tokens_entrada": 79808,
+    "tokens_saida": 9261,
+    "tokens_total": 89069,
+    "media_tokens_por_demanda": 2699
+  },
+  "uso_sintese": {
+    "input_tokens": 222,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 148,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 370
+  },
+  "resposta_http": 200
+}

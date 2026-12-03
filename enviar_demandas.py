@@ -32,7 +32,8 @@ import httpx
 from dotenv import load_dotenv
 
 BASE = Path(__file__).resolve().parent
-load_dotenv(BASE.parents[2] / ".env")   # .env na raiz do curso
+load_dotenv(BASE / ".env")             # clone independente; não sobrescreve o ambiente
+load_dotenv(BASE.parents[2] / ".env")   # compatibilidade com a estrutura original do curso
 
 
 def carregar_gabarito() -> list[dict]:
@@ -45,12 +46,24 @@ def conferir(esperado: dict, status: int, corpo: dict) -> list[str]:
     if esperado["envio"] == "invalida":
         return [] if status == 422 else [f"esperado HTTP 422, recebido {status}"]
     if esperado["envio"] == "duplicada":
-        return [] if corpo.get("situacao") == "DUPLICADA" else ["reenvio não reconhecido como duplicado"]
+        erros = []
+        if status != 200:
+            erros.append(f"esperado HTTP 200, recebido {status}")
+        if corpo.get("situacao") != "DUPLICADA":
+            erros.append("reenvio não reconhecido como duplicado")
+        if not corpo.get("protocolo"):
+            erros.append("protocolo original ausente")
+        return erros
     erros = []
+    if status != 201:
+        erros.append(f"esperado HTTP 201, recebido {status}")
+    for campo in ("protocolo", "situacao", "resposta"):
+        if not isinstance(corpo.get(campo), str) or not corpo[campo].strip():
+            erros.append(f"campo obrigatório ausente ou inválido: {campo}")
     for campo in ("categoria", "prioridade"):
         if corpo.get(campo) != esperado[campo]:
             erros.append(f"{campo}: {corpo.get(campo)} (gabarito {esperado[campo]})")
-    if bool(corpo.get("escalonado")) != (esperado["escalonar"] == "sim"):
+    if not isinstance(corpo.get("escalonado"), bool) or corpo.get("escalonado") != (esperado["escalonar"] == "sim"):
         erros.append(f"escalonado: {corpo.get('escalonado')} (gabarito {esperado['escalonar']})")
     return erros
 
@@ -59,6 +72,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--teste", action="store_true", help="usa a URL de teste (/webhook-test/)")
     parser.add_argument("--caminho", default="desafio02-demandas", help="caminho (path) do nó Webhook")
+    parser.add_argument("--saida", type=Path, default=BASE / "dados" / "resultado_envio.json",
+                        help="arquivo de resultado; use outro caminho para preservar a execução oficial")
     parser.add_argument("--somente", nargs="*", help="envia apenas os id_externo indicados")
     args = parser.parse_args()
 
@@ -68,6 +83,8 @@ def main() -> None:
 
     demandas = json.loads((BASE / "dados" / "demandas.json").read_text(encoding="utf-8"))
     gabarito = carregar_gabarito()
+    if len(demandas) != len(gabarito):
+        raise ValueError("Quantidade de demandas diferente da quantidade de linhas do gabarito")
     resultados, acertos, conferidas, inicio_total = [], 0, 0, time.perf_counter()
 
     with httpx.Client(timeout=180) as cliente:
@@ -82,6 +99,10 @@ def main() -> None:
             except ValueError:
                 corpo = {"texto": r.text}
             divergencias = conferir(esperado, r.status_code, corpo)
+            if esperado["envio"] == "duplicada":
+                anterior = next((x for x in resultados if x["id_externo"] == demanda["id_externo"] and x["http"] == 201), None)
+                if anterior and corpo.get("protocolo") != anterior["resposta"].get("protocolo"):
+                    divergencias.append("reenvio não preservou o protocolo original")
             conferidas += 1
             acertos += not divergencias
             marca = "ok " if not divergencias else "DIF"
@@ -94,8 +115,11 @@ def main() -> None:
 
     total = time.perf_counter() - inicio_total
     print(f"\n{conferidas} envios em {total:.0f} s; {acertos} conferem com o gabarito.")
-    (BASE / "dados" / "resultado_envio.json").write_text(
+    args.saida.parent.mkdir(parents=True, exist_ok=True)
+    args.saida.write_text(
         json.dumps(resultados, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if acertos != conferidas:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,46 @@
+{
+ "execucoes_ingestao": [
+  {
+   "id": "92",
+   "mode": "trigger",
+   "status": "success",
+   "startedAt": "2026-12-02T22:10:53.267Z",
+   "gatilho": [
+    "Ao iniciar o n8n"
+   ],
+   "resumo": {
+    "trechos_inseridos": 17,
+    "base": "desafio02_base_conhecimento",
+    "carregada_em": "2026-12-02T18:10:55.250-04:00"
+   }
+  },
+  {
+   "id": "1",
+   "mode": "webhook",
+   "status": "success",
+   "startedAt": "2026-12-02T21:59:41.364Z",
+   "gatilho": [
+    "Recarregar base (webhook)"
+   ],
+   "resumo": {
+    "trechos_inseridos": 17,
+    "base": "desafio02_base_conhecimento",
+    "carregada_em": "2026-12-02T17:59:43.176-04:00"
+   }
+  }
+ ],
+ "publicados": {
+  "Desafio 02 - 06 Relatório diário": true,
+  "Desafio 02 - 03 Consulta de protocolo": true,
+  "Desafio 02 - 05 Assistente da Central": true,
+  "Desafio 02 - 02 Escalonamento humano": true,
+  "Desafio 02 - 01 Recepção de demandas": true,
+  "Desafio 02 - 04 Ingestão da base de conhecimento": true,
+  "Desafio 02 - 07 Tratamento de falhas": true
+ },
+ "chat_apos_reinicio": {
+  "http": 200,
+  "s": 6.8,
+  "resposta": "Sou um assistente virtual automático da SEMA-MT. Conforme os documentos da Central, o poço para consumo doméstico de uma residência é considerado uso insignificante e dispensado de outorga, mas deve ser registrado gratuitamente no cadastro de usuários de recursos hídricos. A perfuração deve ser realizada por empresa habilitada."
+ }
+}

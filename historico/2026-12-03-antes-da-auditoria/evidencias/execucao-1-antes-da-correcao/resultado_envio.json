@@ -1,0 +1,334 @@
+[
+  {
+    "id_externo": "PORTAL-2026-1001",
+    "http": 201,
+    "segundos": 5.15,
+    "resposta": {
+      "protocolo": "SEMA-20261202-00007",
+      "situacao": "ENCAMINHADA À EQUIPE HUMANA",
+      "resposta": "Prezado(a) Lucimara Prado Santana,\n\nEm caso de ainda não ter ligado, ligue imediatamente para o Corpo de Bombeiros pelo número 193. Sua denúncia foi registrada sob o protocolo SEMA-20261202-00007 e encaminhada à Coordenadoria de Fiscalização (equipe de plantão), com contato da equipe de plantão em até 2 horas.\n\nA demanda também foi encaminhada à equipe de atendimento humano da Central.\n\nEsta é uma mensagem automática, redigida com apoio de inteligência artificial. O andamento pode ser consultado pelo número de protocolo no assistente da Central.\n\nCentral de Atendimento da SEMA-MT",
+      "categoria": "DENUNCIA",
+      "prioridade": "URGENTE",
+      "escalonado": true
+    },
+    "divergencias": []
+  },
+  {
+    "id_externo": "EMAIL-2026-0457",
+    "http": 201,
+    "segundos": 4.66,
+    "resposta": {
+      "protocolo": "SEMA-20261202-00009",
+      "situacao": "REGISTRADA",
+      "resposta": "Prezado(a) Geraldo Antunes Rocha,\n\nSua demanda sobre prazo e documentação para renovação da licença de operação de posto em Sinop foi registrada sob o protocolo SEMA-20261202-00009 e está sob responsabilidade da Coordenadoria de Licenciamento. A primeira resposta do setor ocorrerá em até 5 dias úteis.\n\nEsta é uma mensagem automática, redigida com apoio de inteligência artificial. O andamento pode ser consultado pelo número de protocolo no assistente da Central.\n\nCentral de Atendimento da SEMA-MT",
+      "categoria": "LICENCIAMENTO",
+      "prioridade": "NORMAL",
+      "escalonado": false
+    },
+    "divergencias": []
+  },
+  {
+    "id_externo": "PORTAL-2026-1002",
+    "http": 201,
+    "segundos": 4.72,
+    "resposta": {
+      "protocolo": "SEMA-20261202-00010",
+      "situacao": "REGISTRADA",
+      "resposta": "Prezado(a) Tereza Cristina Lobo,\n\nSua demanda foi registrada sob o protocolo SEMA-20261202-00010 e encaminhada à Coordenadoria de Licenciamento. A primeira resposta do setor ocorrerá em até 5 dias úteis.\n\nEsta é uma mensagem automática, redigida com apoio de inteligência artificial. O andamento pode ser consultado pelo número de protocolo no assistente da Central.\n\nCentral de Atendimento da SEMA-MT",
+      "categoria": "LICENCIAMENTO",
+      "prioridade": "BAIXA",
+      "escalonado": false
+    },
+    "divergencias": []
+  },
+  {
+    "id_externo": "EMAIL-2026-0458",
+    "http": 201,
+    "segundos": 5.64,
+    "resposta": {
+      "protocolo": "SEMA-20261202-00011",
+      "situacao": "REGISTRADA",
+      "resposta": "Prezado(a) Anderson Kenji Matsuda,\n\nA Central de Atendimento da SEMA-MT recebeu sua demanda e a registrou sob o protocolo SEMA-20261202-00011. O assunto foi direcionado ao setor Coordenadoria de Licenciamento, com o seguinte prazo: primeira resposta do setor em até 5 dias úteis.\n\nEsta é uma mensagem automática padrão do sistema da Central. O andamento pode ser consultado pelo número de protocolo no assistente da Central.\n\nCentral de Atendimento da SEMA-MT",
+      "categoria": "LICENCIAMENTO",
+      "prioridade": "NORMAL",
+      "escalonado": false
+    },
+    "divergencias": []
+  },
+  {
+    "id_externo": "PORTAL-2026-1003",
+    "http": 201,
+    "segundos": 5.2,
+    "resposta": {
+      "protocolo": "SEMA-20261202-00012",
+      "situacao": "ENCAMINHADA À EQUIPE HUMANA",
+      "resposta": "Prezado(a) Raimundo Nonato Batista,\n\nSua denúncia foi registrada sob o protocolo SEMA-20261202-00012 e encaminhada à Coordenadoria de Fiscalização (equipe de plantão). A equipe de atendimento humano da Central foi acionada, com contato da equipe de plantão em até 2 horas.\n\nEsta é uma mensagem automática, redigida com apoio de inteligência artificial. O andamento pode ser consultado pelo número de protocolo no assistente da Central.\n\nCentral de Atendimento da SEMA-MT",
+      "categoria": "DENUNCIA",
+      "prioridade": "URGENTE",
+      "escalonado": true
+    },
+    "divergencias": []
+  },
+  {
+    "id_externo": "EMAIL-2026-0459",
+    "http": 201,
+    "segundos": 4.73,
+    "resposta": {
+      "protocolo": "SEMA-20261202-00014",
+      "situacao": "ENCAMINHADA À EQUIPE HUMANA",
+      "resposta": "Prezado(a) Fabiana Moreira Lins,\n\nSua demanda foi registrada sob o protocolo SEMA-20261202-00014 e encaminhada à equipe de atendimento humano da Central. O setor responsável é a Assessoria de Julgamento de Processos, com primeira resposta em até 5 dias úteis.\n\nEsta é uma mensagem automática, redigida com apoio de inteligência artificial. O andamento pode ser consultado pelo número de protocolo no assistente da Central.\n\nCentral de Atendimento da SEMA-MT",
+      "categoria": "AUTO_DE_INFRACAO",
+      "prioridade": "NORMAL",
+      "escalonado": true
+    },
+    "divergencias": []
+  },
+  {
+    "id_externo": "PORTAL-2026-1004",
+    "http": 201,
+    "segundos": 5.95,
+    "resposta": {
+      "protocolo": "SEMA-20261202-00016",
+      "situacao": "REGISTRADA",
+      "resposta": "Prezado(a) Joaquim Pedroso Neto,\n\nA Central de Atendimento da SEMA-MT recebeu sua demanda e a registrou sob o protocolo SEMA-20261202-00016. O assunto foi direcionado ao setor Coordenadoria do Cadastro Ambiental Rural, com o seguinte prazo: primeira resposta do setor em até 5 dias úteis.\n\nEsta é uma mensagem automática padrão do sistema da Central. O andamento pode ser consultado pelo número de protocolo no assistente da Central.\n\nCentral de Atendimento da SEMA-MT",
+      "categoria": "CAR",
+      "prioridade": "NORMAL",
+      "escalonado": false
+    },
+    "divergencias": []
+  },
+  {
+    "id_externo": "WHATS-2026-0210",
+    "http": 201,
+    "segundos": 4.94,
+    "resposta": {
+      "protocolo": "SEMA-20261202-00017",
+      "situacao": "REGISTRADA",
+      "resposta": "Prezado(a) Maria das Dores Arruda,\n\nSua demanda foi registrada sob o protocolo SEMA-20261202-00017 e será tratada pela Coordenadoria do Cadastro Ambiental Rural. O setor enviará a primeira resposta em até 5 dias úteis.\n\nEsta é uma mensagem automática, redigida com apoio de inteligência artificial. O andamento pode ser consultado pelo número de protocolo no assistente da Central.\n\nCentral de Atendimento da SEMA-MT",
+      "categoria": "CAR",
+      "prioridade": "BAIXA",
+      "escalonado": false
+    },
+    "divergencias": []
+  },
+  {
+    "id_externo": "PORTAL-2026-1005",
+    "http": 201,
+    "segundos": 4.08,
+    "resposta": {
+      "protocolo": "SEMA-20261202-00018",
+      "situacao": "REGISTRADA",
+      "resposta": "Prezado(a) Cleiton Rodrigues Faria,\n\nSua denúncia foi registrada sob o protocolo SEMA-20261202-00018 e encaminhada à Coordenadoria de Fiscalização. A primeira resposta do setor ocorrerá em até 5 dias úteis.\n\nEsta é uma mensagem automática, redigida com apoio de inteligência artificial. O andamento pode ser consultado pelo número de protocolo no assistente da Central.\n\nCentral de Atendimento da SEMA-MT",
+      "categoria": "DENUNCIA",
+      "prioridade": "NORMAL",
+      "escalonado": false
+    },
+    "divergencias": []
+  },
+  {
+    "id_externo": "EMAIL-2026-0460",
+    "http": 201,
+    "segundos": 6.87,
+    "resposta": {
+      "protocolo": "SEMA-20261202-00019",
+      "situacao": "REGISTRADA",
+      "resposta": "Prezado(a) Laticínios Serra Azul Ltda.,\n\nA Central de Atendimento da SEMA-MT recebeu sua demanda e a registrou sob o protocolo SEMA-20261202-00019. O assunto foi direcionado ao setor Coordenadoria de Recursos Hídricos, com o seguinte prazo: primeira resposta do setor em até 5 dias úteis.\n\nEsta é uma mensagem automática padrão do sistema da Central. O andamento pode ser consultado pelo número de protocolo no assistente da Central.\n\nCentral de Atendimento da SEMA-MT",
+      "categoria": "OUTORGA",
+      "prioridade": "NORMAL",
+      "escalonado": false
+    },
+    "divergencias": []
+  },
+  {
+    "id_externo": "WHATS-2026-0211",
+    "http": 201,
+    "segundos": 4.58,
+    "resposta": {
+      "protocolo": "SEMA-20261202-00020",
+      "situacao": "REGISTRADA",
+      "resposta": "Prezado(a) Sebastião Correa Leite,\n\nSua demanda foi registrada sob o protocolo SEMA-20261202-00020 e será tratada pela Coordenadoria de Recursos Hídricos. O prazo para a primeira resposta do setor é de até 5 dias úteis.\n\nEsta é uma mensagem automática, redigida com apoio de inteligência artificial. O andamento pode ser consultado pelo número de protocolo no assistente da Central.\n\nCentral de Atendimento da SEMA-MT",
+      "categoria": "OUTORGA",
+      "prioridade": "BAIXA",
+      "escalonado": false
+    },
+    "divergencias": []
+  },
+  {
+    "id_externo": "PORTAL-2026-1006",
+    "http": 201,
+    "segundos": 4.95,
+    "resposta": {
+      "protocolo": "SEMA-20261202-00021",
+      "situacao": "REGISTRADA",
+      "resposta": "Prezado(a) Beatriz Yamamoto Cardoso,\n\nSua solicitação foi registrada sob o protocolo SEMA-20261202-00021 e será tratada pela Ouvidoria Setorial, no prazo de até 20 dias, prorrogáveis por mais 10 dias mediante justificativa (Lei nº 12.527/2011).\n\nEsta é uma mensagem automática, redigida com apoio de inteligência artificial. O andamento pode ser consultado pelo número de protocolo no assistente da Central.\n\nCentral de Atendimento da SEMA-MT",
+      "categoria": "INFORMACAO",
+      "prioridade": "NORMAL",
+      "escalonado": false
+    },
+    "divergencias": []
+  },
+  {
+    "id_externo": "EMAIL-2026-0461",
+    "http": 201,
+    "segundos": 4.73,
+    "resposta": {
+      "protocolo": "SEMA-20261202-00022",
+      "situacao": "REGISTRADA",
+      "resposta": "Prezado(a) Osvaldo Teixeira Ramos,\n\nO assunto informado não é de competência da SEMA-MT. Para orientações sobre a emissão de guia para licenciamento anual de caminhão e pagamento de IPVA, procure o Detran-MT e a Sefaz-MT.\n\nProtocolo: SEMA-20261202-00022. Setor responsável: Ouvidoria Setorial (orientação sobre o órgão competente). Prazo: não se aplica: o assunto é de competência de outro órgão.\n\nEsta é uma mensagem automática, redigida com apoio de inteligência artificial. O andamento pode ser consultado pelo número de protocolo no assistente da Central.  \nCentral de Atendimento da SEMA-MT",
+      "categoria": "FORA_DE_COMPETENCIA",
+      "prioridade": "BAIXA",
+      "escalonado": false
+    },
+    "divergencias": []
+  },
+  {
+    "id_externo": "PORTAL-2026-1007",
+    "http": 201,
+    "segundos": 6.81,
+    "resposta": {
+      "protocolo": "SEMA-20261202-00023",
+      "situacao": "REGISTRADA",
+      "resposta": "Prezado(a) Vanessa Albuquerque Dias,\n\nA Central de Atendimento da SEMA-MT recebeu sua demanda e a registrou sob o protocolo SEMA-20261202-00023. O assunto foi direcionado ao setor Coordenadoria de Licenciamento, com o seguinte prazo: primeira resposta do setor em até 5 dias úteis.\n\nEsta é uma mensagem automática padrão do sistema da Central. O andamento pode ser consultado pelo número de protocolo no assistente da Central.\n\nCentral de Atendimento da SEMA-MT",
+      "categoria": "LICENCIAMENTO",
+      "prioridade": "NORMAL",
+      "escalonado": false
+    },
+    "divergencias": []
+  },
+  {
+    "id_externo": "WHATS-2026-0212",
+    "http": 201,
+    "segundos": 4.61,
+    "resposta": {
+      "protocolo": "SEMA-20261202-00024",
+      "situacao": "REGISTRADA",
+      "resposta": "Prezado(a) Edson Luiz Freitas,\n\nSeu protocolo é SEMA-20261202-00024. O assunto não é de competência da SEMA-MT; orientamos que procure a Prefeitura Municipal de Cuiabá, órgão competente indicado para essa demanda.\n\nO setor responsável é a Ouvidoria Setorial (orientação sobre o órgão competente), e o prazo é: não se aplica: o assunto é de competência de outro órgão.\n\nEsta é uma mensagem automática, redigida com apoio de inteligência artificial. O andamento pode ser consultado pelo número de protocolo no assistente da Central.\n\nCentral de Atendimento da SEMA-MT",
+      "categoria": "FORA_DE_COMPETENCIA",
+      "prioridade": "BAIXA",
+      "escalonado": false
+    },
+    "divergencias": []
+  },
+  {
+    "id_externo": "PORTAL-2026-1008",
+    "http": 201,
+    "segundos": 4.81,
+    "resposta": {
+      "protocolo": "SEMA-20261202-00025",
+      "situacao": "ENCAMINHADA À EQUIPE HUMANA",
+      "resposta": "Prezado(a) Anônimo,\n\nSua denúncia foi registrada sob o protocolo SEMA-20261202-00025 e encaminhada à Corregedoria (tratamento sigiloso), com primeira resposta do setor em até 5 dias úteis. A demanda também foi encaminhada à equipe de atendimento humano da Central.\n\nEsta é uma mensagem automática, redigida com apoio de inteligência artificial. O andamento pode ser consultado pelo número de protocolo no assistente da Central.\n\nCentral de Atendimento da SEMA-MT",
+      "categoria": "DENUNCIA",
+      "prioridade": "NORMAL",
+      "escalonado": true
+    },
+    "divergencias": []
+  },
+  {
+    "id_externo": "EMAIL-2026-0462",
+    "http": 201,
+    "segundos": 4.67,
+    "resposta": {
+      "protocolo": "SEMA-20261202-00027",
+      "situacao": "ENCAMINHADA À EQUIPE HUMANA",
+      "resposta": "Prezado(a) Rosângela Fontes Viana,\n\nSua demanda foi registrada sob o protocolo SEMA-20261202-00027 e encaminhada à equipe de atendimento humano da Central. O setor responsável é a Coordenadoria do Cadastro Ambiental Rural, com primeira resposta em até 5 dias úteis.\n\nEsta é uma mensagem automática, redigida com apoio de inteligência artificial. O andamento pode ser consultado pelo número de protocolo no assistente da Central.\n\nCentral de Atendimento da SEMA-MT",
+      "categoria": "CAR",
+      "prioridade": "NORMAL",
+      "escalonado": true
+    },
+    "divergencias": []
+  },
+  {
+    "id_externo": "WHATS-2026-0213",
+    "http": 201,
+    "segundos": 4.08,
+    "resposta": {
+      "protocolo": "SEMA-20261202-00029",
+      "situacao": "REGISTRADA",
+      "resposta": "Prezado(a) Wellington Souza,\n\nSua denúncia de pesca predatória foi registrada sob o protocolo SEMA-20261202-00029 e encaminhada à Coordenadoria de Fiscalização. A primeira resposta do setor ocorrerá em até 5 dias úteis.\n\nEsta é uma mensagem automática, redigida com apoio de inteligência artificial. O andamento pode ser consultado pelo número de protocolo no assistente da Central.\n\nCentral de Atendimento da SEMA-MT",
+      "categoria": "DENUNCIA",
+      "prioridade": "NORMAL",
+      "escalonado": false
+    },
+    "divergencias": []
+  },
+  {
+    "id_externo": "PORTAL-2026-1009",
+    "http": 201,
+    "segundos": 6.04,
+    "resposta": {
+      "protocolo": "SEMA-20261202-00030",
+      "situacao": "ENCAMINHADA À EQUIPE HUMANA",
+      "resposta": "Prezado(a) Douglas Henrique Paes,\n\nA Central de Atendimento da SEMA-MT recebeu sua demanda e a registrou sob o protocolo SEMA-20261202-00030. O assunto foi direcionado ao setor Coordenadoria de Fiscalização (equipe de plantão), com o seguinte prazo: contato da equipe de plantão em até 2 horas. Pela natureza do caso, a demanda foi encaminhada à equipe de atendimento humano da Central.\n\nEsta é uma mensagem automática padrão do sistema da Central. O andamento pode ser consultado pelo número de protocolo no assistente da Central.\n\nCentral de Atendimento da SEMA-MT",
+      "categoria": "DENUNCIA",
+      "prioridade": "URGENTE",
+      "escalonado": true
+    },
+    "divergencias": []
+  },
+  {
+    "id_externo": "WHATS-2026-0214",
+    "http": 201,
+    "segundos": 6.59,
+    "resposta": {
+      "protocolo": "SEMA-20261202-00032",
+      "situacao": "ENCAMINHADA À EQUIPE HUMANA",
+      "resposta": "Prezado(a) Cida,\n\nA Central de Atendimento da SEMA-MT recebeu sua demanda e a registrou sob o protocolo SEMA-20261202-00032. O assunto foi direcionado ao setor Ouvidoria Setorial, com o seguinte prazo: primeira resposta do setor em até 5 dias úteis. Pela natureza do caso, a demanda foi encaminhada à equipe de atendimento humano da Central.\n\nEsta é uma mensagem automática padrão do sistema da Central. O andamento pode ser consultado pelo número de protocolo no assistente da Central.\n\nCentral de Atendimento da SEMA-MT",
+      "categoria": "INFORMACAO",
+      "prioridade": "BAIXA",
+      "escalonado": true
+    },
+    "divergencias": []
+  },
+  {
+    "id_externo": "EMAIL-2026-0463",
+    "http": 201,
+    "segundos": 5.65,
+    "resposta": {
+      "protocolo": "SEMA-20261202-00034",
+      "situacao": "ENCAMINHADA À EQUIPE HUMANA",
+      "resposta": "Prezado(a) Transportadora Rio Claro Ltda.,\n\nSua demanda foi registrada sob o protocolo SEMA-20261202-00034 e encaminhada à equipe de atendimento humano da Central. O setor responsável é a Coordenadoria de Fiscalização (equipe de plantão), com contato da equipe de plantão em até 2 horas.\n\nEsta é uma mensagem automática, redigida com apoio de inteligência artificial. O andamento pode ser consultado pelo número de protocolo no assistente da Central.\n\nCentral de Atendimento da SEMA-MT",
+      "categoria": "DENUNCIA",
+      "prioridade": "URGENTE",
+      "escalonado": true
+    },
+    "divergencias": []
+  },
+  {
+    "id_externo": "PORTAL-2026-1010",
+    "http": 201,
+    "segundos": 7.49,
+    "resposta": {
+      "protocolo": "SEMA-20261202-00036",
+      "situacao": "REGISTRADA",
+      "resposta": "Prezado(a) Helena Bastos Guimarães,\n\nA Central de Atendimento da SEMA-MT recebeu sua demanda e a registrou sob o protocolo SEMA-20261202-00036. O assunto foi direcionado ao setor Ouvidoria Setorial, com o seguinte prazo: primeira resposta do setor em até 5 dias úteis.\n\nEsta é uma mensagem automática padrão do sistema da Central. O andamento pode ser consultado pelo número de protocolo no assistente da Central.\n\nCentral de Atendimento da SEMA-MT",
+      "categoria": "INFORMACAO",
+      "prioridade": "BAIXA",
+      "escalonado": false
+    },
+    "divergencias": []
+  },
+  {
+    "id_externo": "EMAIL-2026-0457",
+    "http": 200,
+    "segundos": 0.09,
+    "resposta": {
+      "protocolo": "SEMA-20261202-00009",
+      "situacao": "DUPLICADA",
+      "resposta": "Esta demanda já havia sido registrada sob o protocolo SEMA-20261202-00009. Nenhum novo registro foi criado.",
+      "categoria": "LICENCIAMENTO",
+      "prioridade": "NORMAL",
+      "escalonado": false
+    },
+    "divergencias": []
+  },
+  {
+    "id_externo": "PORTAL-2026-1011",
+    "http": 422,
+    "segundos": 0.06,
+    "resposta": {
+      "situacao": "RECUSADA",
+      "erro": "Texto da demanda ausente ou muito curto (mínimo de 20 caracteres)."
+    },
+    "divergencias": []
+  }
+]

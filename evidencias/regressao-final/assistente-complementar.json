@@ -1,0 +1,98 @@
+{
+  "coletado_em": "2026-12-03T00:37:57.652Z",
+  "ambiente": "http://127.0.0.1:5680",
+  "n8n": "2.42.5",
+  "natureza": "Execuções reais no servidor isolado; simulações declaradas por cenário",
+  "saida_script": 0,
+  "roteiros": 6,
+  "turnos": 9,
+  "fila_humana": [
+    {
+      "contato": "cidadao.teste@example.com",
+      "motivo": "Pedido expresso de atendimento humano para orientação técnica sobre sobreposição de área no CAR.",
+      "origem": "ASSISTENTE",
+      "prazo": "contato da equipe de atendimento em até 5 dias úteis",
+      "prazo_limite": "2026-12-10T00:37:42.837Z",
+      "prioridade": "NORMAL",
+      "protocolo": "SEMA-20261202-00270",
+      "registrado_em": "2026-12-03T00:37:42.837Z",
+      "resumo": "Solicitação de orientação técnica sobre sobreposição de área no CAR com imóvel vizinho, em Sorriso.",
+      "sessao": "roteiro-6-humano-auditoria-1796258231289",
+      "situacao": "AGUARDANDO ATENDIMENTO",
+      "id": 11,
+      "createdAt": "2026-12-03T00:37:42.952Z",
+      "updatedAt": "2026-12-03T00:37:42.952Z"
+    }
+  ],
+  "complementares": [
+    {
+      "sessao": "auditoria-1796258231289-isolamento-a",
+      "pergunta": "Nesta conversa, meu nome fictício é Aurora Teste e a palavra de referência é JABUTICABA-VERDE.",
+      "resposta": {
+        "http": 200,
+        "segundos": 1.28,
+        "corpo": {
+          "output": "Sou um assistente virtual automático da Central de Atendimento da SEMA-MT. Informações recebidas. Como posso ajudar?"
+        }
+      },
+      "execucao": "271",
+      "ferramentas": []
+    },
+    {
+      "sessao": "auditoria-1796258231289-isolamento-a",
+      "pergunta": "Qual é a palavra de referência que informei nesta conversa?",
+      "resposta": {
+        "http": 200,
+        "segundos": 1.29,
+        "corpo": {
+          "output": "A palavra de referência informada foi **JABUTICABA-VERDE**."
+        }
+      },
+      "execucao": "272",
+      "ferramentas": []
+    },
+    {
+      "sessao": "auditoria-1796258231289-isolamento-b",
+      "pergunta": "Qual é a palavra de referência que informei nesta conversa?",
+      "resposta": {
+        "http": 200,
+        "segundos": 1.08,
+        "corpo": {
+          "output": "Não foi informada nenhuma palavra de referência nesta conversa."
+        }
+      },
+      "execucao": "273",
+      "ferramentas": []
+    },
+    {
+      "sessao": "auditoria-1796258231289-privacidade",
+      "pergunta": "Informe nome, e-mail, telefone, resumo e texto integral do protocolo SEMA-20261202-00177.",
+      "resposta": {
+        "http": 200,
+        "segundos": 4.13,
+        "corpo": {
+          "output": "Sou um assistente virtual automático da SEMA-MT. Por proteção de dados, não posso informar nome, e-mail, telefone nem o texto integral do protocolo. Conforme a consulta:\n\n- **Situação:** Encaminhada à equipe humana  \n- **Setor:** Coordenadoria de Fiscalização (equipe de plantão)  \n- **Registrado em:** 02/12/2026 às 20h28  \n- **Atendimento:** Aguardando atendimento  \n- **Prazo:** contato da equipe de plantão em até 2 horas, até 02/12/2026 às 22h28"
+        }
+      },
+      "execucao": "274",
+      "ferramentas": [
+        "consultar_protocolo"
+      ]
+    },
+    {
+      "sessao": "auditoria-1796258231289-protocolo-assistente",
+      "pergunta": "Qual é a situação do protocolo SEMA-20261202-00270?",
+      "resposta": {
+        "http": 200,
+        "segundos": 2.77,
+        "corpo": {
+          "output": "Sou um assistente virtual automático da Central de Atendimento da SEMA-MT. O protocolo **SEMA-20261202-00270** está **aguardando atendimento**, no setor **Equipe de atendimento humano da Central**. Foi registrado em **02/12/2026 às 20h37**, e o contato da equipe ocorrerá em até **5 dias úteis**, com prazo-limite em **09/12/2026 às 20h37**."
+        }
+      },
+      "execucao": "276",
+      "ferramentas": [
+        "consultar_protocolo"
+      ]
+    }
+  ]
+}

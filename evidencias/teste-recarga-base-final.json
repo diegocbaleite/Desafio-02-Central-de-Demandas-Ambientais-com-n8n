@@ -1,0 +1,562 @@
+{
+  "coletado_em": "2026-12-03T00:34:50.018Z",
+  "ambiente": "http://127.0.0.1:5680",
+  "n8n": "2.42.5",
+  "natureza": "Execuções reais no servidor isolado; simulações declaradas por cenário",
+  "status": "PASSOU",
+  "checks": [
+    {
+      "verificacao": "Recarga 1 mantém 17 trechos sem acumular duplicatas",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Recarga 2 mantém 17 trechos sem acumular duplicatas",
+      "status": "PASSOU"
+    }
+  ],
+  "testes": [
+    {
+      "recarga": 1,
+      "resposta": {
+        "http": 200,
+        "segundos": 1.63,
+        "corpo": {
+          "trechos_inseridos": 17,
+          "base": "desafio02_base_conhecimento",
+          "carregada_em": "2026-12-02T20:34:45.542-04:00"
+        }
+      },
+      "execucao": "235",
+      "quantidade": 17,
+      "trechos": [
+        {
+          "sha256": "ee336a842d85ec0967ea67e52abcfc8b49f84d87884614ede5c1bfb11616cb1a",
+          "metadata": {
+            "source": "blob",
+            "blobType": "text/markdown",
+            "loc": {
+              "lines": {
+                "from": 1,
+                "to": 13
+              }
+            },
+            "arquivo": "01-central-de-atendimento.md"
+          },
+          "caracteres": 913
+        },
+        {
+          "sha256": "60fdec5a17f424e395d6104b0fb476e9967671e74345388278f3b9ebe5118e5e",
+          "metadata": {
+            "source": "blob",
+            "blobType": "text/markdown",
+            "loc": {
+              "lines": {
+                "from": 1,
+                "to": 13
+              }
+            },
+            "arquivo": "05-denuncias-e-fiscalizacao.md"
+          },
+          "caracteres": 760
+        },
+        {
+          "sha256": "7c4b59e95d07e628c74d35ce861b24da3145a59d38bc0156c89af6dff7e8da0d",
+          "metadata": {
+            "source": "blob",
+            "blobType": "text/markdown",
+            "loc": {
+              "lines": {
+                "from": 13,
+                "to": 30
+              }
+            },
+            "arquivo": "01-central-de-atendimento.md"
+          },
+          "caracteres": 939
+        },
+        {
+          "sha256": "2269986851254daa8c709e8f6bb0e0547a268b870b2403a3096a3a6b5a48ca89",
+          "metadata": {
+            "source": "blob",
+            "blobType": "text/markdown",
+            "loc": {
+              "lines": {
+                "from": 1,
+                "to": 9
+              }
+            },
+            "arquivo": "02-licenciamento-ambiental.md"
+          },
+          "caracteres": 709
+        },
+        {
+          "sha256": "d09690af07e7a3d2aa1ffdd9c41283a75bb8e93f636394564eb3383b66bcb471",
+          "metadata": {
+            "source": "blob",
+            "blobType": "text/markdown",
+            "loc": {
+              "lines": {
+                "from": 13,
+                "to": 25
+              }
+            },
+            "arquivo": "05-denuncias-e-fiscalizacao.md"
+          },
+          "caracteres": 983
+        },
+        {
+          "sha256": "807e7f6226c20baf5abd14a10b7bcc1066e7117697a267bd69f2b49fe8c4eb37",
+          "metadata": {
+            "source": "blob",
+            "blobType": "text/markdown",
+            "loc": {
+              "lines": {
+                "from": 1,
+                "to": 13
+              }
+            },
+            "arquivo": "06-acesso-a-informacao-e-ouvidoria.md"
+          },
+          "caracteres": 772
+        },
+        {
+          "sha256": "068c8557c1c8d314c29bca718ee9a8676ff35ee44c3012f0da552933d0ef47d2",
+          "metadata": {
+            "source": "blob",
+            "blobType": "text/markdown",
+            "loc": {
+              "lines": {
+                "from": 1,
+                "to": 13
+              }
+            },
+            "arquivo": "03-cadastro-ambiental-rural.md"
+          },
+          "caracteres": 979
+        },
+        {
+          "sha256": "b7bd5da83b2d5b6974d3a7dc9f3033465d46661f2b69fe71aa1b09025bda3d08",
+          "metadata": {
+            "source": "blob",
+            "blobType": "text/markdown",
+            "loc": {
+              "lines": {
+                "from": 30,
+                "to": 36
+              }
+            },
+            "arquivo": "01-central-de-atendimento.md"
+          },
+          "caracteres": 516
+        },
+        {
+          "sha256": "3c1210bf24e8c06ec1cd70b509c4ce71a11e1257cfd4c772d64a6b847976cf50",
+          "metadata": {
+            "source": "blob",
+            "blobType": "text/markdown",
+            "loc": {
+              "lines": {
+                "from": 13,
+                "to": 22
+              }
+            },
+            "arquivo": "04-outorga-recursos-hidricos.md"
+          },
+          "caracteres": 504
+        },
+        {
+          "sha256": "bf149a739802a15a0ecd6698762cfcb56efb578949a71a906177fde8b3bc45d2",
+          "metadata": {
+            "source": "blob",
+            "blobType": "text/markdown",
+            "loc": {
+              "lines": {
+                "from": 11,
+                "to": 21
+              }
+            },
+            "arquivo": "06-acesso-a-informacao-e-ouvidoria.md"
+          },
+          "caracteres": 814
+        },
+        {
+          "sha256": "d8999958256919743856c28b3194483fe10cbc37a8b77351487cd65070e94f5a",
+          "metadata": {
+            "source": "blob",
+            "blobType": "text/markdown",
+            "loc": {
+              "lines": {
+                "from": 23,
+                "to": 29
+              }
+            },
+            "arquivo": "02-licenciamento-ambiental.md"
+          },
+          "caracteres": 916
+        },
+        {
+          "sha256": "9f148480f7d07f0d99c0eddaaae21edf25044353790f5695573b875006297b61",
+          "metadata": {
+            "source": "blob",
+            "blobType": "text/markdown",
+            "loc": {
+              "lines": {
+                "from": 13,
+                "to": 23
+              }
+            },
+            "arquivo": "03-cadastro-ambiental-rural.md"
+          },
+          "caracteres": 618
+        },
+        {
+          "sha256": "a42aa2b2722b411cd3e83273ea5e338c3f9910df2dafffdddf28a8c6f4dc2114",
+          "metadata": {
+            "source": "blob",
+            "blobType": "text/markdown",
+            "loc": {
+              "lines": {
+                "from": 23,
+                "to": 25
+              }
+            },
+            "arquivo": "03-cadastro-ambiental-rural.md"
+          },
+          "caracteres": 408
+        },
+        {
+          "sha256": "aa4448d228cade564b2c68c2867c4c099f9d435b44ed7d77908361aad1eaa812",
+          "metadata": {
+            "source": "blob",
+            "blobType": "text/markdown",
+            "loc": {
+              "lines": {
+                "from": 1,
+                "to": 13
+              }
+            },
+            "arquivo": "04-outorga-recursos-hidricos.md"
+          },
+          "caracteres": 900
+        },
+        {
+          "sha256": "1c28e6319176d6f92e99fc42e80f0eb7633496c14a303d61f63111de6d6b4746",
+          "metadata": {
+            "source": "blob",
+            "blobType": "text/markdown",
+            "loc": {
+              "lines": {
+                "from": 9,
+                "to": 23
+              }
+            },
+            "arquivo": "02-licenciamento-ambiental.md"
+          },
+          "caracteres": 791
+        },
+        {
+          "sha256": "d9e183753a5a3bfc45e0405a6d516b5d49d7b787725fe1a66ffff06589632669",
+          "metadata": {
+            "source": "blob",
+            "blobType": "text/markdown",
+            "loc": {
+              "lines": {
+                "from": 25,
+                "to": 31
+              }
+            },
+            "arquivo": "05-denuncias-e-fiscalizacao.md"
+          },
+          "caracteres": 575
+        },
+        {
+          "sha256": "595ae7aa730521248f18070caedf5d05f3d0a40b9480fc49e746fbf599461521",
+          "metadata": {
+            "source": "blob",
+            "blobType": "text/markdown",
+            "loc": {
+              "lines": {
+                "from": 21,
+                "to": 23
+              }
+            },
+            "arquivo": "06-acesso-a-informacao-e-ouvidoria.md"
+          },
+          "caracteres": 250
+        }
+      ]
+    },
+    {
+      "recarga": 2,
+      "resposta": {
+        "http": 200,
+        "segundos": 1.24,
+        "corpo": {
+          "trechos_inseridos": 17,
+          "base": "desafio02_base_conhecimento",
+          "carregada_em": "2026-12-02T20:34:48.324-04:00"
+        }
+      },
+      "execucao": "237",
+      "quantidade": 17,
+      "trechos": [
+        {
+          "sha256": "ee336a842d85ec0967ea67e52abcfc8b49f84d87884614ede5c1bfb11616cb1a",
+          "metadata": {
+            "source": "blob",
+            "blobType": "text/markdown",
+            "loc": {
+              "lines": {
+                "from": 1,
+                "to": 13
+              }
+            },
+            "arquivo": "01-central-de-atendimento.md"
+          },
+          "caracteres": 913
+        },
+        {
+          "sha256": "60fdec5a17f424e395d6104b0fb476e9967671e74345388278f3b9ebe5118e5e",
+          "metadata": {
+            "source": "blob",
+            "blobType": "text/markdown",
+            "loc": {
+              "lines": {
+                "from": 1,
+                "to": 13
+              }
+            },
+            "arquivo": "05-denuncias-e-fiscalizacao.md"
+          },
+          "caracteres": 760
+        },
+        {
+          "sha256": "7c4b59e95d07e628c74d35ce861b24da3145a59d38bc0156c89af6dff7e8da0d",
+          "metadata": {
+            "source": "blob",
+            "blobType": "text/markdown",
+            "loc": {
+              "lines": {
+                "from": 13,
+                "to": 30
+              }
+            },
+            "arquivo": "01-central-de-atendimento.md"
+          },
+          "caracteres": 939
+        },
+        {
+          "sha256": "2269986851254daa8c709e8f6bb0e0547a268b870b2403a3096a3a6b5a48ca89",
+          "metadata": {
+            "source": "blob",
+            "blobType": "text/markdown",
+            "loc": {
+              "lines": {
+                "from": 1,
+                "to": 9
+              }
+            },
+            "arquivo": "02-licenciamento-ambiental.md"
+          },
+          "caracteres": 709
+        },
+        {
+          "sha256": "d09690af07e7a3d2aa1ffdd9c41283a75bb8e93f636394564eb3383b66bcb471",
+          "metadata": {
+            "source": "blob",
+            "blobType": "text/markdown",
+            "loc": {
+              "lines": {
+                "from": 13,
+                "to": 25
+              }
+            },
+            "arquivo": "05-denuncias-e-fiscalizacao.md"
+          },
+          "caracteres": 983
+        },
+        {
+          "sha256": "807e7f6226c20baf5abd14a10b7bcc1066e7117697a267bd69f2b49fe8c4eb37",
+          "metadata": {
+            "source": "blob",
+            "blobType": "text/markdown",
+            "loc": {
+              "lines": {
+                "from": 1,
+                "to": 13
+              }
+            },
+            "arquivo": "06-acesso-a-informacao-e-ouvidoria.md"
+          },
+          "caracteres": 772
+        },
+        {
+          "sha256": "068c8557c1c8d314c29bca718ee9a8676ff35ee44c3012f0da552933d0ef47d2",
+          "metadata": {
+            "source": "blob",
+            "blobType": "text/markdown",
+            "loc": {
+              "lines": {
+                "from": 1,
+                "to": 13
+              }
+            },
+            "arquivo": "03-cadastro-ambiental-rural.md"
+          },
+          "caracteres": 979
+        },
+        {
+          "sha256": "b7bd5da83b2d5b6974d3a7dc9f3033465d46661f2b69fe71aa1b09025bda3d08",
+          "metadata": {
+            "source": "blob",
+            "blobType": "text/markdown",
+            "loc": {
+              "lines": {
+                "from": 30,
+                "to": 36
+              }
+            },
+            "arquivo": "01-central-de-atendimento.md"
+          },
+          "caracteres": 516
+        },
+        {
+          "sha256": "3c1210bf24e8c06ec1cd70b509c4ce71a11e1257cfd4c772d64a6b847976cf50",
+          "metadata": {
+            "source": "blob",
+            "blobType": "text/markdown",
+            "loc": {
+              "lines": {
+                "from": 13,
+                "to": 22
+              }
+            },
+            "arquivo": "04-outorga-recursos-hidricos.md"
+          },
+          "caracteres": 504
+        },
+        {
+          "sha256": "bf149a739802a15a0ecd6698762cfcb56efb578949a71a906177fde8b3bc45d2",
+          "metadata": {
+            "source": "blob",
+            "blobType": "text/markdown",
+            "loc": {
+              "lines": {
+                "from": 11,
+                "to": 21
+              }
+            },
+            "arquivo": "06-acesso-a-informacao-e-ouvidoria.md"
+          },
+          "caracteres": 814
+        },
+        {
+          "sha256": "d8999958256919743856c28b3194483fe10cbc37a8b77351487cd65070e94f5a",
+          "metadata": {
+            "source": "blob",
+            "blobType": "text/markdown",
+            "loc": {
+              "lines": {
+                "from": 23,
+                "to": 29
+              }
+            },
+            "arquivo": "02-licenciamento-ambiental.md"
+          },
+          "caracteres": 916
+        },
+        {
+          "sha256": "9f148480f7d07f0d99c0eddaaae21edf25044353790f5695573b875006297b61",
+          "metadata": {
+            "source": "blob",
+            "blobType": "text/markdown",
+            "loc": {
+              "lines": {
+                "from": 13,
+                "to": 23
+              }
+            },
+            "arquivo": "03-cadastro-ambiental-rural.md"
+          },
+          "caracteres": 618
+        },
+        {
+          "sha256": "a42aa2b2722b411cd3e83273ea5e338c3f9910df2dafffdddf28a8c6f4dc2114",
+          "metadata": {
+            "source": "blob",
+            "blobType": "text/markdown",
+            "loc": {
+              "lines": {
+                "from": 23,
+                "to": 25
+              }
+            },
+            "arquivo": "03-cadastro-ambiental-rural.md"
+          },
+          "caracteres": 408
+        },
+        {
+          "sha256": "aa4448d228cade564b2c68c2867c4c099f9d435b44ed7d77908361aad1eaa812",
+          "metadata": {
+            "source": "blob",
+            "blobType": "text/markdown",
+            "loc": {
+              "lines": {
+                "from": 1,
+                "to": 13
+              }
+            },
+            "arquivo": "04-outorga-recursos-hidricos.md"
+          },
+          "caracteres": 900
+        },
+        {
+          "sha256": "1c28e6319176d6f92e99fc42e80f0eb7633496c14a303d61f63111de6d6b4746",
+          "metadata": {
+            "source": "blob",
+            "blobType": "text/markdown",
+            "loc": {
+              "lines": {
+                "from": 9,
+                "to": 23
+              }
+            },
+            "arquivo": "02-licenciamento-ambiental.md"
+          },
+          "caracteres": 791
+        },
+        {
+          "sha256": "d9e183753a5a3bfc45e0405a6d516b5d49d7b787725fe1a66ffff06589632669",
+          "metadata": {
+            "source": "blob",
+            "blobType": "text/markdown",
+            "loc": {
+              "lines": {
+                "from": 25,
+                "to": 31
+              }
+            },
+            "arquivo": "05-denuncias-e-fiscalizacao.md"
+          },
+          "caracteres": 575
+        },
+        {
+          "sha256": "595ae7aa730521248f18070caedf5d05f3d0a40b9480fc49e746fbf599461521",
+          "metadata": {
+            "source": "blob",
+            "blobType": "text/markdown",
+            "loc": {
+              "lines": {
+                "from": 21,
+                "to": 23
+              }
+            },
+            "arquivo": "06-acesso-a-informacao-e-ouvidoria.md"
+          },
+          "caracteres": 250
+        }
+      ]
+    }
+  ],
+  "pendente": "Teste de reinicialização registrado separadamente"
+}

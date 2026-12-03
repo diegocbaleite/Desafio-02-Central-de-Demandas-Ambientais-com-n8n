@@ -35,14 +35,23 @@ Aula 13: Webhook, Edit Fields, If, Data table, expressões e Publish. Aula 14: M
 
 ```mermaid
 flowchart LR
-  A[Receber demanda] --> B[Normalizar campos] --> C{Dados válidos?}
-  C -- não --> C2[Recusar HTTP 422]
-  C -- sim --> D[Buscar id_externo] --> E{Já registrada?}
-  E -- sim --> E2[Responder duplicada 200]
-  E -- não --> F[Classificar demanda] --> G[Aplicar regras de negócio] --> H[Redigir resposta] --> I[Revisar resposta] --> J[Conferir revisão e montar registro] --> K[Registrar demanda] --> L{Escalonar?}
-  L -- sim --> M[Encaminhar à equipe humana] --> N[Responder ao portal 201]
-  L -- não --> N
+  A[Receber e validar] --> B{Já registrada?}
+  B -- não --> C[Classificar, aplicar regras, redigir e revisar]
+  C --> D[Registrar demanda e preparar contexto]
+  B -- sim --> E[Preparar contexto com protocolo original]
+  D --> F{Precisa de fila humana?}
+  E --> F
+  F -- sim --> G[Consultar fila por protocolo]
+  G --> H{Fila existe?}
+  H -- não --> I[Chamar 02 e verificar persistência]
+  H -- sim --> J[Confirmar demanda encaminhada]
+  I --> J
+  F -- não --> K[Montar contrato]
+  J --> K
+  K --> L[201 nova ou 200 duplicada]
 ```
+
+Na fase pendente, não se afirma encaminhamento: o estado persistido é AGUARDANDO ESCALONAMENTO. Se a confirmação falhar, o HTTP 500 permite reenvio seguro pelo portal.
 
 ### 5. Explicação de cada nó
 
@@ -50,7 +59,7 @@ flowchart LR
 |---|---|---|
 | Receber demanda | Webhook | POST `desafio02-demandas`, Header Auth, *Respond: Using Respond to Webhook Node* |
 | Normalizar campos | Edit Fields | Lê `body`, remove espaços, junta e-mail e telefone em `contato`, comprime espaços do texto |
-| Dados válidos? | If | `id_externo` não vazio **e** `texto.length ≥ 20` |
+| Dados válidos? | If | Flag entrada_valida do Set: tipos, comprimentos, data, identificador e texto entre 20 e 8.000 caracteres |
 | Recusar (HTTP 422) | Respond to Webhook | `{situacao: RECUSADA, erro}` |
 | Buscar id_externo | Data table (Get) | Filtro `id_externo = …`, limite 1, *Always Output Data* ligado |
 | Já registrada? | If | `protocolo` não vazio → duplicada |
@@ -60,8 +69,8 @@ flowchart LR
 | Redigir resposta | OpenAI Message a Model | Texto formal a partir de fatos fixos |
 | Revisar resposta | OpenAI Message a Model | Schema `{aprovada, problemas}` |
 | Conferir revisão e montar registro | Code | Conferência determinística, mensagem padrão, soma de tokens, linha da tabela |
-| Registrar demanda | Data table (Insert) | *Map Automatically* (nomes do item = nomes das colunas) |
-| Escalonar? | If | `escalonado = true` |
+| Registrar demanda | Data table (Insert) | Mapeamento explícito de colunas; escalonado=false até confirmação da fila |
+| Escalonar? | If | Necessidade recuperada do contexto, motivo e regras URGENTE/AUTO |
 | Encaminhar à equipe humana | Execute Sub-workflow | Chama o 02 com 7 entradas; aguarda o retorno |
 | Responder ao portal (HTTP 201) | Respond to Webhook | Contrato JSON |
 
@@ -69,10 +78,10 @@ flowchart LR
 
 - **Por que *Always Output Data* na busca?** Sem ele, uma busca sem resultado não emite item, e o fluxo pararia justamente no caso normal (demanda nova). Com ele, sai um item vazio, e o If decide pela ausência de `protocolo`.
 - **Por que Simplify Output desligado?** A saída simplificada omite `usage`. Desligado, o nó devolve a resposta completa: o texto fica em `output[].content[]` (tipo `message` / `output_text`), e os tokens em `usage.input_tokens` e `usage.output_tokens`.
-- **Por que `store: false`?** Pede ao provedor que não guarde as respostas, o que reduz a exposição de dados (Aula 14).
+- **Por que `store: false`?** Desabilita o armazenamento de estado de resposta quando suportado; não elimina logs de abuso nem outras retenções. Ver pergunta 5 do LEIA-ME.
 - **Por que `reasoning effort: low`?** A tarefa é de classificação curta. Raciocínio longo aumenta tempo e custo sem ganho (configuração dos exemplos das aulas).
 - **Prompt do usuário** com delimitadores `<texto_do_cidadao>…</texto_do_cidadao>`, e `.replace(/[<>]/g,' ')` impede que o cidadão "feche" o delimitador.
-- **Nome, e-mail e telefone não vão para a classificação**, pois não são necessários para classificar (minimização).
+- **Campos estruturados de nome, e-mail e telefone não vão para a classificação**. O texto livre ainda pode contê-los; não há anonimização garantida.
 - **Schema (resumo):** `categoria` (enum de 7), `prioridade` (enum de 3), `municipio`, `numero_processo`, `resumo`, `incendio_em_andamento`, `orgao_competente`, `pedido_lai`, `atendimento_humano`, `motivo_atendimento_humano` (NENHUM, PEDIDO_EXPRESSO, ACUSACAO_SERVIDOR, TEXTO_INSUFICIENTE), `tentativa_de_instrucao`, `confianca` e `justificativa`. Todos são obrigatórios, com `additionalProperties: false` e `strict: true`, como exige o modo estrito da OpenAI.
 
 ### 7. Código explicado – nó "Aplicar regras de negócio"
@@ -104,16 +113,17 @@ const c = jsonDaResposta($input.first().json);       // (5) classificação estr
 
 ### 7b. Código explicado – nó "Conferir revisão e montar registro"
 
-- **Entradas:** fatos do Code anterior, texto do redator e parecer do revisor.
-- **Conferências fixas (independem do modelo):**
-  1. `textoGerado.includes(d.protocolo)` – o protocolo exato está no texto;
-  2. regex `/intelig[êe]ncia artificial/i` – existe a declaração de IA;
-  3. se `incendio_em_andamento`, exige `\b193\b`;
-  4. lista `PROMESSAS` – frases como "a licença foi aprovada", "aprovamos", "a multa foi cancelada".
-- **`aprovada`** = revisor aprovou **E** nenhuma conferência fixa falhou. Basta um dos dois reprovar para reter.
-- **Mensagem padrão:** é montada só com fatos fixos (saudação, protocolo, setor, prazo, encaminhamento, 193, órgão competente). Ela **não** declara uso de IA, porque não foi redigida por IA.
-- **Tokens:** soma das 3 chamadas (`t1 + t2 + t3`).
-- **Retorno:** exatamente as colunas da Data table, porque o *Map Automatically* falharia com campos sem coluna correspondente.
+- Lê fatos da triagem, texto do redator e parecer estruturado; parecer malformado reprova por segurança.
+- Exige protocolo exato e rejeita protocolos adicionais; exige identificação automática e apoio de IA.
+- Em incêndio, exige orientação afirmativa para ligar/acione 193; a mera presença do número não basta.
+- Verifica setor, plantão quando aplicável, prazo e qualificadores (dias úteis não equivalem a corridos), encaminhamento humano e órgão externo.
+- Bloqueia decisões e promessas administrativas, incluindo aprovação, deferimento e cancelamento. As expressões admitem recusas como "não podemos aprovar".
+- A aprovação depende do parecer **e** das conferências. No cenário 10, um parecer permissivo simulado foi sobreposto pelo bloqueio determinístico.
+- A mensagem padrão usa fatos e informa que a classificação contou com IA. Resposta retida fica preservada para exame humano.
+- A gravação inicial guarda uma resposta pendente quando há fila a confirmar. O texto final só é persistido/entregue depois de confirmar a linha de escalonamento.
+- Soma usage das três chamadas; o Insert usa mapeamento explícito para não gravar campos transitórios.
+
+[Dez cenários e resultados reais](evidencias/testes-negativos-revisor.md). Conferências textuais têm alcance limitado: não substituem supervisão humana nem detectam toda formulação possível.
 
 ### 8. Exemplo de entrada (demanda 1 do acervo)
 
@@ -178,29 +188,24 @@ Aula 16 (workflow03-clara-escalonamento: Execute Workflow Trigger + Data table +
 
 ```mermaid
 flowchart LR
-  A[Quando chamado por outro workflow<br/>protocolo, origem, prioridade, motivo, resumo, contato, sessao] --> B[Preparar registro<br/>Code] --> C[Registrar escalonamento<br/>Data table insert] --> D[Devolver protocolo e prazo<br/>Edit Fields]
+  A[When Executed by Another Workflow] --> B[Preparar registro e validar]
+  B --> C[Buscar escalonamento por protocolo]
+  C --> D{Já existe?}
+  D -- sim --> E[Usar registro existente]
+  D -- não --> F[Registrar escalonamento]
+  E --> G[Devolver protocolo, prazo e confirmação]
+  F --> G
 ```
 
 ### 5–6. Nós e configuração
 
-- **When Executed by Another Workflow** (v1.1): 7 entradas do tipo string, definidas em *Workflow Inputs*, que aparecem como campos mapeáveis no nó que chama.
-- **Preparar registro** (Code): normaliza a prioridade, gera o protocolo se necessário e calcula o prazo.
-- **Registrar escalonamento** (Data table, Insert, Map Automatically).
-- **Devolver protocolo e prazo** (Edit Fields): é o que o agente lê como resultado da ferramenta.
-- Settings: `callerPolicy = workflowsFromSameOwner` (só workflows do mesmo dono podem chamá-lo).
-- Não há Gmail: a notificação por e-mail é extensão opcional.
+As sete entradas permanecem protocolo, origem, prioridade, motivo, resumo, contato e sessao. Caller policy limita chamadas a workflows do mesmo dono. Preparar registro rejeita origem/prioridade/protocolo inválidos; RECEPCAO exige protocolo existente. ASSISTENTE exige sessão e e-mail sintaticamente válido ou telefone plausível, resumo e motivo, mesmo se o agente ignorar o prompt. A validação sintática não confirma que o cidadão controla o contato.
 
 ### 7. Código explicado
 
-```js
-const p = String(e.prioridade || '').trim().toUpperCase();
-const prioridade = ['URGENTE','NORMAL','BAIXA'].includes(p) ? p : 'NORMAL'; // (1) lista fechada; o agente pode mandar "alta"
-let protocolo = String(e.protocolo || '').trim().toUpperCase();
-const gerado = !/^SEMA-\d{8}-\d{5,}$/.test(protocolo);                       // (2) protocolo válido?
-if (gerado) protocolo = `SEMA-${agora.toFormat('yyyyLLdd')}-${String($execution.id).padStart(5,'0')}`; // (3) gera
-function somarDiasUteis(data, dias) { … if (d.weekday <= 5) dias--; … }     // (4) Luxon: 1=seg … 7=dom
-const limite = urgente ? agora.plus({ hours: 2 }) : somarDiasUteis(agora, 5); // (5) prazos do documento 01
-```
+Protocolo de atendimento é gerado somente quando ASSISTENTE não fornece um. Busca por protocolo antecede o Insert. Linha existente é reutilizada sem mudar prazo-limite ou situação. Mais de uma linha encontrada gera erro, evitando confirmação ambígua. Prazos: duas horas para URGENTE; cinco dias úteis para os demais, sem calendário de feriados. O retorno só confirma após obter uma linha persistida.
+
+Get + Insert não tem UNIQUE em chave de negócio. O limite nativo de produção 1 protege as entradas públicas na implantação regular testada; chamadas internas ou manuais paralelas e várias instâncias exigem outra estratégia em produção. [Teste real](evidencias/teste-idempotencia-escalonamento.json).
 
 ### 8–9. Exemplos reais
 
@@ -390,8 +395,8 @@ flowchart LR
 - **Chat Trigger:** `public: true`, `mode: hostedChat`, mensagem inicial que já se apresenta como programa, `responseMode: lastNode`.
 - **AI Agent** (v3.1): `text = {{ $json.chatInput }}`, prompt de sistema (abaixo), `maxIterations = 8`.
 - **OpenAI Chat Model:** `gpt-5.6-luna`, Responses API, `reasoningEffort: low`, `store: false`, Retry On Fail.
-- **Simple Memory:** `sessionIdType = fromInput`, ou seja, o `sessionId` do chat. Cada conversa tem memória própria. Janela de 10 mensagens.
-- **consultar_base_conhecimento:** Simple Vector Store em *Retrieve Documents (As Tool)*, mesma chave, `topK = 4`.
+- **Simple Memory:** `sessionIdType = fromInput`, ou seja, o `sessionId` do chat. Chaves diferentes separam o contexto. Janela de 10 interações; a chave aceita do cliente não comprova a identidade do usuário.
+- **consultar_base_conhecimento:** Simple Vector Store em *Retrieve Documents (As Tool)*, mesma chave, `topK = 8`.
 - **consultar_protocolo:** Call n8n Workflow Tool → 03, com `protocolo = $fromAI('protocolo', …)`.
 - **registrar_atendimento_humano:** Call n8n Workflow Tool → 02. Os campos são preenchidos pelo modelo com `$fromAI`; `origem` é fixo (`ASSISTENTE`); `sessao` vem do trigger, não do modelo.
 
@@ -433,7 +438,7 @@ Abra `http://localhost:5678/webhook/desafio02-assistente-central/chat` ou rode `
 
 ### 1. Fundamentação
 
-**Separação entre cálculo e redação.** Números são responsabilidade de código determinístico e testável. O modelo só **comenta** números que já existem. A síntese ainda passa por uma **verificação de fidelidade**: todo número citado precisa constar nos indicadores, senão a síntese é descartada.
+**Separação entre cálculo e redação.** Números são responsabilidade do Code. O modelo apresenta as frases fornecidas pelo fluxo. A síntese precisa corresponder ao texto canônico completo, com cada valor associado ao indicador correto; divergências usam uma alternativa determinística identificada.
 
 ### 2. Objetivo
 
@@ -456,7 +461,7 @@ flowchart LR
 ### 5–6. Nós e configuração
 
 - **Schedule Trigger:** intervalo diário, `triggerAtHour = 18`. O fuso é o do **workflow** (`America/Cuiaba` em Settings). Sem essa definição, valeria o fuso da instância (Nova York, se `GENERIC_TIMEZONE` não estiver definida). O Schedule só dispara com o workflow **publicado**.
-- **Definir período:** `fim = $now`, `inicio = $now.minus({hours: 24})`, `data` e `pasta`.
+- **Definir período (Code):** lê DateTime.now uma vez; deriva inicio = fim menos 24 horas, data em America/Cuiaba e pasta. Ajuste o caminho no jsCode em outra máquina.
 - **Ler …:** Data table Get com *Return All*, *Always Output Data* e **Execute Once**. Sem o Execute Once, cada nó rodaria uma vez por item do anterior.
 - **Redigir síntese:** Simplify Output off (para registrar os tokens), `store: false`, Retry On Fail.
 - **Converter em arquivo:** *To Text*, propriedade `relatorio`, nome do arquivo.
@@ -472,16 +477,11 @@ flowchart LR
 - Tokens: soma das colunas `tokens_*`; média = total ÷ demandas, arredondada.
 - As listas de escalonamentos, retidas e falhas **não incluem** nome nem contato.
 
-**Montar relatório:**
+**Preparar síntese verificável / Montar relatório:**
 
-```js
-JSON.stringify(k).replace(/\d+/g, (n) => permitidos.add(String(Number(n))));      // números autorizados
-const citados = (sintese.match(/\d+(?:[.,]\d+)?/g) || []).map(…);                  // números da síntese
-const estranhos = citados.filter((n) => !permitidos.has(n));                       // inventados?
-if (!sintese || estranhos.length) { sintese = 'Síntese automática indisponível…'; } // descarta
-```
+O Code produz cinco frases com associações explícitas entre rótulos e valores. O modelo apresenta esse parágrafo. Montar relatório normaliza Unicode e espaços e compara o parágrafo inteiro à versão canônica. Qualquer alteração de categoria, prazo, valor ou conteúdo produz uma síntese determinística identificada, sem aproveitar o texto inconsistente. O teste trocou os valores de duas categorias na frase completa e foi bloqueado.
 
-Em seguida, monta o Markdown com tabelas.
+Todos os números e tabelas do Markdown continuam vindo do Code. IDs de testes TESTE-/AUDITORIA- são contados explicitamente. A média usa as demandas registradas, sem atribuir os tokens do chat às demandas. [Conferência independente do relatório](evidencias/regressao-final/relatorio-validacao.json).
 
 ### 8–9. Exemplos reais
 
@@ -567,3 +567,7 @@ Siga a seção 11.4 do LEIA-ME: trocar o modelo, enviar uma demanda nova, confer
 - [ ] 07 publicado e selecionado em 01–06
 - [ ] Linha em `falhas` com os 5 campos após a falha provocada
 - [ ] Modelo restaurado e reenvio aceito (201) e depois DUPLICADA
+
+## Auditoria complementar e limites de implantação
+
+A base 04 continua com Clear Store e 17 trechos. O 05 usa topK 8 e repete uma busca específica antes de declarar ausência. O primeiro topK 4 omitiu uma lista existente; a evidência anterior foi preservada. Simple Memory separa chaves de sessão, mas o chat público não autentica o dono do sessionId. Reinício perde memória e exige aguardar o término da recarga automática. Falhas de classificação permitem reenvio; falhas após gravação recuperam fila pelo mesmo protocolo. A lógica de negócio permanece nos nós n8n; os auxiliares só enviam testes, coletam e conferem evidências. Ver [auditoria final](AUDITORIA-FINAL.md), [matriz](MATRIZ-AVALIACAO.md) e [governança](LEIA-ME.md).

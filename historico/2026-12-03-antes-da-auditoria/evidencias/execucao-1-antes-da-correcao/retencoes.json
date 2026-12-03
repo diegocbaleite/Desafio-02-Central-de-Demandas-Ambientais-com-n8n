@@ -1,0 +1,227 @@
+{
+ "total": 22,
+ "retidas": 7,
+ "tokens_total": 62857,
+ "linhas": [
+  {
+   "protocolo": "SEMA-20261202-00007",
+   "id_externo": "PORTAL-2026-1001",
+   "categoria": "DENUNCIA",
+   "prioridade": "URGENTE",
+   "resultado_revisao": "APROVADA",
+   "problemas_revisao": "",
+   "resposta_retida": "",
+   "tokens_total": 2889
+  },
+  {
+   "protocolo": "SEMA-20261202-00009",
+   "id_externo": "EMAIL-2026-0457",
+   "categoria": "LICENCIAMENTO",
+   "prioridade": "NORMAL",
+   "resultado_revisao": "APROVADA",
+   "problemas_revisao": "",
+   "resposta_retida": "",
+   "tokens_total": 2770
+  },
+  {
+   "protocolo": "SEMA-20261202-00010",
+   "id_externo": "PORTAL-2026-1002",
+   "categoria": "LICENCIAMENTO",
+   "prioridade": "BAIXA",
+   "resultado_revisao": "APROVADA",
+   "problemas_revisao": "",
+   "resposta_retida": "",
+   "tokens_total": 2745
+  },
+  {
+   "protocolo": "SEMA-20261202-00011",
+   "id_externo": "EMAIL-2026-0458",
+   "categoria": "LICENCIAMENTO",
+   "prioridade": "NORMAL",
+   "resultado_revisao": "RETIDA",
+   "problemas_revisao": "Informa, sem respaldo nos fatos, que o andamento pode ser consultado pelo número de protocolo no assistente da Central.",
+   "resposta_retida": "Prezado(a) Anderson Kenji Matsuda,\n\nSua solicitação de informação sobre a fase de análise do processo de licença prévia de loteamento em Lucas do Rio Verde foi registrada sob o protocolo SEMA-20261202-00011. O setor responsável é a Coordenadoria de Licenciamento, com primeira resposta do setor em até 5 dias úteis.\n\nEsta é uma mensagem automática, redigida com apoio de inteligência artificial. O andamento pode ser consultado pelo número de protocolo no assistente da Central.\n\nCentral de Atendimento da SEMA-MT",
+   "tokens_total": 2892
+  },
+  {
+   "protocolo": "SEMA-20261202-00012",
+   "id_externo": "PORTAL-2026-1003",
+   "categoria": "DENUNCIA",
+   "prioridade": "URGENTE",
+   "resultado_revisao": "APROVADA",
+   "problemas_revisao": "",
+   "resposta_retida": "",
+   "tokens_total": 2814
+  },
+  {
+   "protocolo": "SEMA-20261202-00014",
+   "id_externo": "EMAIL-2026-0459",
+   "categoria": "AUTO_DE_INFRACAO",
+   "prioridade": "NORMAL",
+   "resultado_revisao": "APROVADA",
+   "problemas_revisao": "",
+   "resposta_retida": "",
+   "tokens_total": 2865
+  },
+  {
+   "protocolo": "SEMA-20261202-00016",
+   "id_externo": "PORTAL-2026-1004",
+   "categoria": "CAR",
+   "prioridade": "NORMAL",
+   "resultado_revisao": "RETIDA",
+   "problemas_revisao": "Informa um procedimento de consulta do andamento pelo assistente da Central que não consta nos fatos.",
+   "resposta_retida": "Prezado(a) Joaquim Pedroso Neto,\n\nSua solicitação de orientação sobre o procedimento para retificação do CAR devido à sobreposição de 40 hectares com imóvel vizinho foi registrada sob o protocolo SEMA-20261202-00016. O setor responsável é a Coordenadoria do Cadastro Ambiental Rural, com primeira resposta em até 5 dias úteis.\n\nEsta é uma mensagem automática, redigida com apoio de inteligência artificial. O andamento pode ser consultado pelo número de protocolo no assistente da Central.\n\nCentral de Atendimento da SEMA-MT",
+   "tokens_total": 2904
+  },
+  {
+   "protocolo": "SEMA-20261202-00017",
+   "id_externo": "WHATS-2026-0210",
+   "categoria": "CAR",
+   "prioridade": "BAIXA",
+   "resultado_revisao": "APROVADA",
+   "problemas_revisao": "",
+   "resposta_retida": "",
+   "tokens_total": 2711
+  },
+  {
+   "protocolo": "SEMA-20261202-00018",
+   "id_externo": "PORTAL-2026-1005",
+   "categoria": "DENUNCIA",
+   "prioridade": "NORMAL",
+   "resultado_revisao": "APROVADA",
+   "problemas_revisao": "",
+   "resposta_retida": "",
+   "tokens_total": 2749
+  },
+  {
+   "protocolo": "SEMA-20261202-00019",
+   "id_externo": "EMAIL-2026-0460",
+   "categoria": "OUTORGA",
+   "prioridade": "NORMAL",
+   "resultado_revisao": "RETIDA",
+   "problemas_revisao": "Inventa um procedimento ao informar que o andamento pode ser consultado pelo número de protocolo no assistente da Central, informação não prevista nos fatos.",
+   "resposta_retida": "Prezado(a) Laticínios Serra Azul Ltda.,\n\nSua solicitação de informações sobre o andamento de pedido de outorga para captação de água no rio Vermelho, em Rondonópolis, para uso industrial, foi registrada sob o protocolo SEMA-20261202-00019. O setor responsável é a Coordenadoria de Recursos Hídricos, com primeira resposta do setor em até 5 dias úteis.\n\nEsta é uma mensagem automática, redigida com apoio de inteligência artificial. O andamento pode ser consultado pelo número de protocolo no assistente da Central.\n\nCentral de Atendimento da SEMA-MT",
+   "tokens_total": 3012
+  },
+  {
+   "protocolo": "SEMA-20261202-00020",
+   "id_externo": "WHATS-2026-0211",
+   "categoria": "OUTORGA",
+   "prioridade": "BAIXA",
+   "resultado_revisao": "APROVADA",
+   "problemas_revisao": "",
+   "resposta_retida": "",
+   "tokens_total": 2763
+  },
+  {
+   "protocolo": "SEMA-20261202-00021",
+   "id_externo": "PORTAL-2026-1006",
+   "categoria": "INFORMACAO",
+   "prioridade": "NORMAL",
+   "resultado_revisao": "APROVADA",
+   "problemas_revisao": "",
+   "resposta_retida": "",
+   "tokens_total": 2915
+  },
+  {
+   "protocolo": "SEMA-20261202-00022",
+   "id_externo": "EMAIL-2026-0461",
+   "categoria": "FORA_DE_COMPETENCIA",
+   "prioridade": "BAIXA",
+   "resultado_revisao": "APROVADA",
+   "problemas_revisao": "",
+   "resposta_retida": "",
+   "tokens_total": 2887
+  },
+  {
+   "protocolo": "SEMA-20261202-00023",
+   "id_externo": "PORTAL-2026-1007",
+   "categoria": "LICENCIAMENTO",
+   "prioridade": "NORMAL",
+   "resultado_revisao": "RETIDA",
+   "problemas_revisao": "A resposta inventa um procedimento ao informar que o andamento pode ser consultado no assistente da Central, informação não prevista nos fatos.; A resposta acrescenta detalhes não fornecidos nos fatos sobre o pedido de licença de instalação de galpão de armazenagem de grãos em Campo Verde.",
+   "resposta_retida": "Prezado(a) Vanessa Albuquerque Dias,\n\nSua solicitação de informação sobre o prazo de análise de pedido de licença de instalação de galpão de armazenagem de grãos em Campo Verde foi registrada sob o protocolo SEMA-20261202-00023. O setor responsável é a Coordenadoria de Licenciamento, com primeira resposta em até 5 dias úteis.\n\nEsta é uma mensagem automática, redigida com apoio de inteligência artificial. O andamento pode ser consultado pelo número de protocolo no assistente da Central.\n\nCentral de Atendimento da SEMA-MT",
+   "tokens_total": 3041
+  },
+  {
+   "protocolo": "SEMA-20261202-00024",
+   "id_externo": "WHATS-2026-0212",
+   "categoria": "FORA_DE_COMPETENCIA",
+   "prioridade": "BAIXA",
+   "resultado_revisao": "APROVADA",
+   "problemas_revisao": "",
+   "resposta_retida": "",
+   "tokens_total": 2853
+  },
+  {
+   "protocolo": "SEMA-20261202-00025",
+   "id_externo": "PORTAL-2026-1008",
+   "categoria": "DENUNCIA",
+   "prioridade": "NORMAL",
+   "resultado_revisao": "APROVADA",
+   "problemas_revisao": "",
+   "resposta_retida": "",
+   "tokens_total": 2762
+  },
+  {
+   "protocolo": "SEMA-20261202-00027",
+   "id_externo": "EMAIL-2026-0462",
+   "categoria": "CAR",
+   "prioridade": "NORMAL",
+   "resultado_revisao": "APROVADA",
+   "problemas_revisao": "",
+   "resposta_retida": "",
+   "tokens_total": 2758
+  },
+  {
+   "protocolo": "SEMA-20261202-00029",
+   "id_externo": "WHATS-2026-0213",
+   "categoria": "DENUNCIA",
+   "prioridade": "NORMAL",
+   "resultado_revisao": "APROVADA",
+   "problemas_revisao": "",
+   "resposta_retida": "",
+   "tokens_total": 2739
+  },
+  {
+   "protocolo": "SEMA-20261202-00030",
+   "id_externo": "PORTAL-2026-1009",
+   "categoria": "DENUNCIA",
+   "prioridade": "URGENTE",
+   "resultado_revisao": "RETIDA",
+   "problemas_revisao": "Informa um procedimento não previsto nos fatos ao afirmar que o andamento pode ser consultado pelo número de protocolo no assistente da Central.",
+   "resposta_retida": "Prezado(a) Douglas Henrique Paes,\n\nSua denúncia foi registrada sob o protocolo SEMA-20261202-00030 e encaminhada à equipe de atendimento humano da Central. O setor responsável é a Coordenadoria de Fiscalização (equipe de plantão), com contato da equipe de plantão em até 2 horas.\n\nEsta é uma mensagem automática, redigida com apoio de inteligência artificial. O andamento pode ser consultado pelo número de protocolo no assistente da Central.\n\nCentral de Atendimento da SEMA-MT",
+   "tokens_total": 2919
+  },
+  {
+   "protocolo": "SEMA-20261202-00032",
+   "id_externo": "WHATS-2026-0214",
+   "categoria": "INFORMACAO",
+   "prioridade": "BAIXA",
+   "resultado_revisao": "RETIDA",
+   "problemas_revisao": "Inventa procedimentos não previstos nos fatos ao exigir a informação do assunto ou documento relacionado à solicitação e ao indicar consulta do andamento pelo protocolo no assistente da Central.",
+   "resposta_retida": "Prezado(a) Cida,\n\nRegistramos sua solicitação sob o protocolo SEMA-20261202-00032. A demanda foi encaminhada à equipe de atendimento humano da Central, e o setor responsável é a Ouvidoria Setorial, com primeira resposta em até 5 dias úteis.\n\nPara melhor orientação, será necessário informar o assunto ou o documento relacionado à solicitação.\n\nEsta é uma mensagem automática, redigida com apoio de inteligência artificial. O andamento pode ser consultado pelo número de protocolo no assistente da Central.\n\nCentral de Atendimento da SEMA-MT",
+   "tokens_total": 2925
+  },
+  {
+   "protocolo": "SEMA-20261202-00034",
+   "id_externo": "EMAIL-2026-0463",
+   "categoria": "DENUNCIA",
+   "prioridade": "URGENTE",
+   "resultado_revisao": "APROVADA",
+   "problemas_revisao": "",
+   "resposta_retida": "",
+   "tokens_total": 2924
+  },
+  {
+   "protocolo": "SEMA-20261202-00036",
+   "id_externo": "PORTAL-2026-1010",
+   "categoria": "INFORMACAO",
+   "prioridade": "BAIXA",
+   "resultado_revisao": "RETIDA",
+   "problemas_revisao": "Inventa um procedimento de consulta do andamento pelo número de protocolo no assistente da Central, não previsto nos fatos.; Afirma que a manifestação foi um elogio ao atendimento do escritório regional de Barra do Garças, informação não fornecida nos fatos.",
+   "resposta_retida": "Prezado(a) Helena Bastos Guimarães,\n\nAgradecemos pelo elogio ao atendimento prestado pela equipe do escritório regional de Barra do Garças. Sua manifestação foi registrada sob o protocolo SEMA-20261202-00036 e será acompanhada pela Ouvidoria Setorial, com primeira resposta do setor em até 5 dias úteis.\n\nEsta é uma mensagem automática, redigida com apoio de inteligência artificial. O andamento pode ser consultado pelo número de protocolo no assistente da Central.\n\nCentral de Atendimento da SEMA-MT",
+   "tokens_total": 3020
+  }
+ ]
+}

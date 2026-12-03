@@ -1,0 +1,82 @@
+{
+  "coletado_em": "2026-12-03T00:54:54.476Z",
+  "ambiente": "http://127.0.0.1:5680",
+  "n8n": "2.42.5",
+  "natureza": "Execuções reais no servidor isolado; simulações declaradas por cenário",
+  "status": "PASSOU",
+  "checks": [
+    {
+      "verificacao": "Workflow 01 publicado corresponde à configuração final restaurada",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Workflow 02 publicado corresponde à configuração final restaurada",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Workflow 03 publicado corresponde à configuração final restaurada",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Workflow 04 publicado corresponde à configuração final restaurada",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Workflow 05 publicado corresponde à configuração final restaurada",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Workflow 06 publicado corresponde à configuração final restaurada",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Workflow 07 publicado corresponde à configuração final restaurada",
+      "status": "PASSOU"
+    }
+  ],
+  "workflows": [
+    {
+      "numero": "01",
+      "id": "XJqrriGbAy2HyV46",
+      "publicado": true,
+      "versao_final_corresponde": true
+    },
+    {
+      "numero": "02",
+      "id": "WnbKQlq2OGQ9B32D",
+      "publicado": true,
+      "versao_final_corresponde": true
+    },
+    {
+      "numero": "03",
+      "id": "MZQxkqNyWwDQfgSX",
+      "publicado": true,
+      "versao_final_corresponde": true
+    },
+    {
+      "numero": "04",
+      "id": "o3MvY4JWAFvdudqV",
+      "publicado": true,
+      "versao_final_corresponde": true
+    },
+    {
+      "numero": "05",
+      "id": "PIlIVLb4vkNUH1qG",
+      "publicado": true,
+      "versao_final_corresponde": true
+    },
+    {
+      "numero": "06",
+      "id": "HgtjRVvRK8zzOCp8",
+      "publicado": true,
+      "versao_final_corresponde": true
+    },
+    {
+      "numero": "07",
+      "id": "z6xl9sSeH4qkTXLh",
+      "publicado": true,
+      "versao_final_corresponde": true
+    }
+  ],
+  "observacao": "Comparação da API com os JSON finais remapeados somente para credenciais, nomes das tabelas e caminho de relatório da cópia."
+}

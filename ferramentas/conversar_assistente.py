@@ -18,7 +18,8 @@ import httpx
 from dotenv import load_dotenv
 
 BASE = Path(__file__).resolve().parent.parent          # pasta do projeto
-load_dotenv(BASE.parents[2] / ".env")                    # mesmo .env do enviar_demandas.py
+load_dotenv(BASE / ".env")                              # clone independente; preserva o ambiente
+load_dotenv(BASE.parents[2] / ".env")                    # compatibilidade com o curso
 
 N8N = os.environ.get("N8N_URL", "http://127.0.0.1:5678")
 CHAT = f"{N8N}/webhook/desafio02-assistente-central/chat"
@@ -33,15 +34,28 @@ def id_do_workflow() -> str:
     return next(w["id"] for w in r.json()["data"] if w["name"] == NOME_WORKFLOW)
 
 
-def ultima_execucao(workflow_id: str, depois_de: str | None) -> dict:
-    """Resume a execução mais recente do assistente (posterior à anterior)."""
+def ultima_execucao(workflow_id: str, depois_de: str | None, sessao: str, fala: str) -> dict:
+    """Correlaciona a execução pela sessão e pela fala, sem confundir outros visitantes."""
+    ex = None
     for _ in range(20):
-        r = api.get("/executions", params={"workflowId": workflow_id, "limit": 1, "includeData": "true"})
+        r = api.get("/executions", params={"workflowId": workflow_id, "limit": 100, "includeData": "true"})
         r.raise_for_status()
-        ex = r.json()["data"][0]
-        if ex["id"] != depois_de and ex.get("stoppedAt"):
+        for candidata in r.json().get("data", []):
+            if not candidata.get("stoppedAt") or (depois_de and int(candidata["id"]) <= int(depois_de)):
+                continue
+            run = candidata.get("data", {}).get("resultData", {}).get("runData", {})
+            gatilhos = run.get("When chat message received", [])
+            if not gatilhos:
+                continue
+            entrada = gatilhos[0].get("data", {}).get("main", [[{}]])[0][0].get("json", {})
+            if entrada.get("sessionId") == sessao and entrada.get("chatInput") == fala:
+                ex = candidata
+                break
+        if ex is not None:
             break
         time.sleep(0.5)
+    if ex is None:
+        raise RuntimeError("Execução correspondente à sessão e à fala não encontrada; métricas não atribuídas")
     run = ex["data"]["resultData"]["runData"]
     ferramentas = {nome: len(run[nome]) for nome in FERRAMENTAS if nome in run}
     chamadas, entrada, saida, total, origem = 0, 0, 0, 0, set()
@@ -80,7 +94,7 @@ def main() -> None:
                 r.raise_for_status()
                 segundos = round(time.perf_counter() - inicio, 2)
                 resposta = r.json().get("output", r.text)
-                info = ultima_execucao(wid, ultima)
+                info = ultima_execucao(wid, ultima, rot["sessao"], fala)
                 ultima = info["execucao"]
                 turnos.append({"cidadao": fala, "assistente": resposta, "tempo_resposta_s": segundos, **info})
                 print(f"\nCidadão: {fala}\nAssistente: {resposta}\n  [{segundos} s | exec {info['execucao']} | "
