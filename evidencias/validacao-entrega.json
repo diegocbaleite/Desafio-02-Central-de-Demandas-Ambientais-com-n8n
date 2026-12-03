@@ -1,5 +1,5 @@
 {
-  "verificado_em": "2026-12-03T02:08:19.797384+00:00",
+  "verificado_em": "2026-12-03T02:14:05.070696+00:00",
   "status": "PASSOU",
   "metodo": "Conferência estática, reconciliação dos resultados reais preservados e inspeção visual separada. Não constitui nova execução de IA.",
   "checks": [
@@ -218,6 +218,12 @@
   },
   "zip": {
     "nome": "Desafio-02-Central-de-Demandas-Ambientais-Entrega-Final.zip",
-    "status": "AGUARDANDO COMPACTACAO NESTA VALIDACAO"
+    "status": "PASSOU",
+    "arquivos": 58,
+    "crc": "PASSOU",
+    "comparacao_sha256_com_fontes_e_pasta": "PASSOU",
+    "scan_de_segredos": "PASSOU",
+    "historico_incluido": false,
+    "roteiro_oral_incluido": false
   }
 }
