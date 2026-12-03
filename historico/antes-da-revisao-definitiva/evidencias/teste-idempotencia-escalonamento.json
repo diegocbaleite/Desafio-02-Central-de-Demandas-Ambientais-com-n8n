@@ -1,0 +1,70 @@
+{
+  "coletado_em": "2026-12-03T00:20:15.500Z",
+  "ambiente": "http://127.0.0.1:5680",
+  "n8n": "2.42.5",
+  "natureza": "Execuções reais no servidor isolado; simulações declaradas por cenário",
+  "status": "PASSOU",
+  "checks": [
+    {
+      "verificacao": "D: reutiliza atendimento sem alterar prazo nem criar outra linha",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Contato inválido do assistente bloqueado por código",
+      "status": "PASSOU"
+    }
+  ],
+  "resposta": {
+    "http": 200,
+    "segundos": 0.18,
+    "corpo": {
+      "protocolo": "SEMA-20261202-00108",
+      "situacao": "AGUARDANDO ATENDIMENTO",
+      "prazo": "contato da equipe de plantão em até 2 horas",
+      "prazo_limite": "02/12/2026 22:20",
+      "confirmado": true,
+      "reutilizado": true
+    }
+  },
+  "contato_invalido": {
+    "http": 500,
+    "segundos": 0.15,
+    "corpo": {
+      "message": "Error in workflow"
+    }
+  },
+  "registro_antes": {
+    "contato": "auditoria@example.com",
+    "motivo": "Regra fixa: demanda URGENTE (dano em andamento ou risco imediato)",
+    "origem": "RECEPCAO",
+    "prazo": "contato da equipe de plantão em até 2 horas",
+    "prazo_limite": "2026-12-03T02:20:14.731Z",
+    "prioridade": "URGENTE",
+    "protocolo": "SEMA-20261202-00108",
+    "registrado_em": "2026-12-03T00:20:14.731Z",
+    "resumo": "Incêndio em andamento próximo a casas e mata ciliar, com fumaça se aproximando das moradias.",
+    "sessao": "portal:AUDITORIA-RECUPERACAO-1796257200028",
+    "situacao": "AGUARDANDO ATENDIMENTO",
+    "id": 1,
+    "createdAt": "2026-12-03T00:20:14.760Z",
+    "updatedAt": "2026-12-03T00:20:14.760Z"
+  },
+  "registros_depois": [
+    {
+      "contato": "auditoria@example.com",
+      "motivo": "Regra fixa: demanda URGENTE (dano em andamento ou risco imediato)",
+      "origem": "RECEPCAO",
+      "prazo": "contato da equipe de plantão em até 2 horas",
+      "prazo_limite": "2026-12-03T02:20:14.731Z",
+      "prioridade": "URGENTE",
+      "protocolo": "SEMA-20261202-00108",
+      "registrado_em": "2026-12-03T00:20:14.731Z",
+      "resumo": "Incêndio em andamento próximo a casas e mata ciliar, com fumaça se aproximando das moradias.",
+      "sessao": "portal:AUDITORIA-RECUPERACAO-1796257200028",
+      "situacao": "AGUARDANDO ATENDIMENTO",
+      "id": 1,
+      "createdAt": "2026-12-03T00:20:14.760Z",
+      "updatedAt": "2026-12-03T00:20:14.760Z"
+    }
+  ]
+}

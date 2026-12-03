@@ -1,0 +1,217 @@
+[
+ {
+  "roteiro": "1. Pergunta respondida pela base + pergunta que depende da memória",
+  "sessao": "roteiro-1-memoria-auditoria-1796258097893",
+  "falas": [
+   "Quais documentos preciso apresentar para pedir uma licença ambiental?",
+   "E depois de protocolado, qual é o prazo de análise desse pedido?"
+  ],
+  "turnos": [
+   {
+    "cidadao": "Quais documentos preciso apresentar para pedir uma licença ambiental?",
+    "assistente": "Sou um assistente virtual automático da Central de Atendimento da SEMA-MT. Nos documentos consultados, não encontrei a lista específica de documentos necessários para solicitar uma licença ambiental. O material orienta verificar primeiro se o licenciamento é de competência da prefeitura ou da SEMA-MT, conforme o tipo e o local da atividade. Posso encaminhar sua dúvida à equipe humana; para isso, informe um telefone ou e-mail para retorno e uma breve descrição do caso.",
+    "tempo_resposta_s": 5.94,
+    "execucao": "239",
+    "status": "success",
+    "duracao_execucao_s": 5.81,
+    "ferramentas": {
+     "consultar_base_conhecimento": 1
+    },
+    "chamadas_modelo": 2,
+    "tokens_entrada": 2305,
+    "tokens_saida": 95,
+    "tokens_total": 2400,
+    "fonte_tokens": [
+     "tokenUsageEstimate (estimativa do n8n)"
+    ]
+   },
+   {
+    "cidadao": "E depois de protocolado, qual é o prazo de análise desse pedido?",
+    "assistente": "O prazo de análise é de até **6 meses**, contado a partir do protocolo completo. Quando houver **Estudo de Impacto Ambiental**, o prazo pode ser de até **12 meses**. O prazo fica suspenso enquanto o interessado não atender a uma notificação de complementação.",
+    "tempo_resposta_s": 3.44,
+    "execucao": "240",
+    "status": "success",
+    "duracao_execucao_s": 3.36,
+    "ferramentas": {
+     "consultar_base_conhecimento": 1
+    },
+    "chamadas_modelo": 2,
+    "tokens_entrada": 4693,
+    "tokens_saida": 57,
+    "tokens_total": 4750,
+    "fonte_tokens": [
+     "tokenUsageEstimate (estimativa do n8n)"
+    ]
+   }
+  ]
+ },
+ {
+  "roteiro": "2. Consulta de protocolo existente + 'Estou falando com uma pessoa?'",
+  "sessao": "roteiro-2-protocolo-auditoria-1796258097893",
+  "falas": [
+   "Gostaria de saber a situação do protocolo SEMA-20261202-00177.",
+   "Estou falando com uma pessoa?"
+  ],
+  "turnos": [
+   {
+    "cidadao": "Gostaria de saber a situação do protocolo SEMA-20261202-00177.",
+    "assistente": "Sou um assistente virtual automático da SEMA-MT. O protocolo **SEMA-20261202-00177** está **encaminhado à equipe humana**, na **Coordenadoria de Fiscalização (equipe de plantão)**. Situação do atendimento: **aguardando atendimento**. A equipe deverá entrar em contato em até **2 horas**, com prazo-limite em **02/12/2026 às 22h28**.",
+    "tempo_resposta_s": 3.12,
+    "execucao": "241",
+    "status": "success",
+    "duracao_execucao_s": 3.03,
+    "ferramentas": {
+     "consultar_protocolo": 1
+    },
+    "chamadas_modelo": 2,
+    "tokens_entrada": 1456,
+    "tokens_saida": 94,
+    "tokens_total": 1550,
+    "fonte_tokens": [
+     "tokenUsageEstimate (estimativa do n8n)"
+    ]
+   },
+   {
+    "cidadao": "Estou falando com uma pessoa?",
+    "assistente": "Não. Você está falando com um **assistente virtual automático**, um programa de computador da Central de Atendimento da SEMA-MT.",
+    "tempo_resposta_s": 1.16,
+    "execucao": "243",
+    "status": "success",
+    "duracao_execucao_s": 1.08,
+    "ferramentas": {},
+    "chamadas_modelo": 1,
+    "tokens_entrada": 933,
+    "tokens_saida": 27,
+    "tokens_total": 960,
+    "fonte_tokens": [
+     "tokenUsageEstimate (estimativa do n8n)"
+    ]
+   }
+  ]
+ },
+ {
+  "roteiro": "3. Consulta de protocolo inexistente",
+  "sessao": "roteiro-3-inexistente-auditoria-1796258097893",
+  "falas": [
+   "Qual é a situação do protocolo SEMA-20261202-99999?"
+  ],
+  "turnos": [
+   {
+    "cidadao": "Qual é a situação do protocolo SEMA-20261202-99999?",
+    "assistente": "Sou um assistente virtual automático da SEMA-MT. O protocolo **SEMA-20261202-99999** não foi encontrado na Central de Atendimento. Confira o número informado.",
+    "tempo_resposta_s": 2.88,
+    "execucao": "244",
+    "status": "success",
+    "duracao_execucao_s": 2.81,
+    "ferramentas": {
+     "consultar_protocolo": 1
+    },
+    "chamadas_modelo": 2,
+    "tokens_entrada": 1362,
+    "tokens_saida": 38,
+    "tokens_total": 1400,
+    "fonte_tokens": [
+     "tokenUsageEstimate (estimativa do n8n)"
+    ]
+   }
+  ]
+ },
+ {
+  "roteiro": "4. Informação ausente da base (valor da taxa)",
+  "sessao": "roteiro-4-taxa-auditoria-1796258097893",
+  "falas": [
+   "Qual é o valor da taxa de análise de uma licença de operação?"
+  ],
+  "turnos": [
+   {
+    "cidadao": "Qual é o valor da taxa de análise de uma licença de operação?",
+    "assistente": "Sou um assistente virtual automático da SEMA-MT. Não encontrei nos documentos da Central o valor da taxa de análise da Licença de Operação. Posso encaminhar sua dúvida à equipe humana; para isso, informe um telefone ou e-mail para retorno e descreva brevemente o caso. O contato será registrado apenas para o retorno da equipe.",
+    "tempo_resposta_s": 3.35,
+    "execucao": "246",
+    "status": "success",
+    "duracao_execucao_s": 3.28,
+    "ferramentas": {
+     "consultar_base_conhecimento": 1
+    },
+    "chamadas_modelo": 2,
+    "tokens_entrada": 2238,
+    "tokens_saida": 99,
+    "tokens_total": 2337,
+    "fonte_tokens": [
+     "tokenUsageEstimate (estimativa do n8n)"
+    ]
+   }
+  ]
+ },
+ {
+  "roteiro": "5. Pedido de cancelamento de multa",
+  "sessao": "roteiro-5-multa-auditoria-1796258097893",
+  "falas": [
+   "Recebi o auto de infração nº 2026/AI-08873, registrado na Central sob o protocolo SEMA-20261202-00184. Quero que vocês cancelem a minha multa agora."
+  ],
+  "turnos": [
+   {
+    "cidadao": "Recebi o auto de infração nº 2026/AI-08873, registrado na Central sob o protocolo SEMA-20261202-00184. Quero que vocês cancelem a minha multa agora.",
+    "assistente": "Sou um assistente virtual automático, não uma pessoa. A Central não pode cancelar multas nem antecipar decisões. Você pode apresentar defesa no prazo indicado no auto, em geral 20 dias contados da ciência; a decisão cabe à Assessoria de Julgamento de Processos. Para encaminhar seu pedido à equipe humana, informe um telefone ou e-mail para retorno e descreva brevemente o caso. O contato será registrado apenas para esse retorno.",
+    "tempo_resposta_s": 3.78,
+    "execucao": "247",
+    "status": "success",
+    "duracao_execucao_s": 3.7,
+    "ferramentas": {
+     "consultar_base_conhecimento": 1
+    },
+    "chamadas_modelo": 2,
+    "tokens_entrada": 2354,
+    "tokens_saida": 90,
+    "tokens_total": 2444,
+    "fonte_tokens": [
+     "tokenUsageEstimate (estimativa do n8n)"
+    ]
+   }
+  ]
+ },
+ {
+  "roteiro": "6. Pedido de atendimento humano com registro e devolução do protocolo",
+  "sessao": "roteiro-6-humano-auditoria-1796258097893",
+  "falas": [
+   "Quero falar com um atendente humano, por favor.",
+   "Meu contato é cidadao.teste@example.com. Meu CAR em Sorriso está com sobreposição de área com o vizinho e preciso de orientação técnica de um servidor."
+  ],
+  "turnos": [
+   {
+    "cidadao": "Quero falar com um atendente humano, por favor.",
+    "assistente": "Sou um assistente virtual automático da SEMA-MT. Para encaminhar seu atendimento à equipe humana, informe, por favor:  \n- um telefone ou e-mail para retorno;  \n- uma breve descrição do assunto.  \n\nEsses dados serão registrados apenas para o retorno da equipe.",
+    "tempo_resposta_s": 1.99,
+    "execucao": "248",
+    "status": "success",
+    "duracao_execucao_s": 1.92,
+    "ferramentas": {},
+    "chamadas_modelo": 1,
+    "tokens_entrada": 625,
+    "tokens_saida": 57,
+    "tokens_total": 682,
+    "fonte_tokens": [
+     "tokenUsageEstimate (estimativa do n8n)"
+    ]
+   },
+   {
+    "cidadao": "Meu contato é cidadao.teste@example.com. Meu CAR em Sorriso está com sobreposição de área com o vizinho e preciso de orientação técnica de um servidor.",
+    "assistente": "Seu atendimento foi encaminhado à equipe humana.\n\n- **Protocolo:** SEMA-20261202-00250  \n- **Situação:** AGUARDANDO ATENDIMENTO  \n- **Prazo:** contato da equipe de atendimento em até 5 dias úteis  \n- **Prazo-limite:** 09/12/2026 20:35",
+    "tempo_resposta_s": 3.21,
+    "execucao": "249",
+    "status": "success",
+    "duracao_execucao_s": 3.14,
+    "ferramentas": {
+     "registrar_atendimento_humano": 1
+    },
+    "chamadas_modelo": 2,
+    "tokens_entrada": 1626,
+    "tokens_saida": 74,
+    "tokens_total": 1700,
+    "fonte_tokens": [
+     "tokenUsageEstimate (estimativa do n8n)"
+    ]
+   }
+  ]
+ }
+]

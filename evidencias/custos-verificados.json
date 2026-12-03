@@ -78,5 +78,17 @@
     "custo_medido_usd": null,
     "tarifa_por_milhao_usd": 0.02,
     "limite": "O nó Embeddings OpenAI não expôs usage nas execuções coletadas. 17 trechos não equivalem a 17 tokens. Custo não somado; depende também das consultas e recargas."
+  },
+  "serie_oficial": "regressao_final",
+  "reconsulta_fontes": {
+    "revisado_em": "2026-12-03T01:38:39.465Z",
+    "precificacao_publica_reconfirmada": true,
+    "retencao_publica_reconfirmada": true,
+    "fontes": [
+      "https://developers.openai.com/api/docs/models/gpt-5.6-luna",
+      "https://developers.openai.com/api/docs/models/text-embedding-3-small",
+      "https://developers.openai.com/api/docs/guides/your-data"
+    ],
+    "fatura_institucional_verificada": false
   }
 }

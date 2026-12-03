@@ -1,0 +1,33 @@
+{
+  "coletado_em": "2026-12-03T00:28:07.940Z",
+  "ambiente": "http://127.0.0.1:5680",
+  "n8n": "2.42.5",
+  "natureza": "Execuções reais no servidor isolado; simulações declaradas por cenário",
+  "isolamento": "Cópia SQLite consistente, portas próprias, três tabelas de teste novas, sem apagar registros históricos",
+  "concorrencia_producao": 1,
+  "modo": "regular",
+  "origem_nao_modificada": true,
+  "workflows": {
+    "01": "XJqrriGbAy2HyV46",
+    "02": "WnbKQlq2OGQ9B32D",
+    "03": "MZQxkqNyWwDQfgSX",
+    "04": "o3MvY4JWAFvdudqV",
+    "05": "PIlIVLb4vkNUH1qG",
+    "06": "HgtjRVvRK8zzOCp8",
+    "07": "z6xl9sSeH4qkTXLh"
+  },
+  "tabelas_de_teste": {
+    "demandas": {
+      "id": "Cn5lbswln1EA688G",
+      "name": "auditoria_regressao_demandas"
+    },
+    "escalonamentos": {
+      "id": "dyArGx89xakjqoeV",
+      "name": "auditoria_regressao_escalonamentos"
+    },
+    "falhas": {
+      "id": "Jxlb86SGkmcIyb0c",
+      "name": "auditoria_regressao_falhas"
+    }
+  }
+}

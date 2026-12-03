@@ -1,0 +1,272 @@
+{
+  "revisado_em": "2026-12-03T01:33:26.048Z",
+  "natureza": "Promoção por cópia dos resultados reais já comprovados; nenhuma nova execução de IA realizada nesta revisão",
+  "n8n": "2.42.5",
+  "timezone": "America/Cuiaba",
+  "origem": "http://127.0.0.1:5680",
+  "recepcao": {
+    "coletado_em": "2026-12-03T00:30:02.625Z",
+    "envios": 24,
+    "validas": 22,
+    "duplicadas": 1,
+    "invalidas": 1,
+    "divergencias": 0,
+    "urgentes": 4,
+    "escalonadas": 8,
+    "retidas": 0,
+    "tokens": {
+      "entrada": 57547,
+      "saida": 6941,
+      "total": 64488
+    },
+    "media_tokens": 2931.2727272727275,
+    "media_duracao_servidor_s": 4.87690909090909,
+    "media_tempo_http_s": 4.949545454545454,
+    "execucoes": [
+      "177",
+      "179",
+      "180",
+      "181",
+      "182",
+      "184",
+      "186",
+      "187",
+      "188",
+      "189",
+      "190",
+      "191",
+      "192",
+      "193",
+      "194",
+      "195",
+      "197",
+      "199",
+      "200",
+      "202",
+      "204",
+      "206",
+      "207",
+      "208"
+    ],
+    "protocolos": [
+      {
+        "id_externo": "PORTAL-2026-1001",
+        "protocolo": "SEMA-20261202-00177"
+      },
+      {
+        "id_externo": "EMAIL-2026-0457",
+        "protocolo": "SEMA-20261202-00179"
+      },
+      {
+        "id_externo": "PORTAL-2026-1002",
+        "protocolo": "SEMA-20261202-00180"
+      },
+      {
+        "id_externo": "EMAIL-2026-0458",
+        "protocolo": "SEMA-20261202-00181"
+      },
+      {
+        "id_externo": "PORTAL-2026-1003",
+        "protocolo": "SEMA-20261202-00182"
+      },
+      {
+        "id_externo": "EMAIL-2026-0459",
+        "protocolo": "SEMA-20261202-00184"
+      },
+      {
+        "id_externo": "PORTAL-2026-1004",
+        "protocolo": "SEMA-20261202-00186"
+      },
+      {
+        "id_externo": "WHATS-2026-0210",
+        "protocolo": "SEMA-20261202-00187"
+      },
+      {
+        "id_externo": "PORTAL-2026-1005",
+        "protocolo": "SEMA-20261202-00188"
+      },
+      {
+        "id_externo": "EMAIL-2026-0460",
+        "protocolo": "SEMA-20261202-00189"
+      },
+      {
+        "id_externo": "WHATS-2026-0211",
+        "protocolo": "SEMA-20261202-00190"
+      },
+      {
+        "id_externo": "PORTAL-2026-1006",
+        "protocolo": "SEMA-20261202-00191"
+      },
+      {
+        "id_externo": "EMAIL-2026-0461",
+        "protocolo": "SEMA-20261202-00192"
+      },
+      {
+        "id_externo": "PORTAL-2026-1007",
+        "protocolo": "SEMA-20261202-00193"
+      },
+      {
+        "id_externo": "WHATS-2026-0212",
+        "protocolo": "SEMA-20261202-00194"
+      },
+      {
+        "id_externo": "PORTAL-2026-1008",
+        "protocolo": "SEMA-20261202-00195"
+      },
+      {
+        "id_externo": "EMAIL-2026-0462",
+        "protocolo": "SEMA-20261202-00197"
+      },
+      {
+        "id_externo": "WHATS-2026-0213",
+        "protocolo": "SEMA-20261202-00199"
+      },
+      {
+        "id_externo": "PORTAL-2026-1009",
+        "protocolo": "SEMA-20261202-00200"
+      },
+      {
+        "id_externo": "WHATS-2026-0214",
+        "protocolo": "SEMA-20261202-00202"
+      },
+      {
+        "id_externo": "EMAIL-2026-0463",
+        "protocolo": "SEMA-20261202-00204"
+      },
+      {
+        "id_externo": "PORTAL-2026-1010",
+        "protocolo": "SEMA-20261202-00206"
+      }
+    ]
+  },
+  "assistente": {
+    "roteiros": 6,
+    "turnos": 9,
+    "tokens": {
+      "entrada": 28348,
+      "saida": 742,
+      "total": 29090
+    },
+    "fonte": "tokenUsageEstimate do n8n; estimativa, não contagem confirmada pelo provedor",
+    "execucoes": [
+      "259",
+      "260",
+      "261",
+      "263",
+      "264",
+      "266",
+      "267",
+      "268",
+      "269"
+    ],
+    "protocolo_humano": "SEMA-20261202-00270"
+  },
+  "relatorio": {
+    "execucao": "285",
+    "demandas": 33,
+    "demandas_do_acervo": 22,
+    "testes_complementares": 11,
+    "filas": 11,
+    "retidas_provocadas": 9,
+    "falhas": 1,
+    "tokens_demandas": 89069,
+    "tokens_sintese": 422
+  },
+  "promovidos": [
+    {
+      "arquivo": "resultado_envio.json",
+      "fonte": "evidencias/regressao-final/resultado_envio.json",
+      "sha256": "1e75d68017c8640a327d4e8fe0ed1aba5345e0cd345128d56db7e979da680a8c",
+      "identico_a_fonte": true
+    },
+    {
+      "arquivo": "dados/resultado_envio.json",
+      "fonte": "evidencias/regressao-final/resultado_envio.json",
+      "sha256": "1e75d68017c8640a327d4e8fe0ed1aba5345e0cd345128d56db7e979da680a8c",
+      "identico_a_fonte": true
+    },
+    {
+      "arquivo": "relatorio-2026-12-02.md",
+      "fonte": "evidencias/regressao-final/relatorio-2026-12-02.md",
+      "sha256": "73deb5a062f423747fc63fb42973c36361f2b23fc7b21b0027f9dd2404787d79",
+      "identico_a_fonte": true
+    }
+  ],
+  "acervo_original": [
+    {
+      "arquivo": "dados/demandas.json",
+      "sha256": "002b1236f34680c7d78d4df8428959bbf83156370cb2e59e55fee4a6b64ec25b"
+    },
+    {
+      "arquivo": "dados/gabarito.csv",
+      "sha256": "fa083ce19a7735b2b36ee6e425073157ab4cc86ca2a331ada9da9ad33ac10db3"
+    },
+    {
+      "arquivo": "gerar_dados.py",
+      "sha256": "b018b646d977f8244d50020309bd33bd526e4f67797c98ae21c064a36e19fa66"
+    },
+    {
+      "arquivo": "documentos/01-central-de-atendimento.md",
+      "sha256": "af7e64b4e33fd0991c561d14d1d2dc7fa201f784a510f2cc02db9f4fe686549b"
+    },
+    {
+      "arquivo": "documentos/02-licenciamento-ambiental.md",
+      "sha256": "93ceefdc6b847db131d184854828045c2ffbbeb60791dc9a70fbb3d565447204"
+    },
+    {
+      "arquivo": "documentos/03-cadastro-ambiental-rural.md",
+      "sha256": "bd83b9b7440074a22e9f3fd32e552a018e8e607c89d8b0c47f8527acfb73638b"
+    },
+    {
+      "arquivo": "documentos/04-outorga-recursos-hidricos.md",
+      "sha256": "8e6f33bb45a1d267feb311bc15791e3e8d5ecf6feba1af8c50b60bf3b77934ce"
+    },
+    {
+      "arquivo": "documentos/05-denuncias-e-fiscalizacao.md",
+      "sha256": "aa4802119a4b8d7e163b68531fd8891611217308be4aa15a0831601850f713e0"
+    },
+    {
+      "arquivo": "documentos/06-acesso-a-informacao-e-ouvidoria.md",
+      "sha256": "ed7f0f9146c4750984b43d4a096d6f00bad980b14543a8502ee5f36a188477a4"
+    }
+  ],
+  "workflows": [
+    {
+      "arquivo": "workflows/01-recepcao-demandas.json",
+      "sha256": "5c111db04f0ffd2445cd85465b05c40de65df54876d08a455797e931179221d1",
+      "alterado_nesta_revisao": false
+    },
+    {
+      "arquivo": "workflows/02-escalonamento-humano.json",
+      "sha256": "0fc6dc52c71d3a46df488eb1b7332355a4613a007aaa725f81e6c5c91dc58d6d",
+      "alterado_nesta_revisao": false
+    },
+    {
+      "arquivo": "workflows/03-consulta-protocolo.json",
+      "sha256": "d7fe04795ec28b28a89fc87fa6b795ee0cd3ef981af8d0f68def21e9919ebca0",
+      "alterado_nesta_revisao": false
+    },
+    {
+      "arquivo": "workflows/04-ingestao-base-conhecimento.json",
+      "sha256": "375be3efa6adea4c47a044ad3a007a09bf1852879403dab19d1251641c65215d",
+      "alterado_nesta_revisao": false
+    },
+    {
+      "arquivo": "workflows/05-assistente-central.json",
+      "sha256": "2c2b788c360924f94e4ab55d359e8ba0015efd49241ad70cfd6f7dc918b0dfba",
+      "alterado_nesta_revisao": false
+    },
+    {
+      "arquivo": "workflows/06-relatorio-diario.json",
+      "sha256": "1201d46c11a3e44848a751f92d8a4a2287b68b83fabb80c1260df1500b6be201",
+      "alterado_nesta_revisao": false
+    },
+    {
+      "arquivo": "workflows/07-tratamento-falhas.json",
+      "sha256": "0a4b4e861a4e52e456a3378b6193708f0d91713b377cd712505385b0f0bc73ae",
+      "alterado_nesta_revisao": false
+    }
+  ],
+  "historico_preservado": "historico/antes-da-revisao-definitiva/; excluído do pacote de entrega",
+  "observacao": "O relatório cobre a janela completa da cópia de testes, por isso inclui casos complementares. A série avaliada pelo gabarito continua com 22 válidas e 24 envios."
+}

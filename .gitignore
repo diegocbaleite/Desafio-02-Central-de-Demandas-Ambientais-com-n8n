@@ -23,3 +23,6 @@ Thumbs.db
 # Ambiente isolado da auditoria (banco e credenciais locais)
 .auditoria-local/
 Desafio-02-Central-de-Demandas-Ambientais-Entrega-Final.zip
+
+# Pasta gerada para correção acadêmica
+entrega-final/

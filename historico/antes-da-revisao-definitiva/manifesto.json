@@ -1,0 +1,432 @@
+{
+  "criado_em": "2026-12-03T01:28:04.297Z",
+  "commit_base": "719f7437b594634303c078207154e0e9e47afa89",
+  "motivo": "Preserva??o integral dos arquivos de trabalho antes da revis?o definitiva, sem .env ou banco privado",
+  "arquivos": [
+    {
+      "arquivo": ".env.example",
+      "bytes": 237,
+      "sha256": "25b223c966e3f083f58e27db435afe78e43471e3ecb2095a89661ecbb56051fd"
+    },
+    {
+      "arquivo": ".gitignore",
+      "bytes": 375,
+      "sha256": "4e54cda5c322184eb8f5d075e99cb56e46e8b3098f0df527721bdb7d1300112a"
+    },
+    {
+      "arquivo": "AUDITORIA-FINAL.md",
+      "bytes": 13007,
+      "sha256": "e5ee1d03e2f9db03b0e3c8b139cc8e233fc5dd6b177134b0cf0734249d155fd6"
+    },
+    {
+      "arquivo": "GUIA-DIDATICO.md",
+      "bytes": 35577,
+      "sha256": "c642b4211ab270b43bc631100cd1cff820ada73d39756df1c919718958359448"
+    },
+    {
+      "arquivo": "LEIA-ME.md",
+      "bytes": 50016,
+      "sha256": "4b6a9128d14d69f762dd4ef4482809c4244907e266885f5ffe34aabe573324b1"
+    },
+    {
+      "arquivo": "MATRIZ-AVALIACAO.md",
+      "bytes": 15852,
+      "sha256": "986ec49c19e1c0a404f220195b4d4d8884dd1769bfa90812e0cfd29178d9a604"
+    },
+    {
+      "arquivo": "README.md",
+      "bytes": 12162,
+      "sha256": "835cd769a5b90baf7f33b1361dad9ca8631b9eaeb92e29402547e335dfb3f32d"
+    },
+    {
+      "arquivo": "ROTEIRO-APRESENTACAO.md",
+      "bytes": 12417,
+      "sha256": "8bc01c92aff4e3b03f191a160291efeb2a26d14c0b30aa20a9c771c4935b373f"
+    },
+    {
+      "arquivo": "conversas.md",
+      "bytes": 19299,
+      "sha256": "49be4e9ca63ad3f2e7494ae9de1292edcfc87c16dd0f30200e127ff399dee67a"
+    },
+    {
+      "arquivo": "dados/demandas.json",
+      "bytes": 11805,
+      "sha256": "002b1236f34680c7d78d4df8428959bbf83156370cb2e59e55fee4a6b64ec25b"
+    },
+    {
+      "arquivo": "dados/gabarito.csv",
+      "bytes": 2372,
+      "sha256": "fa083ce19a7735b2b36ee6e425073157ab4cc86ca2a331ada9da9ad33ac10db3"
+    },
+    {
+      "arquivo": "dados/resultado_envio.json",
+      "bytes": 19323,
+      "sha256": "788c49086adad201e1c6ed954e751e31f264aa5128ad08033a5a079617e8663e"
+    },
+    {
+      "arquivo": "documentos/01-central-de-atendimento.md",
+      "bytes": 2389,
+      "sha256": "af7e64b4e33fd0991c561d14d1d2dc7fa201f784a510f2cc02db9f4fe686549b"
+    },
+    {
+      "arquivo": "documentos/02-licenciamento-ambiental.md",
+      "bytes": 2455,
+      "sha256": "93ceefdc6b847db131d184854828045c2ffbbeb60791dc9a70fbb3d565447204"
+    },
+    {
+      "arquivo": "documentos/03-cadastro-ambiental-rural.md",
+      "bytes": 2029,
+      "sha256": "bd83b9b7440074a22e9f3fd32e552a018e8e607c89d8b0c47f8527acfb73638b"
+    },
+    {
+      "arquivo": "documentos/04-outorga-recursos-hidricos.md",
+      "bytes": 1428,
+      "sha256": "8e6f33bb45a1d267feb311bc15791e3e8d5ecf6feba1af8c50b60bf3b77934ce"
+    },
+    {
+      "arquivo": "documentos/05-denuncias-e-fiscalizacao.md",
+      "bytes": 2343,
+      "sha256": "aa4802119a4b8d7e163b68531fd8891611217308be4aa15a0831601850f713e0"
+    },
+    {
+      "arquivo": "documentos/06-acesso-a-informacao-e-ouvidoria.md",
+      "bytes": 1690,
+      "sha256": "ed7f0f9146c4750984b43d4a096d6f00bad980b14543a8502ee5f36a188477a4"
+    },
+    {
+      "arquivo": "enviar_demandas.py",
+      "bytes": 6261,
+      "sha256": "c142f689ea5a7944ef916c6a21bfb8e5d0d94bca7d8876a2c04cc11a8fc53a2c"
+    },
+    {
+      "arquivo": "evidencias/01-lista-executions.png",
+      "bytes": 162534,
+      "sha256": "eb5c69246ac0763bd4a7f0dd1901ba4bb64623651befcd1d4df84ac5c7ade52e"
+    },
+    {
+      "arquivo": "evidencias/02-execucao-recepcao.png",
+      "bytes": 401416,
+      "sha256": "7927186ec83917c0aad711f67f44136730c1dafb407ec1511cb4b871f64a8ed3"
+    },
+    {
+      "arquivo": "evidencias/03-tabela-falhas.png",
+      "bytes": 36482,
+      "sha256": "fd6a950a8735ce92ee245dfce5843e2711e7a50513ce6df09a2cd43b6ed3cb09"
+    },
+    {
+      "arquivo": "evidencias/CAPTURAS-COMPLEMENTARES.md",
+      "bytes": 3027,
+      "sha256": "b1d04151b2a435a55db914bca0950caee0d51151f7666af4d662717e9d733ab1"
+    },
+    {
+      "arquivo": "evidencias/assistente-auditoria-primeira/assistente-complementar.json",
+      "bytes": 3920,
+      "sha256": "982dff5fde42b237d051e0abb1051824775eaac9a17836ca623961244e0c2e65"
+    },
+    {
+      "arquivo": "evidencias/assistente-auditoria-primeira/chat-terminal.txt",
+      "bytes": 5186,
+      "sha256": "736e3f3010dddbc92da6d20558b8cae3641ef35088f7736a158ce9ab857a2166"
+    },
+    {
+      "arquivo": "evidencias/assistente-auditoria-primeira/conversas-brutas.json",
+      "bytes": 8931,
+      "sha256": "65e58d6cecae0c4beef061acc276821552507fe290e5ea97841bd5c57899f85a"
+    },
+    {
+      "arquivo": "evidencias/assistente-auditoria-primeira/nota.md",
+      "bytes": 511,
+      "sha256": "54feb33900db169d59773afdd7d07a3cf2575f91f782bef65f5d70edf42f5f06"
+    },
+    {
+      "arquivo": "evidencias/auditoria-ambiente.json",
+      "bytes": 983,
+      "sha256": "67bef4e7427a0f647f810c21ff4412d894a8aadd0a8e018cee3be7d647a888d2"
+    },
+    {
+      "arquivo": "evidencias/auditoria-seguranca.json",
+      "bytes": 4797,
+      "sha256": "93de5c2ae9630e6c2757e4e7d271d63fa66593960adb866b40d8abcb73954c6b"
+    },
+    {
+      "arquivo": "evidencias/configuracao-retencao.json",
+      "bytes": 1289,
+      "sha256": "bf42f60b6835c103c2a52dd8c867abf3e6b838676c498b5cafd5fd6bb3cf25fc"
+    },
+    {
+      "arquivo": "evidencias/conversas-complementares-brutos.json",
+      "bytes": 2159,
+      "sha256": "7dc7a24107794b01ab4899b24c815184984161096589804a0d3cd78698883302"
+    },
+    {
+      "arquivo": "evidencias/conversas-roteiros-brutos.json",
+      "bytes": 8944,
+      "sha256": "7b365f6cecacdd2f235fc0ff970fd17562835e83152503c3eabdf3693d65cd36"
+    },
+    {
+      "arquivo": "evidencias/custos-verificados.json",
+      "bytes": 2922,
+      "sha256": "d8347527d067d5541d82583551e4a20f5387e86c1355f75fd4f770f2aea29d76"
+    },
+    {
+      "arquivo": "evidencias/encerramento-testes.json",
+      "bytes": 713,
+      "sha256": "77f6a01ae5bacf3392a073bb9d003cb9a013a6ed1b10e72332feb283e1da7a9d"
+    },
+    {
+      "arquivo": "evidencias/estado-final-n8n.json",
+      "bytes": 2242,
+      "sha256": "9701accd493e6909cc6bcbdebff9fb3fa91877793b535d5263b0670eae87415d"
+    },
+    {
+      "arquivo": "evidencias/execucao-1-antes-da-correcao/resultado_envio.json",
+      "bytes": 18990,
+      "sha256": "650045ff5206f1640b1d6d18470329e88f19e527e4c011945b8f2070caa80818"
+    },
+    {
+      "arquivo": "evidencias/execucao-1-antes-da-correcao/retencoes.json",
+      "bytes": 10975,
+      "sha256": "fd34a4620373401390ac2c208fab8742cb8c7f1ddd43b6666472daac8f6b8c40"
+    },
+    {
+      "arquivo": "evidencias/execucao-1-antes-da-correcao/saida_terminal.txt",
+      "bytes": 2016,
+      "sha256": "01104070e1f9bb2742bb13086ed8d47e3f72abc600d2ac1019ed3d8a9b3b862b"
+    },
+    {
+      "arquivo": "evidencias/execucao-2-oficial/saida_terminal.txt",
+      "bytes": 2016,
+      "sha256": "deed4b4b9e35211524749ca4a687c1915cb0d3be9a7665ef7617e0e1bc72d344"
+    },
+    {
+      "arquivo": "evidencias/metricas-recepcao-execucao-oficial.json",
+      "bytes": 8098,
+      "sha256": "48e403d79c11020f51a398e8a0a70def6124fa7f66bc50ffe2eebebc1d2cac6f"
+    },
+    {
+      "arquivo": "evidencias/regressao-auditoria-primeira/metricas.json",
+      "bytes": 54731,
+      "sha256": "6df5e112ee7efc3bbfce0d4aa49b9043048d2de2bd2e50da65dfefbc9727620d"
+    },
+    {
+      "arquivo": "evidencias/regressao-auditoria-primeira/resultado_envio.json",
+      "bytes": 19510,
+      "sha256": "9ad85760658b11d898743f7793f8c39c5d7a174d48744adf0777129c6cc8536e"
+    },
+    {
+      "arquivo": "evidencias/regressao-auditoria-primeira/saida-terminal.txt",
+      "bytes": 2025,
+      "sha256": "dd6797f0c3ba139d091526b2acd6cc74f275c20f8154ea31c60666f2d95d7dd1"
+    },
+    {
+      "arquivo": "evidencias/regressao-final/assistente-complementar.json",
+      "bytes": 3946,
+      "sha256": "716bce742937a9708526b674ba429703b8ed24ef57574c87093380baa34fd547"
+    },
+    {
+      "arquivo": "evidencias/regressao-final/assistente-validacao.json",
+      "bytes": 1684,
+      "sha256": "52035640b9d449d4cd3360b7c67e47b40d7524f2d0ec47dd3c11e8e3678f0c5f"
+    },
+    {
+      "arquivo": "evidencias/regressao-final/chat-terminal.txt",
+      "bytes": 5393,
+      "sha256": "eee7e3ff0d91f2c660a99e11c5bf7759a02c09914a321b2b0808efd4d3e860cc"
+    },
+    {
+      "arquivo": "evidencias/regressao-final/conversas-brutas.json",
+      "bytes": 9141,
+      "sha256": "54b84a16e5ddcff972a017b8d776c53434d838b2e4a776363fff67e6d46228c9"
+    },
+    {
+      "arquivo": "evidencias/regressao-final/metricas.json",
+      "bytes": 53559,
+      "sha256": "e049d5a0fef153b02f56e3b3a4cf283b4feea204995933f092cf8954317046ca"
+    },
+    {
+      "arquivo": "evidencias/regressao-final/relatorio-2026-12-02.md",
+      "bytes": 6835,
+      "sha256": "73deb5a062f423747fc63fb42973c36361f2b23fc7b21b0027f9dd2404787d79"
+    },
+    {
+      "arquivo": "evidencias/regressao-final/relatorio-validacao.json",
+      "bytes": 10128,
+      "sha256": "a5a20399ba2ee23cba357e6ba189922b92c49d3dfc56269ad46340b667f97722"
+    },
+    {
+      "arquivo": "evidencias/regressao-final/resultado_envio.json",
+      "bytes": 19735,
+      "sha256": "1e75d68017c8640a327d4e8fe0ed1aba5345e0cd345128d56db7e979da680a8c"
+    },
+    {
+      "arquivo": "evidencias/regressao-final/saida-terminal.txt",
+      "bytes": 2017,
+      "sha256": "2d88721a8a3dad6d6cd92654790e54ed047c1a6933f4a3d8cd1b4fd4d9e630a0"
+    },
+    {
+      "arquivo": "evidencias/relatorio-primeira-validacao.json",
+      "bytes": 10127,
+      "sha256": "35eb2c62bef17def1646f709839258c7c96f9cb2a50fecd45eb4930f18dc1b8a"
+    },
+    {
+      "arquivo": "evidencias/teste-concorrencia.json",
+      "bytes": 5595,
+      "sha256": "c82e022fe1ab17d510d44a1cbf773b93eefa172d4842cecfbf12d7667f4518a9"
+    },
+    {
+      "arquivo": "evidencias/teste-falha-provedor-final.json",
+      "bytes": 2965,
+      "sha256": "776d67d02b3368131e6ab23dbb82558a1c1eae8a61bf8a1b39fdd8f54d62ba8d"
+    },
+    {
+      "arquivo": "evidencias/teste-falha-provocada.json",
+      "bytes": 1896,
+      "sha256": "fb506001c66aa4b9899c40212ac44659cca0e538ff54e3d52b14d73abb84c84a"
+    },
+    {
+      "arquivo": "evidencias/teste-fidelidade-sintese.json",
+      "bytes": 16952,
+      "sha256": "8bfcb04464eb166b1708f6c7cc2b7bafd4cbff8776e21be550e94725a3f9ed10"
+    },
+    {
+      "arquivo": "evidencias/teste-idempotencia-escalonamento.json",
+      "bytes": 2417,
+      "sha256": "cc133340443c556bf873bc1ec9eb29f6ac14ced94a1b28c01df8b415e05e7175"
+    },
+    {
+      "arquivo": "evidencias/teste-recarga-base-final.json",
+      "bytes": 15932,
+      "sha256": "1b68ae66b40b3cca9936a0b2527ebcdde3d9bddd0fad0b7552a531c532e272f2"
+    },
+    {
+      "arquivo": "evidencias/teste-recuperacao-escalonamento.json",
+      "bytes": 8881,
+      "sha256": "9cb78ecc790165e2323fdc69445f6363fc698401fe2401dce5214f1fcf6d6cb8"
+    },
+    {
+      "arquivo": "evidencias/teste-reinicio-base-final.json",
+      "bytes": 10690,
+      "sha256": "aa5e70bf6910e1a6364023216ae4fc2ccbd50009fcb999e21af2fc9f67179a37"
+    },
+    {
+      "arquivo": "evidencias/teste-reinicio-base-primeira-sondagem.json",
+      "bytes": 1074,
+      "sha256": "a2af64bdb94bb09d5346b6d6305b62a9a9cb0d8a0aa3fe5490ea8429050f9eab"
+    },
+    {
+      "arquivo": "evidencias/teste-reinicio-recarga-base.json",
+      "bytes": 1471,
+      "sha256": "9d985012fc75b751bd40090371e317e93d5473369d78bbf8c2c24dfb96c82328"
+    },
+    {
+      "arquivo": "evidencias/testes-negativos-revisor.json",
+      "bytes": 87474,
+      "sha256": "1ae4723fe6b7bf69967ebd63b2beebd60b438c671f235f655e1c1f0d58d808f9"
+    },
+    {
+      "arquivo": "evidencias/testes-negativos-revisor.md",
+      "bytes": 1192,
+      "sha256": "ea045092c424e4c23985a5a72dc4ff247cf9994e07cd1fa3722429db088fa5a6"
+    },
+    {
+      "arquivo": "evidencias/testes-revisor-primeira-tentativa.json",
+      "bytes": 88104,
+      "sha256": "56294d8719635bd5e29dc95f43cc3340f2c46b74401035159f991404679b8f36"
+    },
+    {
+      "arquivo": "evidencias/validacao-entrega.json",
+      "bytes": 13095,
+      "sha256": "75be8f2c6c641e936ebc3eb5fe00932774c99bb5219d8c6ee4e11ee59b83be00"
+    },
+    {
+      "arquivo": "ferramentas/LEIA-TESTES.md",
+      "bytes": 5575,
+      "sha256": "db7ee577edd21ebfb81e468e7183d245be5ce62dbe20f18298ebfb79361e8da6"
+    },
+    {
+      "arquivo": "ferramentas/auditar_n8n.cjs",
+      "bytes": 43277,
+      "sha256": "71c383fda96b43f2da0d25d13df12e5fbf1909d2e76a2ff0eb1a3c38884a704e"
+    },
+    {
+      "arquivo": "ferramentas/conversar_assistente.py",
+      "bytes": 5417,
+      "sha256": "3f122f5f0b9fe175f6379dc2163ca671b5e61a5045ac55f6ba18faf28764a441"
+    },
+    {
+      "arquivo": "ferramentas/roteiros-complementares.json",
+      "bytes": 464,
+      "sha256": "5dfe23fad8d953f4738b4c398dacdf7980eb4ad64af46988bbe72cdbec112cc0"
+    },
+    {
+      "arquivo": "ferramentas/roteiros.json",
+      "bytes": 1477,
+      "sha256": "c9320aa559052f14a2b147d21b73aafe0010f026983b33571b9b375cfbf0295b"
+    },
+    {
+      "arquivo": "ferramentas/validar_entrega.cjs",
+      "bytes": 11145,
+      "sha256": "2565b36ef1cf5b934f8d26d30426a2d0aecaedeac27300c0cfaa01deddbba9f8"
+    },
+    {
+      "arquivo": "ferramentas/validar_evidencias.cjs",
+      "bytes": 7044,
+      "sha256": "585d62aea3d65186b4fb00018969fda7b9abd12a9ce766112aa848e8450e33c3"
+    },
+    {
+      "arquivo": "gerar_dados.py",
+      "bytes": 31382,
+      "sha256": "b018b646d977f8244d50020309bd33bd526e4f67797c98ae21c064a36e19fa66"
+    },
+    {
+      "arquivo": "relatorio-2026-12-02.md",
+      "bytes": 4738,
+      "sha256": "5aaabd124d2dd4a18e42c6319ff44b6dfd52b2a107629f4990ff653e0fc2abad"
+    },
+    {
+      "arquivo": "resultado_envio.json",
+      "bytes": 19323,
+      "sha256": "788c49086adad201e1c6ed954e751e31f264aa5128ad08033a5a079617e8663e"
+    },
+    {
+      "arquivo": "workflows/01-recepcao-demandas.json",
+      "bytes": 61288,
+      "sha256": "5c111db04f0ffd2445cd85465b05c40de65df54876d08a455797e931179221d1"
+    },
+    {
+      "arquivo": "workflows/02-escalonamento-humano.json",
+      "bytes": 12004,
+      "sha256": "0fc6dc52c71d3a46df488eb1b7332355a4613a007aaa725f81e6c5c91dc58d6d"
+    },
+    {
+      "arquivo": "workflows/03-consulta-protocolo.json",
+      "bytes": 6870,
+      "sha256": "d7fe04795ec28b28a89fc87fa6b795ee0cd3ef981af8d0f68def21e9919ebca0"
+    },
+    {
+      "arquivo": "workflows/04-ingestao-base-conhecimento.json",
+      "bytes": 7267,
+      "sha256": "375be3efa6adea4c47a044ad3a007a09bf1852879403dab19d1251641c65215d"
+    },
+    {
+      "arquivo": "workflows/05-assistente-central.json",
+      "bytes": 15304,
+      "sha256": "2c2b788c360924f94e4ab55d359e8ba0015efd49241ad70cfd6f7dc918b0dfba"
+    },
+    {
+      "arquivo": "workflows/06-relatorio-diario.json",
+      "bytes": 19054,
+      "sha256": "1201d46c11a3e44848a751f92d8a4a2287b68b83fabb80c1260df1500b6be201"
+    },
+    {
+      "arquivo": "workflows/07-tratamento-falhas.json",
+      "bytes": 4308,
+      "sha256": "0a4b4e861a4e52e456a3378b6193708f0d91713b377cd712505385b0f0bc73ae"
+    },
+    {
+      "arquivo": "Desafio-02-Central-de-Demandas-Ambientais-Entrega-Final.zip",
+      "bytes": 1227970,
+      "sha256": "d44b5533da1e1984b1e59945043d5921690267003435f2def97c534712327a2e"
+    }
+  ]
+}

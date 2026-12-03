@@ -1,0 +1,25 @@
+# Credenciais e configuracoes locais
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Ambiente Python e caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Editor e arquivos temporarios
+.vscode/
+.idea/
+*.tmp
+*.log
+Thumbs.db
+.DS_Store
+
+# Ambiente isolado da auditoria (banco e credenciais locais)
+.auditoria-local/
+Desafio-02-Central-de-Demandas-Ambientais-Entrega-Final.zip

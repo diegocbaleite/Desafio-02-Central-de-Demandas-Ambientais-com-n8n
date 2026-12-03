@@ -1,0 +1,300 @@
+{
+  "coletado_em": "2026-12-03T01:16:29.386Z",
+  "status": "PASSOU",
+  "checks": [
+    {
+      "verificacao": "Lista de entrega sem ambiente privado, banco, .env real ou backup sensível",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Nenhum valor de segredo local nem padrão de chave encontrado nos arquivos de entrega",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Todos os JSON da entrega são sintaticamente válidos",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Sintaxe dos scripts Python, incluindo originais preservados, válida",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Exatamente sete workflows finais com IDs distintos",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Nós Code compilam em JavaScript",
+      "status": "PASSOU",
+      "detalhes": {
+        "quantidade": 15,
+        "erros": []
+      }
+    },
+    {
+      "verificacao": "Conexões têm origem e destino presentes no mesmo workflow",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Sub-workflows e Error workflows referem-se ao conjunto final",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Credenciais finais somente por nome, sem ID ou chave",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Somente as três Data tables de negócio nos exports finais",
+      "status": "PASSOU",
+      "detalhes": {
+        "tabelas": [
+          "demandas",
+          "escalonamentos",
+          "falhas"
+        ]
+      }
+    },
+    {
+      "verificacao": "Sem configurações de falha, respostas simuladas, pinData ou regras por ID do acervo",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Sem nós de extensões opcionais",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Fuso America/Cuiaba nos sete workflows",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Schedule diário às 18h",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Modelo gpt-5.6-luna e store false nos nós de texto",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Embeddings text-embedding-3-small compatíveis nos workflows 04 e 05",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Quarenta originais preservados integralmente no backup prévio",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Acervo, gabarito, gerador e resultados históricos originais inalterados",
+      "status": "PASSOU",
+      "detalhes": {
+        "arquivos": [
+          "dados/demandas.json",
+          "dados/gabarito.csv",
+          "dados/resultado_envio.json",
+          "documentos/01-central-de-atendimento.md",
+          "documentos/02-licenciamento-ambiental.md",
+          "documentos/03-cadastro-ambiental-rural.md",
+          "documentos/04-outorga-recursos-hidricos.md",
+          "documentos/05-denuncias-e-fiscalizacao.md",
+          "documentos/06-acesso-a-informacao-e-ouvidoria.md",
+          "gerar_dados.py",
+          "relatorio-2026-12-02.md",
+          "resultado_envio.json"
+        ]
+      }
+    },
+    {
+      "verificacao": "HEAD permanece no commit anterior à auditoria, sem novo commit",
+      "status": "PASSOU",
+      "detalhes": {
+        "commit": "68c367591807db021d4d189983b7bb598c0e8504"
+      }
+    },
+    {
+      "verificacao": "Todos os conjuntos finais de testes registram PASSOU",
+      "status": "PASSOU",
+      "detalhes": {
+        "evidencias": [
+          "teste-recuperacao-escalonamento.json",
+          "teste-idempotencia-escalonamento.json",
+          "teste-concorrencia.json",
+          "testes-negativos-revisor.json",
+          "teste-falha-provedor-final.json",
+          "teste-recarga-base-final.json",
+          "teste-reinicio-base-final.json",
+          "teste-fidelidade-sintese.json",
+          "auditoria-seguranca.json",
+          "estado-final-n8n.json",
+          "encerramento-testes.json",
+          "regressao-final/metricas.json",
+          "regressao-final/assistente-validacao.json",
+          "regressao-final/relatorio-validacao.json"
+        ]
+      }
+    },
+    {
+      "verificacao": "Links Markdown locais da documentação atual resolvem",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Banco original permanece logicamente igual ao backup prévio",
+      "status": "PASSOU",
+      "detalhes": {
+        "tabelas_comparadas": 150,
+        "tabelas_diferentes": []
+      }
+    }
+  ],
+  "workflows_finais": [
+    "01-recepcao-demandas.json",
+    "02-escalonamento-humano.json",
+    "03-consulta-protocolo.json",
+    "04-ingestao-base-conhecimento.json",
+    "05-assistente-central.json",
+    "06-relatorio-diario.json",
+    "07-tratamento-falhas.json"
+  ],
+  "arquivos_para_zip": [
+    ".env.example",
+    ".gitignore",
+    "AUDITORIA-FINAL.md",
+    "GUIA-DIDATICO.md",
+    "LEIA-ME.md",
+    "MATRIZ-AVALIACAO.md",
+    "README.md",
+    "ROTEIRO-APRESENTACAO.md",
+    "conversas.md",
+    "dados/demandas.json",
+    "dados/gabarito.csv",
+    "dados/resultado_envio.json",
+    "documentos/01-central-de-atendimento.md",
+    "documentos/02-licenciamento-ambiental.md",
+    "documentos/03-cadastro-ambiental-rural.md",
+    "documentos/04-outorga-recursos-hidricos.md",
+    "documentos/05-denuncias-e-fiscalizacao.md",
+    "documentos/06-acesso-a-informacao-e-ouvidoria.md",
+    "enviar_demandas.py",
+    "evidencias/01-lista-executions.png",
+    "evidencias/02-execucao-recepcao.png",
+    "evidencias/03-tabela-falhas.png",
+    "evidencias/CAPTURAS-COMPLEMENTARES.md",
+    "evidencias/assistente-auditoria-primeira/assistente-complementar.json",
+    "evidencias/assistente-auditoria-primeira/chat-terminal.txt",
+    "evidencias/assistente-auditoria-primeira/conversas-brutas.json",
+    "evidencias/assistente-auditoria-primeira/nota.md",
+    "evidencias/auditoria-ambiente.json",
+    "evidencias/auditoria-seguranca.json",
+    "evidencias/configuracao-retencao.json",
+    "evidencias/conversas-complementares-brutos.json",
+    "evidencias/conversas-roteiros-brutos.json",
+    "evidencias/custos-verificados.json",
+    "evidencias/encerramento-testes.json",
+    "evidencias/estado-final-n8n.json",
+    "evidencias/execucao-1-antes-da-correcao/resultado_envio.json",
+    "evidencias/execucao-1-antes-da-correcao/retencoes.json",
+    "evidencias/execucao-1-antes-da-correcao/saida_terminal.txt",
+    "evidencias/execucao-2-oficial/saida_terminal.txt",
+    "evidencias/metricas-recepcao-execucao-oficial.json",
+    "evidencias/regressao-auditoria-primeira/metricas.json",
+    "evidencias/regressao-auditoria-primeira/resultado_envio.json",
+    "evidencias/regressao-auditoria-primeira/saida-terminal.txt",
+    "evidencias/regressao-final/assistente-complementar.json",
+    "evidencias/regressao-final/assistente-validacao.json",
+    "evidencias/regressao-final/chat-terminal.txt",
+    "evidencias/regressao-final/conversas-brutas.json",
+    "evidencias/regressao-final/metricas.json",
+    "evidencias/regressao-final/relatorio-2026-12-02.md",
+    "evidencias/regressao-final/relatorio-validacao.json",
+    "evidencias/regressao-final/resultado_envio.json",
+    "evidencias/regressao-final/saida-terminal.txt",
+    "evidencias/relatorio-primeira-validacao.json",
+    "evidencias/teste-concorrencia.json",
+    "evidencias/teste-falha-provedor-final.json",
+    "evidencias/teste-falha-provocada.json",
+    "evidencias/teste-fidelidade-sintese.json",
+    "evidencias/teste-idempotencia-escalonamento.json",
+    "evidencias/teste-recarga-base-final.json",
+    "evidencias/teste-recuperacao-escalonamento.json",
+    "evidencias/teste-reinicio-base-final.json",
+    "evidencias/teste-reinicio-base-primeira-sondagem.json",
+    "evidencias/teste-reinicio-recarga-base.json",
+    "evidencias/testes-negativos-revisor.json",
+    "evidencias/testes-negativos-revisor.md",
+    "evidencias/testes-revisor-primeira-tentativa.json",
+    "ferramentas/LEIA-TESTES.md",
+    "ferramentas/auditar_n8n.cjs",
+    "ferramentas/conversar_assistente.py",
+    "ferramentas/roteiros-complementares.json",
+    "ferramentas/roteiros.json",
+    "ferramentas/validar_entrega.cjs",
+    "ferramentas/validar_evidencias.cjs",
+    "gerar_dados.py",
+    "historico/2026-12-03-antes-da-auditoria/.gitignore",
+    "historico/2026-12-03-antes-da-auditoria/GUIA-DIDATICO.md",
+    "historico/2026-12-03-antes-da-auditoria/LEIA-ME.md",
+    "historico/2026-12-03-antes-da-auditoria/README.md",
+    "historico/2026-12-03-antes-da-auditoria/conversas.md",
+    "historico/2026-12-03-antes-da-auditoria/dados/demandas.json",
+    "historico/2026-12-03-antes-da-auditoria/dados/gabarito.csv",
+    "historico/2026-12-03-antes-da-auditoria/dados/resultado_envio.json",
+    "historico/2026-12-03-antes-da-auditoria/documentos/01-central-de-atendimento.md",
+    "historico/2026-12-03-antes-da-auditoria/documentos/02-licenciamento-ambiental.md",
+    "historico/2026-12-03-antes-da-auditoria/documentos/03-cadastro-ambiental-rural.md",
+    "historico/2026-12-03-antes-da-auditoria/documentos/04-outorga-recursos-hidricos.md",
+    "historico/2026-12-03-antes-da-auditoria/documentos/05-denuncias-e-fiscalizacao.md",
+    "historico/2026-12-03-antes-da-auditoria/documentos/06-acesso-a-informacao-e-ouvidoria.md",
+    "historico/2026-12-03-antes-da-auditoria/enviar_demandas.py",
+    "historico/2026-12-03-antes-da-auditoria/evidencias/01-lista-executions.png",
+    "historico/2026-12-03-antes-da-auditoria/evidencias/02-execucao-recepcao.png",
+    "historico/2026-12-03-antes-da-auditoria/evidencias/03-tabela-falhas.png",
+    "historico/2026-12-03-antes-da-auditoria/evidencias/conversas-complementares-brutos.json",
+    "historico/2026-12-03-antes-da-auditoria/evidencias/conversas-roteiros-brutos.json",
+    "historico/2026-12-03-antes-da-auditoria/evidencias/execucao-1-antes-da-correcao/resultado_envio.json",
+    "historico/2026-12-03-antes-da-auditoria/evidencias/execucao-1-antes-da-correcao/retencoes.json",
+    "historico/2026-12-03-antes-da-auditoria/evidencias/execucao-1-antes-da-correcao/saida_terminal.txt",
+    "historico/2026-12-03-antes-da-auditoria/evidencias/execucao-2-oficial/saida_terminal.txt",
+    "historico/2026-12-03-antes-da-auditoria/evidencias/metricas-recepcao-execucao-oficial.json",
+    "historico/2026-12-03-antes-da-auditoria/evidencias/teste-falha-provocada.json",
+    "historico/2026-12-03-antes-da-auditoria/evidencias/teste-reinicio-recarga-base.json",
+    "historico/2026-12-03-antes-da-auditoria/ferramentas/conversar_assistente.py",
+    "historico/2026-12-03-antes-da-auditoria/ferramentas/roteiros-complementares.json",
+    "historico/2026-12-03-antes-da-auditoria/ferramentas/roteiros.json",
+    "historico/2026-12-03-antes-da-auditoria/gerar_dados.py",
+    "historico/2026-12-03-antes-da-auditoria/manifesto.json",
+    "historico/2026-12-03-antes-da-auditoria/relatorio-2026-12-02.md",
+    "historico/2026-12-03-antes-da-auditoria/resultado_envio.json",
+    "historico/2026-12-03-antes-da-auditoria/workflows/01-recepcao-demandas.json",
+    "historico/2026-12-03-antes-da-auditoria/workflows/02-escalonamento-humano.json",
+    "historico/2026-12-03-antes-da-auditoria/workflows/03-consulta-protocolo.json",
+    "historico/2026-12-03-antes-da-auditoria/workflows/04-ingestao-base-conhecimento.json",
+    "historico/2026-12-03-antes-da-auditoria/workflows/05-assistente-central.json",
+    "historico/2026-12-03-antes-da-auditoria/workflows/06-relatorio-diario.json",
+    "historico/2026-12-03-antes-da-auditoria/workflows/07-tratamento-falhas.json",
+    "relatorio-2026-12-02.md",
+    "resultado_envio.json",
+    "workflows/01-recepcao-demandas.json",
+    "workflows/02-escalonamento-humano.json",
+    "workflows/03-consulta-protocolo.json",
+    "workflows/04-ingestao-base-conhecimento.json",
+    "workflows/05-assistente-central.json",
+    "workflows/06-relatorio-diario.json",
+    "workflows/07-tratamento-falhas.json"
+  ],
+  "banco_original": {
+    "comparacao_logica": "Todas as tabelas do banco original comparadas à cópia consistente prévia, sem imprimir conteúdo",
+    "tabelas": 150,
+    "inalterado": true
+  },
+  "limitacoes": [
+    "Capturas complementares reais pendentes; procedimento manual documentado.",
+    "Publicação/importação real testada na cópia local com referências remapeadas; credenciais e caminhos precisam ser selecionados em outra instalação."
+  ],
+  "zip": {
+    "nome": "Desafio-02-Central-de-Demandas-Ambientais-Entrega-Final.zip",
+    "validacao": "PASSOU",
+    "quantidade_arquivos": 125,
+    "crc": "PASSOU",
+    "comparacao_sha256_com_arquivos_locais": "PASSOU",
+    "workflows_finais": 7,
+    "conteudo": "Mesma lista de arquivos submetida ao scan de segredos; .env, banco e configuração privados excluídos.",
+    "nota": "Histórico de fontes anterior à auditoria em historico/ é para consulta; importar somente os sete JSON em workflows/."
+  }
+}

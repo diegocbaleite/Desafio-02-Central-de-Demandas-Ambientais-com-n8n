@@ -1,0 +1,205 @@
+{
+  "n8n": "2.42.5",
+  "origem": "Esquemas das tres Data tables existentes; sem IDs ou dados de credenciais",
+  "tables": [
+    {
+      "name": "demandas",
+      "columns": [
+        {
+          "name": "assunto",
+          "type": "string"
+        },
+        {
+          "name": "canal",
+          "type": "string"
+        },
+        {
+          "name": "categoria",
+          "type": "string"
+        },
+        {
+          "name": "confianca",
+          "type": "number"
+        },
+        {
+          "name": "contato",
+          "type": "string"
+        },
+        {
+          "name": "escalonado",
+          "type": "boolean"
+        },
+        {
+          "name": "execucao",
+          "type": "string"
+        },
+        {
+          "name": "id_externo",
+          "type": "string"
+        },
+        {
+          "name": "motivo_escalonamento",
+          "type": "string"
+        },
+        {
+          "name": "municipio",
+          "type": "string"
+        },
+        {
+          "name": "nome",
+          "type": "string"
+        },
+        {
+          "name": "numero_processo",
+          "type": "string"
+        },
+        {
+          "name": "prazo",
+          "type": "string"
+        },
+        {
+          "name": "prioridade",
+          "type": "string"
+        },
+        {
+          "name": "problemas_revisao",
+          "type": "string"
+        },
+        {
+          "name": "protocolo",
+          "type": "string"
+        },
+        {
+          "name": "recebido_em",
+          "type": "date"
+        },
+        {
+          "name": "registrado_em",
+          "type": "date"
+        },
+        {
+          "name": "resposta",
+          "type": "string"
+        },
+        {
+          "name": "resposta_retida",
+          "type": "string"
+        },
+        {
+          "name": "resultado_revisao",
+          "type": "string"
+        },
+        {
+          "name": "resumo",
+          "type": "string"
+        },
+        {
+          "name": "setor",
+          "type": "string"
+        },
+        {
+          "name": "situacao",
+          "type": "string"
+        },
+        {
+          "name": "suspeita_injecao",
+          "type": "boolean"
+        },
+        {
+          "name": "texto",
+          "type": "string"
+        },
+        {
+          "name": "tokens_entrada",
+          "type": "number"
+        },
+        {
+          "name": "tokens_saida",
+          "type": "number"
+        },
+        {
+          "name": "tokens_total",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "name": "escalonamentos",
+      "columns": [
+        {
+          "name": "contato",
+          "type": "string"
+        },
+        {
+          "name": "motivo",
+          "type": "string"
+        },
+        {
+          "name": "origem",
+          "type": "string"
+        },
+        {
+          "name": "prazo",
+          "type": "string"
+        },
+        {
+          "name": "prazo_limite",
+          "type": "date"
+        },
+        {
+          "name": "prioridade",
+          "type": "string"
+        },
+        {
+          "name": "protocolo",
+          "type": "string"
+        },
+        {
+          "name": "registrado_em",
+          "type": "date"
+        },
+        {
+          "name": "resumo",
+          "type": "string"
+        },
+        {
+          "name": "sessao",
+          "type": "string"
+        },
+        {
+          "name": "situacao",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "falhas",
+      "columns": [
+        {
+          "name": "erro",
+          "type": "string"
+        },
+        {
+          "name": "execucao",
+          "type": "string"
+        },
+        {
+          "name": "no",
+          "type": "string"
+        },
+        {
+          "name": "ocorrido_em",
+          "type": "date"
+        },
+        {
+          "name": "url_execucao",
+          "type": "string"
+        },
+        {
+          "name": "workflow",
+          "type": "string"
+        }
+      ]
+    }
+  ]
+}

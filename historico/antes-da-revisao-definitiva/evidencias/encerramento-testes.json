@@ -1,0 +1,22 @@
+{
+  "coletado_em": "2026-12-03T00:57:52.438Z",
+  "ambiente": "http://127.0.0.1:5680",
+  "n8n": "2.42.5",
+  "natureza": "Execuções reais no servidor isolado; simulações declaradas por cenário",
+  "status": "PASSOU",
+  "checks": [
+    {
+      "verificacao": "Wrapper fSEKkzNgG1yRxXvg preservado e despublicado",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Wrapper 6gzJTUEVMnR34XhU preservado e despublicado",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Wrapper Y16ERvjszws84xcG preservado e despublicado",
+      "status": "PASSOU"
+    }
+  ],
+  "observacao": "Somente os três wrappers criados para auditoria foram despublicados; não houve exclusão de workflow ou de dados."
+}

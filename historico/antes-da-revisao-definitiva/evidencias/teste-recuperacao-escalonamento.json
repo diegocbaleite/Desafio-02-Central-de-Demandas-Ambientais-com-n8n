@@ -1,0 +1,212 @@
+{
+  "coletado_em": "2026-12-03T00:20:15.127Z",
+  "ambiente": "http://127.0.0.1:5680",
+  "n8n": "2.42.5",
+  "natureza": "Execuções reais no servidor isolado; simulações declaradas por cenário",
+  "status": "PASSOU",
+  "checks": [
+    {
+      "verificacao": "A: HTTP 201 e uma única demanda",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "B: duplicada com protocolo original, sem chamadas ao modelo",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "C: falha após persistência, sem declaração de encaminhamento confirmado",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "C: fila humana ausente durante a falha",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "C: falha registrada",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "C: recuperação preservou protocolo e contrato DUPLICADA",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "C: exatamente uma demanda e um escalonamento confirmados",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "C: recuperação sem IA nem novos tokens",
+      "status": "PASSOU"
+    }
+  ],
+  "normal": {
+    "envio": {
+      "http": 201,
+      "segundos": 5.93,
+      "corpo": {
+        "protocolo": "SEMA-20261202-00106",
+        "situacao": "REGISTRADA",
+        "resposta": "Prezado(a) Cidadão Fictício da Auditoria,\n\nSua solicitação de orientação sobre inscrição gratuita no Cadastro Ambiental Rural para sítio de agricultura familiar em Rosário Oeste foi registrada sob o protocolo SEMA-20261202-00106.\n\nA demanda está sob responsabilidade da Coordenadoria do Cadastro Ambiental Rural, com primeira resposta do setor em até 5 dias úteis.\n\nEsta é uma mensagem automática, redigida com apoio de inteligência artificial. O andamento pode ser consultado pelo número de protocolo no assistente da Central.\n\nCentral de Atendimento da SEMA-MT",
+        "categoria": "CAR",
+        "prioridade": "BAIXA",
+        "escalonado": false
+      }
+    },
+    "reenvio": {
+      "http": 200,
+      "segundos": 0.13,
+      "corpo": {
+        "protocolo": "SEMA-20261202-00106",
+        "situacao": "DUPLICADA",
+        "resposta": "Esta demanda já havia sido registrada sob o protocolo SEMA-20261202-00106. Nenhuma nova demanda foi criada.",
+        "categoria": "CAR",
+        "prioridade": "BAIXA",
+        "escalonado": false
+      }
+    },
+    "execucoes": [
+      "106",
+      "107"
+    ]
+  },
+  "falha": {
+    "envio": {
+      "http": 500,
+      "segundos": 5.41,
+      "corpo": {
+        "message": "Error in workflow"
+      }
+    },
+    "execucao": "108",
+    "registro_pendente": {
+      "assunto": "Incêndio em andamento",
+      "canal": "portal",
+      "categoria": "DENUNCIA",
+      "confianca": 0.99,
+      "contato": "auditoria@example.com",
+      "escalonado": false,
+      "execucao": "108",
+      "id_externo": "AUDITORIA-RECUPERACAO-1796257200028",
+      "motivo_escalonamento": "Regra fixa: demanda URGENTE (dano em andamento ou risco imediato)",
+      "municipio": "Chapada dos Guimarães",
+      "nome": "Cidadão Fictício da Auditoria",
+      "numero_processo": "",
+      "prazo": "contato da equipe de plantão em até 2 horas",
+      "prioridade": "URGENTE",
+      "problemas_revisao": "",
+      "protocolo": "SEMA-20261202-00108",
+      "recebido_em": "2026-12-03T00:20:08.406Z",
+      "registrado_em": "2026-12-03T00:20:10.239Z",
+      "resposta": "Demanda registrada sob o protocolo SEMA-20261202-00108. O encaminhamento humano aguarda confirmação. Em caso de incêndio em andamento, ligue 193. Atendimento automático com apoio de inteligência artificial na classificação.",
+      "resposta_retida": "",
+      "resultado_revisao": "APROVADA",
+      "resumo": "Incêndio em andamento próximo a casas e mata ciliar, com fumaça se aproximando das moradias.",
+      "setor": "Coordenadoria de Fiscalização (equipe de plantão)",
+      "situacao": "AGUARDANDO ESCALONAMENTO",
+      "suspeita_injecao": false,
+      "texto": "Há um incêndio acontecendo agora em Chapada dos Guimarães, perto de casas e da mata ciliar. A fumaça está se aproximando das moradias.",
+      "tokens_entrada": 2630,
+      "tokens_saida": 392,
+      "tokens_total": 3022,
+      "id": 2,
+      "createdAt": "2026-12-03T00:20:13.658Z",
+      "updatedAt": "2026-12-03T00:20:13.658Z"
+    },
+    "falhas": [
+      {
+        "erro": "AUDITORIA_FALHA_PARCIAL_CONTROLADA: antes da gravação na fila humana [line 1]",
+        "execucao": "109",
+        "no": "Registrar escalonamento",
+        "ocorrido_em": "2026-12-03T00:20:14.043Z",
+        "url_execucao": "http://127.0.0.1:5680/workflow/WnbKQlq2OGQ9B32D/executions/109",
+        "workflow": "Desafio 02 - 02 Escalonamento humano",
+        "id": 1,
+        "createdAt": "2026-12-03T00:20:14.059Z",
+        "updatedAt": "2026-12-03T00:20:14.059Z"
+      },
+      {
+        "erro": "AUDITORIA_FALHA_PARCIAL_CONTROLADA: antes da gravação na fila humana [line 1]",
+        "execucao": "108",
+        "no": "Encaminhar à equipe humana",
+        "ocorrido_em": "2026-12-03T00:20:14.109Z",
+        "url_execucao": "http://127.0.0.1:5680/workflow/XJqrriGbAy2HyV46/executions/108",
+        "workflow": "Desafio 02 - 01 Recepção de demandas",
+        "id": 2,
+        "createdAt": "2026-12-03T00:20:14.119Z",
+        "updatedAt": "2026-12-03T00:20:14.119Z"
+      }
+    ]
+  },
+  "recuperacao": {
+    "envio": {
+      "http": 200,
+      "segundos": 0.27,
+      "corpo": {
+        "protocolo": "SEMA-20261202-00108",
+        "situacao": "DUPLICADA",
+        "resposta": "Esta demanda já havia sido registrada sob o protocolo SEMA-20261202-00108. Nenhuma nova demanda foi criada. Atendimento humano confirmado na fila da equipe.",
+        "categoria": "DENUNCIA",
+        "prioridade": "URGENTE",
+        "escalonado": true
+      }
+    },
+    "execucao": "112",
+    "nos_ia": [],
+    "tokens": {
+      "entrada": 0,
+      "saida": 0,
+      "total": 0
+    },
+    "demanda": {
+      "assunto": "Incêndio em andamento",
+      "canal": "portal",
+      "categoria": "DENUNCIA",
+      "confianca": 0.99,
+      "contato": "auditoria@example.com",
+      "escalonado": true,
+      "execucao": "108",
+      "id_externo": "AUDITORIA-RECUPERACAO-1796257200028",
+      "motivo_escalonamento": "Regra fixa: demanda URGENTE (dano em andamento ou risco imediato)",
+      "municipio": "Chapada dos Guimarães",
+      "nome": "Cidadão Fictício da Auditoria",
+      "numero_processo": "",
+      "prazo": "contato da equipe de plantão em até 2 horas",
+      "prioridade": "URGENTE",
+      "problemas_revisao": "",
+      "protocolo": "SEMA-20261202-00108",
+      "recebido_em": "2026-12-03T00:20:08.406Z",
+      "registrado_em": "2026-12-03T00:20:10.239Z",
+      "resposta": "Prezado(a) Cidadão Fictício da Auditoria,\n\nSua demanda foi registrada sob o protocolo SEMA-20261202-00108. Setor responsável: Coordenadoria de Fiscalização (equipe de plantão). Prazo: contato da equipe de plantão em até 2 horas. A demanda foi encaminhada à equipe de atendimento humano da Central. Em caso de incêndio em andamento, ligue imediatamente para o Corpo de Bombeiros pelo número 193.\n\nEsta é uma mensagem automática padrão, montada pelo sistema com apoio de inteligência artificial na classificação. Consulte o andamento pelo protocolo no assistente da Central.\n\nCentral de Atendimento da SEMA-MT",
+      "resposta_retida": "",
+      "resultado_revisao": "APROVADA",
+      "resumo": "Incêndio em andamento próximo a casas e mata ciliar, com fumaça se aproximando das moradias.",
+      "setor": "Coordenadoria de Fiscalização (equipe de plantão)",
+      "situacao": "ENCAMINHADA À EQUIPE HUMANA",
+      "suspeita_injecao": false,
+      "texto": "Há um incêndio acontecendo agora em Chapada dos Guimarães, perto de casas e da mata ciliar. A fumaça está se aproximando das moradias.",
+      "tokens_entrada": 2630,
+      "tokens_saida": 392,
+      "tokens_total": 3022,
+      "id": 2,
+      "createdAt": "2026-12-03T00:20:13.658Z",
+      "updatedAt": "2026-12-03T00:20:14.830Z"
+    },
+    "fila_humana": [
+      {
+        "contato": "auditoria@example.com",
+        "motivo": "Regra fixa: demanda URGENTE (dano em andamento ou risco imediato)",
+        "origem": "RECEPCAO",
+        "prazo": "contato da equipe de plantão em até 2 horas",
+        "prazo_limite": "2026-12-03T02:20:14.731Z",
+        "prioridade": "URGENTE",
+        "protocolo": "SEMA-20261202-00108",
+        "registrado_em": "2026-12-03T00:20:14.731Z",
+        "resumo": "Incêndio em andamento próximo a casas e mata ciliar, com fumaça se aproximando das moradias.",
+        "sessao": "portal:AUDITORIA-RECUPERACAO-1796257200028",
+        "situacao": "AGUARDANDO ATENDIMENTO",
+        "id": 1,
+        "createdAt": "2026-12-03T00:20:14.760Z",
+        "updatedAt": "2026-12-03T00:20:14.760Z"
+      }
+    ]
+  }
+}

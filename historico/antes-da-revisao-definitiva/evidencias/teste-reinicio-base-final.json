@@ -1,0 +1,87 @@
+{
+  "coletado_em": "2026-12-03T00:42:36.506Z",
+  "ambiente": "http://127.0.0.1:5680",
+  "n8n": "2.42.5",
+  "natureza": "Execuções reais no servidor isolado; simulações declaradas por cenário",
+  "status": "PASSOU",
+  "checks": [
+    {
+      "verificacao": "Startup Trigger recarrega 17 trechos após reiniciar",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Assistente consulta documentos após reinício",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Memória volátil da conversa é perdida no reinício",
+      "status": "PASSOU"
+    }
+  ],
+  "execucao_startup": "279",
+  "inicio": "2026-12-03T00:39:21.718Z",
+  "quantidade_trechos": 17,
+  "pergunta": "Quais são os canais e horários de atendimento da Central?",
+  "resposta": {
+    "http": 200,
+    "segundos": 3.62,
+    "corpo": {
+      "output": "Sou um assistente virtual automático da SEMA-MT. A Central oferece atendimento por:\n\n- Portal;\n- E-mail institucional;\n- WhatsApp de atendimento.\n\nO atendimento humano funciona de segunda a sexta-feira, das 8h às 18h, no horário de Cuiabá, exceto feriados. O assistente automático responde a qualquer hora."
+    }
+  },
+  "execucao_assistente": "283",
+  "base_consultada": {
+    "ai_tool": [
+      [
+        {
+          "json": {
+            "response": [
+              {
+                "type": "text",
+                "text": "{\"pageContent\":\"# Central de Atendimento da SEMA-MT: canais, protocolo e prazos\\n\\n> Documento hipotético elaborado para o Desafio 02 do curso de Formação em IA da UNEMAT. Não reproduz normas nem procedimentos oficiais da SEMA-MT.\\n\\n## O que é a Central\\n\\nA Central de Atendimento recebe as demandas dirigidas à Secretaria de Estado de Meio Ambiente de Mato Grosso (SEMA-MT) pelo portal, pelo e-mail institucional e pelo WhatsApp de atendimento. Cada demanda recebe um número de protocolo no formato SEMA-AAAAMMDD-NNNNN, formado pela data do registro e por um número sequencial. O protocolo é informado na resposta automática e permite consultar o andamento.\\n\\n## Horário\\n\\nO atendimento humano funciona de segunda a sexta-feira, das 8h às 18h, horário de Cuiabá, exceto feriados. O assistente automático responde a qualquer hora, mas não toma decisões administrativas e não substitui a análise técnica.\\n\\n## Prazos de primeira resposta\",\"metadata\":{\"source\":\"blob\",\"blobType\":\"text/markdown\",\"loc\":{\"lines\":{\"from\":1,\"to\":13}},\"arquivo\":\"01-central-de-atendimento.md\"}}"
+              },
+              {
+                "type": "text",
+                "text": "{\"pageContent\":\"# Acesso à informação e Ouvidoria Setorial\\n\\n> Documento hipotético elaborado para o Desafio 02 do curso de Formação em IA da UNEMAT. Não reproduz normas nem procedimentos oficiais da SEMA-MT.\\n\\n## Pedido de acesso à informação\\n\\nQualquer pessoa pode pedir informações públicas à SEMA-MT com base na Lei de Acesso à Informação, Lei nº 12.527/2011. O pedido precisa identificar o requerente e descrever a informação desejada, mas não precisa dizer o motivo. A resposta deve ser dada em até 20 dias, prazo que pode ser prorrogado por mais 10 dias mediante justificativa.\\n\\n## Recurso\\n\\nSe o pedido for negado, o requerente pode recorrer em até 10 dias a partir da ciência da decisão. O recurso é dirigido à autoridade superior à que negou o acesso.\\n\\n## Manifestações de ouvidoria\",\"metadata\":{\"source\":\"blob\",\"blobType\":\"text/markdown\",\"loc\":{\"lines\":{\"from\":1,\"to\":13}},\"arquivo\":\"06-acesso-a-informacao-e-ouvidoria.md\"}}"
+              },
+              {
+                "type": "text",
+                "text": "{\"pageContent\":\"# Denúncias ambientais e fiscalização\\n\\n> Documento hipotético elaborado para o Desafio 02 do curso de Formação em IA da UNEMAT. Não reproduz normas nem procedimentos oficiais da SEMA-MT.\\n\\n## Como registrar uma denúncia\\n\\nA denúncia pode ser feita pela Central de Atendimento, com ou sem identificação. Para que a fiscalização localize o fato, a denúncia deve informar o município, uma referência do local ou as coordenadas, o que está acontecendo e desde quando. Fotos e vídeos ajudam, mas não são obrigatórios.\\n\\n## Anonimato\\n\\nO denunciante pode pedir sigilo da identidade, e a Secretaria não informa ao denunciado quem fez a denúncia. Denúncias anônimas também são apuradas, desde que tragam elementos mínimos para a localização do fato.\\n\\n## Situações urgentes\",\"metadata\":{\"source\":\"blob\",\"blobType\":\"text/markdown\",\"loc\":{\"lines\":{\"from\":1,\"to\":13}},\"arquivo\":\"05-denuncias-e-fiscalizacao.md\"}}"
+              },
+              {
+                "type": "text",
+                "text": "{\"pageContent\":\"## Situações urgentes\\n\\nIncêndio em andamento, desmatamento acontecendo no momento, mortandade de peixes e vazamento de produto perigoso em curso de água são tratados como urgentes. Nesses casos, a demanda vai para a equipe de plantão da fiscalização, que faz contato em até 2 horas. Em incêndio, a primeira ligação deve ser para o Corpo de Bombeiros, pelo 193.\\n\\n## Acidentes com produtos perigosos\\n\\nA empresa responsável por um acidente com derramamento de combustível ou outro produto perigoso deve comunicar o fato imediatamente ao órgão ambiental e adotar as medidas de contenção. A comunicação à Central abre o registro, e a equipe de emergências ambientais orienta as medidas seguintes.\\n\\n## Período proibitivo de queimadas\\n\\nO uso do fogo em áreas rurais é proibido durante o período definido anualmente por decreto estadual, que costuma abranger os meses mais secos do ano. Fora desse período, a queima controlada depende de autorização da SEMA-MT.\\n\\n## Auto de infração e defesa\",\"metadata\":{\"source\":\"blob\",\"blobType\":\"text/markdown\",\"loc\":{\"lines\":{\"from\":13,\"to\":25}},\"arquivo\":\"05-denuncias-e-fiscalizacao.md\"}}"
+              },
+              {
+                "type": "text",
+                "text": "{\"pageContent\":\"# Cadastro Ambiental Rural (CAR): inscrição, retificação e pendências\\n\\n> Documento hipotético elaborado para o Desafio 02 do curso de Formação em IA da UNEMAT. Não reproduz normas nem procedimentos oficiais da SEMA-MT.\\n\\n## O que é o CAR\\n\\nO Cadastro Ambiental Rural (CAR) é o registro eletrônico obrigatório de todos os imóveis rurais, com a localização das áreas de preservação permanente, da reserva legal e das áreas de uso. A inscrição é gratuita e é feita no sistema estadual do CAR. Bancos exigem o CAR ativo para conceder crédito rural.\\n\\n## Pequena propriedade e agricultura familiar\\n\\nO imóvel de até quatro módulos fiscais explorado por agricultura familiar tem procedimento simplificado. Nesse caso, basta apresentar o croqui do imóvel com a indicação das áreas, sem necessidade de planta assinada por engenheiro. Os escritórios regionais da SEMA-MT e os sindicatos rurais conveniados fazem a inscrição gratuitamente para esses produtores.\\n\\n## Documentos para a inscrição\",\"metadata\":{\"source\":\"blob\",\"blobType\":\"text/markdown\",\"loc\":{\"lines\":{\"from\":1,\"to\":13}},\"arquivo\":\"03-cadastro-ambiental-rural.md\"}}"
+              },
+              {
+                "type": "text",
+                "text": "{\"pageContent\":\"# Licenciamento ambiental: modalidades, documentos e prazos\\n\\n> Documento hipotético elaborado para o Desafio 02 do curso de Formação em IA da UNEMAT. Não reproduz normas nem procedimentos oficiais da SEMA-MT.\\n\\n## Quando o licenciamento é exigido\\n\\nAtividades que utilizam recursos ambientais ou que podem causar degradação ambiental dependem de licença do órgão competente. Atividades de impacto apenas local, como pequenas oficinas, marcenarias e comércios de bairro, costumam ser licenciadas pela prefeitura ou dispensadas de licença, conforme a lista do município. Antes de procurar a SEMA-MT, o interessado deve consultar a secretaria municipal de meio ambiente do seu município.\\n\\n## Modalidades de licença\",\"metadata\":{\"source\":\"blob\",\"blobType\":\"text/markdown\",\"loc\":{\"lines\":{\"from\":1,\"to\":9}},\"arquivo\":\"02-licenciamento-ambiental.md\"}}"
+              },
+              {
+                "type": "text",
+                "text": "{\"pageContent\":\"## Emergências\\n\\nEm caso de incêndio em andamento, a primeira ligação deve ser para o Corpo de Bombeiros, pelo número 193. Em situação de risco à segurança de pessoas, a Polícia Militar atende pelo 190. O registro na Central complementa esses acionamentos e não os substitui.\\n\\n## Consulta de andamento\\n\\nO andamento de uma demanda pode ser consultado pelo número de protocolo no assistente da Central. A consulta informa a situação, o setor responsável e a data de registro, e não mostra dados pessoais do solicitante.\",\"metadata\":{\"source\":\"blob\",\"blobType\":\"text/markdown\",\"loc\":{\"lines\":{\"from\":30,\"to\":36}},\"arquivo\":\"01-central-de-atendimento.md\"}}"
+              },
+              {
+                "type": "text",
+                "text": "{\"pageContent\":\"## Prazos de análise\\n\\nA análise de um pedido de licença tem prazo de até 6 meses a partir do protocolo completo, ou de até 12 meses quando houver Estudo de Impacto Ambiental. O prazo fica suspenso enquanto o interessado não atende a uma notificação de complementação. O andamento do processo pode ser acompanhado pelo número do processo de licenciamento, no formato SEMA-LIC-AAAA/NNNNNN.\\n\\n## Renovação da Licença de Operação\\n\\nA renovação da Licença de Operação deve ser requerida com antecedência mínima de 120 dias da data de expiração. Quando o pedido é feito nesse prazo, a licença fica automaticamente prorrogada até a manifestação da SEMA-MT. Quando o pedido é feito depois desse prazo, a licença não é prorrogada automaticamente, e a atividade pode ficar sem licença válida entre o vencimento e a decisão. Nesse caso, o interessado deve protocolar a renovação imediatamente e acompanhar o processo com o setor.\",\"metadata\":{\"source\":\"blob\",\"blobType\":\"text/markdown\",\"loc\":{\"lines\":{\"from\":23,\"to\":29}},\"arquivo\":\"02-licenciamento-ambiental.md\"}}"
+              }
+            ]
+          },
+          "pairedItem": {
+            "item": 0
+          }
+        }
+      ]
+    ]
+  },
+  "memoria_apos_reinicio": {
+    "http": 200,
+    "segundos": 0.99,
+    "corpo": {
+      "output": "Não foi informada nenhuma palavra de referência nesta conversa."
+    }
+  }
+}

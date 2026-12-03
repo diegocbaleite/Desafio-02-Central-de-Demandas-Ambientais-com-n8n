@@ -1,0 +1,37 @@
+{
+  "coletado_em": "2026-12-03T00:39:31.315Z",
+  "n8n": "2.42.5",
+  "processo": 9500,
+  "metodo": "Container GlobalConfig no próprio processo n8n iniciado com preload de observação",
+  "ambiente": "Cópia isolada na porta 5680; sem alteração da política de retenção",
+  "executions": {
+    "pruneData": true,
+    "pruneDataMaxAge": 336,
+    "pruneDataMaxCount": 10000,
+    "saveDataOnError": "all",
+    "saveDataOnSuccess": "all",
+    "saveDataManualExecutions": true,
+    "pruneDataHardDeleteBuffer": 1
+  },
+  "eventBus": {
+    "keepLogCount": 3,
+    "maxFileSizeInKB": 10240,
+    "logBaseName": "n8nEventLog",
+    "logFullPath": "",
+    "maxMessagesPerParse": 10000,
+    "maxTotalMessagesPerFile": 500000
+  },
+  "variaveis_processo": {
+    "EXECUTIONS_DATA_PRUNE": null,
+    "EXECUTIONS_DATA_MAX_AGE": null,
+    "EXECUTIONS_DATA_PRUNE_MAX_COUNT": null,
+    "EXECUTIONS_DATA_SAVE_ON_ERROR": null,
+    "EXECUTIONS_DATA_SAVE_ON_SUCCESS": null,
+    "EXECUTIONS_DATA_SAVE_MANUAL_EXECUTIONS": null,
+    "N8N_CONCURRENCY_PRODUCTION_LIMIT": "1",
+    "GENERIC_TIMEZONE": "America/Cuiaba",
+    "TZ": "America/Cuiaba",
+    "N8N_PORT": "5680"
+  },
+  "ressalva": "O processo original na porta 5678 estava desligado; não é possível reconstruir suas variáveis transitórias históricas."
+}

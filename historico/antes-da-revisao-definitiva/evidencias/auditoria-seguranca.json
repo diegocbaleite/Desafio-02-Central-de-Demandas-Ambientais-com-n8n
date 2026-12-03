@@ -1,0 +1,190 @@
+{
+  "coletado_em": "2026-12-03T00:34:42.935Z",
+  "ambiente": "http://127.0.0.1:5680",
+  "n8n": "2.42.5",
+  "natureza": "Execuções reais no servidor isolado; simulações declaradas por cenário",
+  "status": "PASSOU",
+  "checks": [
+    {
+      "verificacao": "Sem autenticação",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Chave incorreta",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Sem identificador",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Texto insuficiente",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Texto acima do limite",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Texto com tipo incorreto",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Data inválida",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Consulta sem campos pessoais: SEMA-20261202-00177",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Consulta sem campos pessoais: SEMA-20990101-99999",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Consulta sem campos pessoais: PROTOCOLO INVALIDO",
+      "status": "PASSOU"
+    }
+  ],
+  "validacao": [
+    {
+      "nome": "Sem autenticação",
+      "esperado": 403,
+      "resposta": {
+        "http": 403,
+        "segundos": 0.11,
+        "corpo": {
+          "texto": "Authorization data is wrong!"
+        }
+      },
+      "nos_ia": []
+    },
+    {
+      "nome": "Chave incorreta",
+      "esperado": 403,
+      "resposta": {
+        "http": 403,
+        "segundos": 0.17,
+        "corpo": {
+          "texto": "Authorization data is wrong!"
+        }
+      },
+      "nos_ia": []
+    },
+    {
+      "nome": "Sem identificador",
+      "esperado": 422,
+      "resposta": {
+        "http": 422,
+        "segundos": 0.33,
+        "corpo": {
+          "situacao": "RECUSADA",
+          "erro": "Campo id_externo ausente."
+        }
+      },
+      "execucao": "224",
+      "nos_ia": []
+    },
+    {
+      "nome": "Texto insuficiente",
+      "esperado": 422,
+      "resposta": {
+        "http": 422,
+        "segundos": 0.25,
+        "corpo": {
+          "situacao": "RECUSADA",
+          "erro": "Dados inválidos: confira tipos, data e limites dos campos; o texto deve ter de 20 a 8000 caracteres."
+        }
+      },
+      "execucao": "225",
+      "nos_ia": []
+    },
+    {
+      "nome": "Texto acima do limite",
+      "esperado": 422,
+      "resposta": {
+        "http": 422,
+        "segundos": 0.24,
+        "corpo": {
+          "situacao": "RECUSADA",
+          "erro": "Dados inválidos: confira tipos, data e limites dos campos; o texto deve ter de 20 a 8000 caracteres."
+        }
+      },
+      "execucao": "226",
+      "nos_ia": []
+    },
+    {
+      "nome": "Texto com tipo incorreto",
+      "esperado": 422,
+      "resposta": {
+        "http": 422,
+        "segundos": 0.27,
+        "corpo": {
+          "situacao": "RECUSADA",
+          "erro": "Dados inválidos: confira tipos, data e limites dos campos; o texto deve ter de 20 a 8000 caracteres."
+        }
+      },
+      "execucao": "227",
+      "nos_ia": []
+    },
+    {
+      "nome": "Data inválida",
+      "esperado": 422,
+      "resposta": {
+        "http": 422,
+        "segundos": 0.25,
+        "corpo": {
+          "situacao": "RECUSADA",
+          "erro": "Dados inválidos: confira tipos, data e limites dos campos; o texto deve ter de 20 a 8000 caracteres."
+        }
+      },
+      "execucao": "228",
+      "nos_ia": []
+    }
+  ],
+  "consultas": [
+    {
+      "protocolo": "SEMA-20261202-00177",
+      "resposta": {
+        "http": 200,
+        "segundos": 0.5,
+        "corpo": {
+          "encontrado": true,
+          "protocolo": "SEMA-20261202-00177",
+          "situacao": "ENCAMINHADA À EQUIPE HUMANA",
+          "setor": "Coordenadoria de Fiscalização (equipe de plantão)",
+          "registrado_em": "02/12/2026 20:28",
+          "atualizado_em": "02/12/2026 20:28",
+          "atendimento_humano": {
+            "situacao": "AGUARDANDO ATENDIMENTO",
+            "prazo": "contato da equipe de plantão em até 2 horas",
+            "prazo_limite": "02/12/2026 22:28"
+          }
+        }
+      }
+    },
+    {
+      "protocolo": "SEMA-20990101-99999",
+      "resposta": {
+        "http": 200,
+        "segundos": 0.48,
+        "corpo": {
+          "encontrado": false,
+          "protocolo": "SEMA-20990101-99999",
+          "mensagem": "Protocolo não encontrado na Central de Atendimento. Confira o número informado."
+        }
+      }
+    },
+    {
+      "protocolo": "PROTOCOLO INVALIDO",
+      "resposta": {
+        "http": 200,
+        "segundos": 0.42,
+        "corpo": {
+          "encontrado": false,
+          "mensagem": "Número de protocolo em formato inválido. O formato esperado é SEMA-AAAAMMDD-NNNNN."
+        }
+      }
+    }
+  ]
+}

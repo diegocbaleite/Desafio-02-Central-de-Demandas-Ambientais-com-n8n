@@ -1,0 +1,28 @@
+{
+  "coletado_em": "2026-12-03T00:39:30.099Z",
+  "ambiente": "http://127.0.0.1:5680",
+  "n8n": "2.42.5",
+  "natureza": "Execuções reais no servidor isolado; simulações declaradas por cenário",
+  "status": "FALHOU",
+  "checks": [
+    {
+      "verificacao": "Startup Trigger recarrega 17 trechos após reiniciar",
+      "status": "FALHOU"
+    },
+    {
+      "verificacao": "Assistente consulta documentos após reinício",
+      "status": "PASSOU"
+    }
+  ],
+  "execucao_startup": "97",
+  "inicio": "2026-12-02T22:38:22.568Z",
+  "pergunta": "Quais são os canais e horários de atendimento da Central?",
+  "resposta": {
+    "http": 200,
+    "segundos": 6.88,
+    "corpo": {
+      "output": "Sou um assistente virtual automático da SEMA-MT. A Central atende pelos seguintes canais:\n\n- Portal da SEMA-MT;\n- E-mail institucional;\n- WhatsApp de atendimento.\n\nO atendimento humano funciona de segunda a sexta-feira, das 8h às 18h, no horário de Cuiabá, exceto feriados. O assistente automático responde a qualquer hora."
+    }
+  },
+  "execucao_assistente": "280"
+}

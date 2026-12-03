@@ -1,0 +1,81 @@
+{
+  "coletado_em": "2026-12-03T00:33:54.147Z",
+  "ambiente": "http://127.0.0.1:5680",
+  "n8n": "2.42.5",
+  "natureza": "Execuções reais no servidor isolado; simulações declaradas por cenário",
+  "status": "PASSOU",
+  "checks": [
+    {
+      "verificacao": "Falha HTTP 500 sem demanda parcialmente gravada",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Falha registrada pelo Error workflow",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Retry On Fail configurado e espera compatível observada",
+      "status": "PASSOU"
+    },
+    {
+      "verificacao": "Reenvio seguro após restauração",
+      "status": "PASSOU"
+    }
+  ],
+  "entrada": {
+    "id_externo": "AUDITORIA-PROVEDOR-1796258009341",
+    "canal": "portal",
+    "nome": "Cidadão Fictício da Auditoria",
+    "email": "auditoria@example.com",
+    "telefone": "",
+    "assunto": "Orientação sobre inscrição no CAR",
+    "texto": "Tenho um sítio de agricultura familiar em Rosário Oeste e preciso de orientação sobre a inscrição gratuita no Cadastro Ambiental Rural.",
+    "recebido_em": "2026-12-03T00:33:29.341Z"
+  },
+  "falha": {
+    "http": 500,
+    "segundos": 17.06,
+    "corpo": {
+      "message": "Error in workflow"
+    }
+  },
+  "execucao": "220",
+  "falhas": [
+    {
+      "erro": "The resource you are requesting could not be found",
+      "execucao": "220",
+      "no": "Classificar demanda",
+      "ocorrido_em": "2026-12-03T00:33:47.147Z",
+      "url_execucao": "http://127.0.0.1:5680/workflow/XJqrriGbAy2HyV46/executions/220",
+      "workflow": "Desafio 02 - 01 Recepção de demandas",
+      "id": 1,
+      "createdAt": "2026-12-03T00:33:47.193Z",
+      "updatedAt": "2026-12-03T00:33:47.193Z"
+    }
+  ],
+  "reenvio": {
+    "http": 201,
+    "segundos": 4.46,
+    "corpo": {
+      "protocolo": "SEMA-20261202-00222",
+      "situacao": "REGISTRADA",
+      "resposta": "Prezado(a) Cidadão Fictício da Auditoria,\n\nSua solicitação de orientação sobre a inscrição gratuita no Cadastro Ambiental Rural para sítio de agricultura familiar em Rosário Oeste foi registrada sob o protocolo SEMA-20261202-00222. A demanda está sob responsabilidade da Coordenadoria do Cadastro Ambiental Rural, com primeira resposta do setor em até 5 dias úteis.\n\nEsta é uma mensagem automática, redigida com apoio de inteligência artificial. O andamento pode ser consultado pelo número de protocolo no assistente da Central.\n\nCentral de Atendimento da SEMA-MT",
+      "categoria": "CAR",
+      "prioridade": "BAIXA",
+      "escalonado": false
+    }
+  },
+  "repeticao": {
+    "http": 200,
+    "segundos": 0.32,
+    "corpo": {
+      "protocolo": "SEMA-20261202-00222",
+      "situacao": "DUPLICADA",
+      "resposta": "Esta demanda já havia sido registrada sob o protocolo SEMA-20261202-00222. Nenhuma nova demanda foi criada.",
+      "categoria": "CAR",
+      "prioridade": "BAIXA",
+      "escalonado": false
+    }
+  },
+  "modelo_restaurado": true
+}

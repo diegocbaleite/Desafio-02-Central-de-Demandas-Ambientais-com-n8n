@@ -1,0 +1,82 @@
+{
+  "coletado_em": "2026-12-03T00:44:22.722Z",
+  "fontes": [
+    {
+      "url": "https://developers.openai.com/api/docs/models/gpt-5.6-luna",
+      "modelo": "gpt-5.6-luna",
+      "entrada_por_milhao_usd": 0.2,
+      "entrada_cache_por_milhao_usd": 0.02,
+      "saida_por_milhao_usd": 1.2
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/models/text-embedding-3-small",
+      "modelo": "text-embedding-3-small",
+      "entrada_por_milhao_usd": 0.02
+    },
+    {
+      "material": "Aula 14, seção 6.3, disponível no arquivo Aula14.zip do aluno; preços concordantes com a tabela pública consultada"
+    }
+  ],
+  "formula": "Custo = tokens_entrada / 1.000.000 * preço_entrada + tokens_saida / 1.000.000 * preço_saida",
+  "premissas": [
+    "Preços padrão de texto, em USD, contexto curto; sem Batch, impostos, câmbio, descontos ou tarifa institucional específica.",
+    "Toda entrada calculada pela tarifa sem cache; a fatura/organização institucional não foi consultada.",
+    "Tokens usage da recepção e relatório são observados nas respostas do provedor; o valor monetário é cálculo, não cobrança medida.",
+    "Tokens do assistente são tokenUsageEstimate do n8n, somados por chamada; não são confirmação do provedor.",
+    "Projeções assumem o mesmo perfil médio, somente as três chamadas das demandas válidas; não incluem chat, embeddings, relatório, retries nem infraestrutura."
+  ],
+  "historico": {
+    "tokens": {
+      "entrada": 57447,
+      "saida": 6932,
+      "total": 64379
+    },
+    "custo_calculado_usd": 0.0198078,
+    "custo_medio_usd": 0.0009003545454545455,
+    "projecao_1000_usd": 0.9003545454545455,
+    "projecao_10000_usd": 9.003545454545455
+  },
+  "regressao_final": {
+    "tokens": {
+      "entrada": 57547,
+      "saida": 6941,
+      "total": 64488
+    },
+    "custo_calculado_usd": 0.0198386,
+    "custo_medio_usd": 0.0009017545454545455,
+    "projecao_1000_usd": 0.9017545454545455,
+    "projecao_10000_usd": 9.017545454545456
+  },
+  "assistente_historico": {
+    "entrada": 17441,
+    "saida": 718,
+    "total": 18159,
+    "custo_estimado_usd": 0.0043498
+  },
+  "assistente_regressao": {
+    "entrada": 28348,
+    "saida": 742,
+    "total": 29090,
+    "custo_estimado_usd": 0.00656
+  },
+  "relatorio_historico": {
+    "entrada": 547,
+    "saida": 192,
+    "total": 739,
+    "custo_calculado_usd": 0.0003398,
+    "projecao_30_dias_usd": 0.010194
+  },
+  "relatorio_regressao": {
+    "entrada": 222,
+    "saida": 200,
+    "total": 422,
+    "custo_calculado_usd": 0.00028440000000000003,
+    "projecao_30_dias_usd": 0.008532000000000001
+  },
+  "embeddings": {
+    "tokens_medidos": null,
+    "custo_medido_usd": null,
+    "tarifa_por_milhao_usd": 0.02,
+    "limite": "O nó Embeddings OpenAI não expôs usage nas execuções coletadas. 17 trechos não equivalem a 17 tokens. Custo não somado; depende também das consultas e recargas."
+  }
+}

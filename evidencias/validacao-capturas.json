@@ -1,0 +1,35 @@
+{
+  "verificado_em": "2026-12-03T02:10:00Z",
+  "metodo": "Inspecao visual do arquivo PNG local; aprovacao vinculada ao SHA256",
+  "status": "APROVADO",
+  "capturas": [
+    {
+      "arquivo": "evidencias/01-lista-executions.png",
+      "status": "APROVADA",
+      "sha256": "985fe8e0e82b44e489b4652112784ab26be1c58c90513905edc18029935bf0d8",
+      "inspecao_visual": "Lista legivel de Executions filtrada pelo workflow 01; Error 220 (16.897s) e Success 222 (4.377s) e 223 visiveis com horario e Exec. ID; sem credenciais expostas. Captura real salva manualmente pelo usuario.",
+      "execucoes_esperadas": [
+        "220",
+        "222"
+      ]
+    },
+    {
+      "arquivo": "evidencias/02-execucao-recepcao.png",
+      "status": "APROVADA",
+      "sha256": "9529f62828f500a9b9522e761c9d81cc2edd75229e67bb11b153de9af1fcea2c",
+      "inspecao_visual": "Execucao da recepcao aberta na aba Executions do workflow 'Desafio 02 - 01 Recepcao de demandas' (Published): cabecalho legivel 'Dec 2, 20:28:11 / Succeeded in 5.331s / 70KB / ID#177' e canvas completo da execucao com todos os nos em verde. Os rotulos dos nos ficam pequenos na escala do canvas; o conteudo do retorno da 177 (SEMA-20261202-00177, DENUNCIA, URGENTE, escalonado=true) esta comprovado em resultado_envio.json. Sem credenciais expostas. Captura real salva manualmente pelo usuario.",
+      "execucoes_esperadas": [
+        "177"
+      ]
+    },
+    {
+      "arquivo": "evidencias/03-tabela-falhas.png",
+      "status": "APROVADA",
+      "sha256": "26194a9de3fa861aec62072cbaf93f38becc3877db2e11a6fd7b02d126951cfd",
+      "inspecao_visual": "Data table auditoria_regressao_falhas com uma linha: erro 'The resource you are requesting could...' (truncado pela largura da coluna), execucao 220, no 'Classificar demanda', ocorrido_em 2026-12-02T20:33:47.147-04:00, url_execucao http://127.0.0.1:5680/workflow/XJqrriGb... e workflow 'Desafio 02 - 01 Recepcao de demandas'. Horario coerente com o inicio da 220 (20:33:30) + 16.897s. Sem credenciais expostas. Captura real salva manualmente pelo usuario.",
+      "execucoes_esperadas": [
+        "220"
+      ]
+    }
+  ]
+}
