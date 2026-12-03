@@ -1,5 +1,5 @@
 {
-  "verificado_em": "2026-12-03T02:14:05.070696+00:00",
+  "verificado_em": "2026-12-03T14:26:32.175859+00:00",
   "status": "PASSOU",
   "metodo": "Conferência estática, reconciliação dos resultados reais preservados e inspeção visual separada. Não constitui nova execução de IA.",
   "checks": [
@@ -144,7 +144,6 @@
     "evidencias/validacao-entrega.json",
     "ferramentas/arquivos-entrega.json",
     "ferramentas/conversar_assistente.py",
-    "ferramentas/preparar_entrega.py",
     "ferramentas/roteiros.json",
     "gerar_dados.py",
     "relatorio-2026-12-02.md",
@@ -201,9 +200,8 @@
     "evidencias/testes-negativos-revisor.json": "1ae4723fe6b7bf69967ebd63b2beebd60b438c671f235f655e1c1f0d58d808f9",
     "evidencias/testes-negativos-revisor.md": "ea045092c424e4c23985a5a72dc4ff247cf9994e07cd1fa3722429db088fa5a6",
     "evidencias/validacao-capturas.json": "e4c9c6adf3235b8aed94b19a6dfb55526eeec3c1ec399aa28dda272303db28db",
-    "ferramentas/arquivos-entrega.json": "3f021508d133d7909f59d16ccccb214389ff85aec57a3a96e2817e5c1b54af0f",
+    "ferramentas/arquivos-entrega.json": "1224869a1cdbd694787a7e650b3c92c4d8692b47c3b8058b45b9ceebeb9a4b34",
     "ferramentas/conversar_assistente.py": "3f122f5f0b9fe175f6379dc2163ca671b5e61a5045ac55f6ba18faf28764a441",
-    "ferramentas/preparar_entrega.py": "2f3299fe13480649964be98fa0881f8fa53975a1490bc94280f23b11a572a519",
     "ferramentas/roteiros.json": "b1e7477be76ed4b3d4f1e2e2a92193a51ed4ee1db10cbd616a74582a8175e50d",
     "gerar_dados.py": "b018b646d977f8244d50020309bd33bd526e4f67797c98ae21c064a36e19fa66",
     "relatorio-2026-12-02.md": "73deb5a062f423747fc63fb42973c36361f2b23fc7b21b0027f9dd2404787d79",
@@ -219,7 +217,7 @@
   "zip": {
     "nome": "Desafio-02-Central-de-Demandas-Ambientais-Entrega-Final.zip",
     "status": "PASSOU",
-    "arquivos": 58,
+    "arquivos": 57,
     "crc": "PASSOU",
     "comparacao_sha256_com_fontes_e_pasta": "PASSOU",
     "scan_de_segredos": "PASSOU",

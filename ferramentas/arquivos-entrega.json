@@ -19,7 +19,6 @@
     "ferramentas/conversar_assistente.py",
     "ferramentas/roteiros.json",
     "ferramentas/arquivos-entrega.json",
-    "ferramentas/preparar_entrega.py",
     "evidencias/01-lista-executions.png",
     "evidencias/02-execucao-recepcao.png",
     "evidencias/03-tabela-falhas.png",
